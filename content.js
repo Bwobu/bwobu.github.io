@@ -73,7 +73,8 @@ const SITE = {
    "note" is the one line in the video list. "text" is the description beside the
    player, one "..." per paragraph.
    "stills" are the pictures under the video on its own page. As many as you like,
-   or leave it out for none. */
+   or leave it out for none.
+   "Full video available upon request" is added to every video page for you. */
 const VIDEOS = [
   { id: "sea-clip", title: "Low sun", note: "A four second loop.", file: "media/sea-clip.mp4", cover: "media/sea.jpg",
     text: ["This is where the description goes. Say what the video is, where you shot it, or why you made it.", "Add a second paragraph for credits, the camera or the song, or leave it out."],
