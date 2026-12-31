@@ -59,7 +59,7 @@ function player(x) {
   return `<video src="${safe(x.file)}" poster="${safe(x.cover || "")}" controls autoplay muted loop playsinline></video>`;
 }
 const pieces = {
-  videos: x => `<h1>${esc(x.title)}</h1><div class="stage">${player(x)}</div><p style="margin-top:18px">${esc(x.note)}</p>${x.stills?.length ? `<h2 class="sub">Stills</h2><div class="stills">${x.stills.map((s, i) =>
+  videos: x => `<h1>${esc(x.title)}</h1><div class="watch"><div class="stage">${player(x)}</div><div class="words">${paras(x.text?.length ? x.text : [x.note])}</div></div>${x.stills?.length ? `<h2 class="sub">Stills</h2><div class="stills">${x.stills.map((s, i) =>
     `<button type="button" data-still="${i}" aria-label="Open still ${i + 1}"><img src="${safe(s)}" alt="Still ${i + 1} from ${esc(x.title)}" loading="lazy"></button>`).join("")}</div>` : ""}`,
   projects: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:24px">${paras(x.text)}${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</div>
     <div class="stack">${(x.images || []).map(s => `<img src="${safe(s)}" alt="${esc(x.title)}">`).join("")}</div>`,

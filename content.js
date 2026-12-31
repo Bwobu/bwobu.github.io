@@ -42,14 +42,19 @@ const SITE = {
    Short clip: put an .mp4 in media and use  file: "media/clip.mp4"
    Long video: upload to YouTube or Vimeo and use  link: "https://youtu.be/..."
    "cover" is the still image people see first.
+   "note" is the one line in the video list. "text" is the description beside the
+   player, one "..." per paragraph.
    "stills" are the pictures under the video on its own page. As many as you like,
    or leave it out for none. */
 const VIDEOS = [
   { id: "sea-clip", title: "Low sun", note: "A four second loop.", file: "media/sea-clip.mp4", cover: "media/sea.jpg",
+    text: ["This is where the description goes. Say what the video is, where you shot it, or why you made it.", "Add a second paragraph for credits, the camera or the song, or leave it out."],
     stills: ["media/sea-still-1.jpg", "media/sea-still-2.jpg", "media/sea-still-3.jpg"] },
   { id: "check-clip", title: "Checkers", note: "Red and white, moving.", file: "media/check-clip.mp4", cover: "media/check.jpg",
+    text: ["A sample description. One short paragraph looks fine here too."],
     stills: ["media/check-still-1.jpg", "media/check-still-2.jpg", "media/check-still-3.jpg"] },
   { id: "lights-clip", title: "Out of focus", note: "Traffic, more or less.", file: "media/lights-clip.mp4", cover: "media/lights.jpg",
+    text: ["A sample description. One short paragraph looks fine here too."],
     stills: ["media/lights-still-1.jpg", "media/lights-still-2.jpg", "media/lights-still-3.jpg"] },
 ];
 
