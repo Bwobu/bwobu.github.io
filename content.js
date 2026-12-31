@@ -17,7 +17,7 @@ const SITE = {
   facts: [
     ["Making", ""],
     ["Listening to", "Wuthering Heights, Charli xcx"],
-    ["Last updated", "December 30, 2026"],
+    ["Last updated", "December 31, 2026"],
   ],
 
   // The signs after your name on the About page. "label" shows when someone hovers.
