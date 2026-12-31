@@ -98,10 +98,11 @@ h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-
 .contact h2{background:#111;color:#fff}
 .contact a,.contact .soon{display:block;padding:12px 0;font-size:20px;overflow-wrap:anywhere}
 .contact .in>*+*{border-top:1px dotted #111}
-.name{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
-.name h1{white-space:nowrap;font-size:clamp(32px,min(10vw,3vw + 28px),76px);margin-right:6px}
-.name img,.name span{width:clamp(28px,4.6vw,54px);height:clamp(28px,4.6vw,54px)}
-.name span{display:grid;place-items:center;font-size:clamp(26px,3.6vw,38px);line-height:1;color:#111}
+/* title and signs share one line: --f shrinks them together so nothing wraps, however many signs there are */
+.name{--f:min(76px,calc(100cqi / var(--ems)));container-type:inline-size;display:flex;align-items:center}
+.name h1{flex:none;white-space:nowrap;font-size:var(--f)}
+.name img,.name span{flex:none;width:calc(var(--f)*.78);height:calc(var(--f)*.78);margin-left:calc(var(--f)*.2)}
+.name span{display:grid;place-items:center;font-size:calc(var(--f)*.6);line-height:1;color:#111}
 .name+.about{margin-top:clamp(24px,4vw,44px)}
 /* visual */
 main.visual{display:flex;flex-wrap:wrap;gap:8px clamp(32px,5vw,72px);align-content:center;align-items:center;justify-content:center}
@@ -203,8 +204,8 @@ body[data-page=writing] .red img{filter:grayscale(1) brightness(2.3)} /* red on 
 .log img{width:100%;height:auto;margin-top:22px}
 .last .do{white-space:nowrap}
 @media(max-width:360px){.last .do{padding-left:8px;padding-right:8px;font-size:15px}}
-.name{display:block;margin-top:10px;text-align:left;font:15px/1.3 var(--serif)}
-.name b{display:block;font:700 15px/1.25 var(--sans)}
+.series{display:block;margin-top:10px;text-align:left;font:15px/1.3 var(--serif)}
+.series b{display:block;font:700 15px/1.25 var(--sans)}
 .watch .ask:first-child{margin-top:0}
 video.silent::-webkit-media-controls-mute-button,video.silent::-webkit-media-controls-volume-slider,video.silent::-webkit-media-controls-volume-control-container{display:none}
 .heart{width:.95em;height:.87em;margin-left:.4em;fill:#fff;vertical-align:-.08em}
