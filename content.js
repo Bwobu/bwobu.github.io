@@ -63,7 +63,7 @@ const SITE = {
   samples: true,
 
   // The eight pieces on the front page, by id, in order.
-  top8: ["sea-clip", "limbo", "rays", "why-a-website", "flower", "check-clip", "moon", "clouds"],
+  top8: ["limbo", "untitled-2", "untitled-3", "untitled-5", "untitled-7", "untitled-6", "untitled-8", "untitled-4"],
 };
 
 /* VIDEOS
@@ -107,17 +107,21 @@ const PROJECTS = [
 ];
 
 /* PHOTOS. They keep their own shape, so tall and wide both work.
-   One photo:  { id: "clouds", title: "Straight up", file: "media/clouds.jpg" }
+   One photo:  { id: "gull", title: "Untitled (2023)", file: "media/gull.jpg", alt: "A gull over brick houses" }
+   "alt" is optional: a few words read out to people who can't see the picture.
    An album:   { id: "trip", title: "The trip", photos: ["media/a.jpg", "media/b.jpg"] }
    Albums sit in with the single photos and look like a block of prints.
    The first photo is the cover, and the rest show as layers behind it, in this order. */
 const PHOTOS = [
   { id: "limbo", title: "Limbo", photos: ["media/limbo-1.jpg", "media/limbo-2.jpg", "media/limbo-3.jpg", "media/limbo-4.jpg", "media/limbo-5.jpg"] },
-  { id: "windows", title: "Everyone's home", photos: ["media/windows.jpg", "media/windows-2.jpg", "media/windows-3.jpg", "media/windows-4.jpg"] },
-  { id: "sea", title: "Low sun, going", photos: ["media/sea.jpg", "media/sea-2.jpg", "media/sea-3.jpg", "media/sea-4.jpg"] },
-  { id: "clouds", title: "Straight up", file: "media/clouds.jpg" },
-  { id: "flower", title: "Pink one", file: "media/flower.jpg" },
-  { id: "lights", title: "Out of focus, still", file: "media/lights.jpg" },
+  { id: "untitled-1", title: "Untitled (2023)", file: "media/untitled-1.jpg", alt: "People far off on a grassy hill under a pale sky" },
+  { id: "untitled-2", title: "Untitled (2024)", file: "media/untitled-2.jpg", alt: "White cliffs above a pebble beach and breaking waves" },
+  { id: "untitled-3", title: "Untitled (2023)", file: "media/untitled-3.jpg", alt: "A gull flying past brick houses, with an orange light leak" },
+  { id: "untitled-4", title: "Untitled (2024)", file: "media/untitled-4.jpg", alt: "People sitting inside a wooden boat, lit from the windows" },
+  { id: "untitled-5", title: "Untitled (2024)", file: "media/untitled-5.jpg", alt: "A long tunnel with curved walls and a lit ceiling" },
+  { id: "untitled-6", title: "Untitled (2024)", file: "media/untitled-6.jpg", alt: "A sign reading JEALOUS on a rooftop, in black and white" },
+  { id: "untitled-7", title: "Untitled (2023)", file: "media/untitled-7.jpg", alt: "A person in a blue hooded coat standing in a red phone box" },
+  { id: "untitled-8", title: "Untitled (2024)", file: "media/untitled-8.jpg", alt: "Three people on a red bench in the woods as someone walks by" },
 ];
 
 /* EVENTS. Each one is a poster, in whatever shape it was made.

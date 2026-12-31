@@ -13,7 +13,7 @@ const safe = u => /^(https?:|mailto:|media\/)/i.test(u) ? esc(u) : "#";
 const url = (page, id) => ONE_FILE ? `#${page}${id ? "--" + id : ""}` : PAGES[page] + (id ? "#" + id : "");
 const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
 const cover = x => x.photos?.[0] || x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
-const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${eager ? "" : ' loading="lazy"'}>`;
+const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.alt || x.title)}"${eager ? "" : ' loading="lazy"'}>`;
 const shown = page => !(SITE.hidden || []).includes(page);
 // An album looks like a block of prints: every photo in it is a layer, cover on top. Single photos stay flat.
 const prints = x => x.photos?.length > 1 ? `<span class="prints" style="--n:${x.photos.length - 1}">${pic(x)}${x.photos.map((p, k) =>
@@ -58,7 +58,7 @@ const views = {
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1>${inside("photos")}<div class="wall">${PHOTOS.map(x =>
-    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `the album ${esc(x.title)}, ${x.photos.length} photos` : esc(x.title)}">${prints(x)}</button>`).join("")}</div></main>`,
+    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `the album ${esc(x.title)}, ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}">${prints(x)}</button>`).join("")}</div></main>`,
   writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${inside("writing")}<div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
