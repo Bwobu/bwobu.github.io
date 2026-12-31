@@ -30,7 +30,7 @@ function here() {
 }
 
 const views = {
-  // The hidden page. The only way in is the little red figure at the bottom of the front page.
+  // The hidden page. The only way in is the little red figure beside the random button on the front page.
   invigorate: () => `<main class="invigorate"><img src="media/invigorate.jpg" alt="A glowing red figure with one arm raised over its head"><a href="${url("home")}">Back</a><h1>Invigorate</h1></main>${INVIGORATE.length ? `<div class="log">${INVIGORATE.map(x =>
     `<article>${x.date ? `<p class="when">${esc(x.date)}</p>` : ""}${x.title ? `<h2>${esc(x.title)}</h2>` : ""}${paras(x.text || [])}${(x.photos || []).map(p => `<img src="${safe(p)}" alt="${esc(x.title || x.date)}" loading="lazy">`).join("")}</article>`).join("")}</div>` : ""}`,
   home() {
@@ -161,7 +161,7 @@ function draw(moved) {
   const body = x && pieces[page] ? `<main class="wrap piece">${back(page)}${pieces[page](x)}</main>` : views[page]();
   document.getElementById("site").innerHTML = page === "invigorate" ? body : `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.filter(shown).map(p =>
     `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
-    <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.${SITE.samples ? "<br>Some of these are samples, until the real ones go up." : ""}</p><button class="do" type="button" data-random>Show me something random</button></div>${page === "home" ? `<a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a>` : ""}</footer>`;
+    <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.${SITE.samples ? "<br>Some of these are samples, until the real ones go up." : ""}</p><div class="last"><button class="do" type="button" data-random>Show me something random</button>${page === "home" ? `<a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a>` : ""}</div></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
   if (page === "audio") wireAudio();
   if (x && OPENS[page]) OPENS[page](id);
