@@ -42,10 +42,12 @@ main.wrap:not(.visual)>h1+*{margin-top:clamp(24px,4vw,44px)}
 dl{margin:14px 0 0;font-size:16px;line-height:1.35}
 dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 0;border-top:1px dotted #111}
 dt{font:700 14px/1.5 var(--sans)}dd{margin:0}
-.eight{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;list-style:none;margin:0;padding:0}
+/* Favorites: rows of pieces in their own shapes. --w is a piece's share of its row, --n how many share it (--pw, --pn on phones) */
+.eight{display:flex;flex-wrap:wrap;gap:20px 14px;list-style:none;margin:0;padding:0}
+.eight li{width:calc((100% - (var(--n) - 1)*14px)*var(--w) - .1px)}
 .eight a{display:block;text-decoration:none}
 .eight .pic,.tile .pic{position:relative;overflow:hidden;background:#ddd}
-.eight .pic{aspect-ratio:1}
+.eight .pic{aspect-ratio:var(--r)}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
 a:hover>.pic img{transform:scale(1.04)}
 .eight b{display:block;font:700 15px/1.25 var(--sans);margin-top:8px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
@@ -68,7 +70,7 @@ h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-
 .play{position:absolute;left:14px;bottom:14px;background:var(--yellow);color:#111;font:700 15px/36px var(--sans);padding:0 12px}
 .wall{columns:3;column-gap:16px}
 .wall button{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid}
-.wall img{width:100%}
+.wall img{width:100%;height:auto}
 .posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;align-items:start}
 .posters button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .posters img{width:100%}
@@ -90,7 +92,7 @@ h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-
 .sub{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-top:36px}
 .stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
 .stills button{display:block;padding:0;border:0;background:none;cursor:zoom-in}
-.stills img{width:100%}
+.stills img{width:100%;height:auto}
 .stage iframe{width:100%;aspect-ratio:16/9;border:0}
 .about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .about .words{font-size:24px;line-height:1.4;display:flow-root}
@@ -179,7 +181,7 @@ dialog button.do{--fg:#111;--bg:#fff}
 
 @media(max-width:860px){.front,.about{grid-template-columns:minmax(0,1fr)}.desk{gap:12px}.doors{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.doors a:last-child:nth-child(odd){grid-column:1/-1}.wall{columns:2}}
 @media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.face{width:96px;margin-right:16px}.wall{column-gap:10px}.wall button{margin-bottom:10px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight li{width:calc((100% - (var(--pn) - 1)*14px)*var(--pw) - .1px)}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.face{width:96px;margin-right:16px}.wall{column-gap:10px}.wall button{margin-bottom:10px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:560px){dialog .bar{display:grid;grid-template-columns:repeat(3,1fr);align-items:center}dialog .bar b{grid-column:1/3}dialog .bar .count{margin:0;text-align:right}}
 

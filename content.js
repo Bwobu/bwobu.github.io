@@ -9,7 +9,7 @@
 
 const SITE = {
   name: "Norbu",
-  tagline: "Videos, audio, photos and writing, all in one place.",
+  tagline: "I have fun making a variety of things. This is where I keep them.",
   picture: "media/norbu.jpg", // you, on the front page and the About page
 
   // The little facts in your profile box. Add, change or delete lines.
@@ -61,8 +61,8 @@ const SITE = {
   hidden: ["events", "projects"],
 
 
-  // The eight pieces on the front page, by id, in order.
-  top8: ["heartbeats", "imitation-sun", "limbo", "untitled-2", "untitled-3", "untitled-5", "untitled-7", "untitled-6"],
+  // The pieces on the front page, by id, in order. The first one is the big one. Nothing gets cropped.
+  top8: ["imitation-sun", "untitled-7", "limbo", "heartbeats", "untitled-5", "untitled-2", "untitled-3", "untitled-6"],
 };
 
 /* VIDEOS
