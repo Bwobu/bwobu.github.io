@@ -6,7 +6,7 @@ Plain files. Open `index.html` in a browser to see it.
 Everything you see comes from `content.js`: your name, bio, email, links, your Favorites and every piece.
 
 ## Swap what you're listening to, reading or watching
-In `content.js`, find `windows`. Each window has one entry, and it shows on both the About page and the front page.
+In `content.js`, find `windows`. Each window shows on both the About page and the front page. A window can hold more than one: copy its line and paste it below.
 
 - **Listening to:** change `title`, `by` and `link`. The link is an Apple Music album or song (Share > Copy Link), and it becomes a player.
 - **Reading:** put a picture of the cover in `media/`, then change `title`, `by` and `cover`.

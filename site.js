@@ -1,11 +1,9 @@
 /* Draws every page from content.js. You shouldn't need to edit this file. */
 {
-// The profile box: your facts, with the first line of each About window before "Last updated".
+// The profile box: your facts, with what is in each About window before "Last updated".
 function facts() {
-  const now = SITE.windows.filter(w => w.items.length).map(w => {
-    const x = w.items[0];
-    return [w.title, x.line || [x.title, x.by].filter(Boolean).join(", ")];
-  });
+  const now = SITE.windows.filter(w => w.items.length).map(w =>
+    [w.title, w.items.map(x => x.line || [x.title, x.by].filter(Boolean).join(", "))]);
   const at = SITE.facts.findIndex(([a]) => a === "Last updated");
   const n = at < 0 ? SITE.facts.length : at;
   return [...SITE.facts.slice(0, n), ...now, ...SITE.facts.slice(n)];
@@ -84,7 +82,7 @@ const views = {
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
       <section class="box me"><h2>${esc(SITE.name)}</h2><div class="in">
         <img src="${safe(SITE.picture)}" alt="${esc(SITE.name)}"><p>${esc(SITE.tagline)}</p>
-        <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+        <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt>${[].concat(b).map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl>
       </div></section>
       <section class="box"><h2>Favorites<svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 1 12 1 7.2 1 3.6 3.7 1 7 1c2.100 0 3.900 1.100 5 2.900C13.100 2.100 14.900 1 17 1c3.300 0 6 2.600 6 6.200C23 12 19 16 12 21.500z"/></svg></h2><div class="in"><ol class="eight">${top.map(({ page, x, r, wide, phone }) =>
         `<li style="--r:${r};--w:${wide.w};--n:${wide.n};--pw:${phone.w};--pn:${phone.n}"><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1, `(max-width:560px) ${Math.ceil(phone.w * 86)}vw, (max-width:860px) ${Math.ceil(wide.w * 90)}vw, ${Math.ceil(wide.w * 790)}px`) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${kind(page, x)}</span></a></li>`).join("")}</ol></div></section>
@@ -114,14 +112,14 @@ const views = {
     ${SITE.windows?.length ? `<div class="desk">${SITE.windows.map(win).join("")}</div>` : ""}</main>`,
 };
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-const apple = x => ONE_FILE && /music\.apple\.com/.test(x.link || "") ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.link || "") ? `<iframe class="music" src="${esc(x.link.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.link) ? 175 : 450}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
+const apple = (x, tall = 450) => ONE_FILE && /music\.apple\.com/.test(x.link || "") ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.link || "") ? `<iframe class="music" src="${esc(x.link.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.link) ? 175 : tall}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
 const youtube = u => /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(u || "")?.[1] || "";
 // A YouTube trailer in a window. It waits for a press. YouTube needs to know which site is asking, hence referrerpolicy.
 const trailer = x => { const id = x.embed !== false && !ONE_FILE && youtube(x.link); return id ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Trailer: ${esc(x.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>` : ""; };
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
-  <ul>${w.items.map(x => `<li>${apple(x) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
+  <ul>${w.items.map(x => `<li>${apple(x, w.items.length > 1 ? 300 : 450) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
 function setWin(w, state) { // state: "min", "max" or "" for normal size
   if (state === "min") w.querySelectorAll(".trailer").forEach(f => f.replaceWith(f.cloneNode())); // a fresh frame stops the video
   document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));

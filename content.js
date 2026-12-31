@@ -38,8 +38,9 @@ const SITE = {
   // Example: ["Instagram", "https://instagram.com/yourname"]
   links: [],
 
-  // WHAT YOU'RE INTO RIGHT NOW: the three windows on the About page. The first entry in each also goes in
-  // the profile box on the front page, so change it here and both change. To swap one, change:
+  // WHAT YOU'RE INTO RIGHT NOW: the three windows on the About page. They also go in the
+  // profile box on the front page, so change them here and both change. A window can hold more than one entry:
+  // copy the line and paste it below. To swap one, change:
   //   Listening to: title, by (the artist), and link: an Apple Music album or song (Share > Copy Link).
   //   Reading:      title, by (the author), and cover: a picture of the cover, in the media folder.
   //   Watching:     title, by (the year), and link: the official trailer on YouTube.
@@ -48,6 +49,7 @@ const SITE = {
   windows: [
     { title: "Listening to", items: [
       { title: "Wuthering Heights", by: "Charli xcx", link: "https://music.apple.com/us/album/wuthering-heights/1852566184" },
+      { title: "Aquarium", by: "viko63 & penglord", link: "https://music.apple.com/us/album/aquarium/1857795796" },
     ] },
     { title: "Reading", items: [
       { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights.jpg", whole: true },
