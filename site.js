@@ -32,7 +32,6 @@ const shown = page => !(SITE.hidden || []).includes(page);
 const prints = x => x.photos?.length > 1 ? `<span class="prints" style="--n:${x.photos.length - 1}">${pic(x)}${x.photos.map((p, k) =>
   `<img class="print" style="--k:${k};z-index:${x.photos.length - k}" src="${safe(p)}" alt="" loading="lazy">`).join("")}</span>` : pic(x);
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
-const inside = page => `<div class="sub-menu">${VISUAL.filter(shown).map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -67,9 +66,9 @@ const views = {
       <div class="ctl"><button type="button" data-play aria-label="Play ${esc(x.title)}">${icon("M4 2.5v11l9-5.5z")}</button><input type="range" min="0" max="1000" value="0" aria-label="Position in ${esc(x.title)}"><span class="time">0:00</span></div>
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
-  photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1>${inside("photos")}<div class="wall">${PHOTOS.map(x =>
+  photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1><div class="wall">${PHOTOS.map(x =>
     `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, a series of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}">${prints(x)}${label(x)}</button>`).join("")}</div></main>`,
-  writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${inside("writing")}<div class="list">${WRITING.map(x =>
+  writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1><div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
@@ -96,7 +95,7 @@ function setWin(w, state) { // state: "min", "max" or "" for normal size
   b.setAttribute("aria-pressed", state === "max"); b.setAttribute("aria-label", (state === "max" ? "Restore " : "Maximize ") + name);
   b.innerHTML = icon(state === "max" ? "M5.5 5.5V3H13v7.5h-2.5M3 5.5h7.5V13H3z" : "M3 3h10v10H3zM3 4.5h10");
 }
-const tiles = (page, tag) => `<main class="wrap">${VISUAL.includes(page) ? back("visual") : ""}<h1>${NAMES[page]}</h1>${VISUAL.includes(page) ? inside(page) : ""}<div class="tiles">${LISTS[page].map(x => tile(page, x, tag)).join("")}</div></main>`;
+const tiles = (page, tag) => `<main class="wrap">${VISUAL.includes(page) ? back("visual") : ""}<h1>${NAMES[page]}</h1><div class="tiles">${LISTS[page].map(x => tile(page, x, tag)).join("")}</div></main>`;
 const tile = (page, x, tag) => `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}</a>`;
 
 const clock = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
