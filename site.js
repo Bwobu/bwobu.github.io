@@ -16,7 +16,7 @@ const cover = x => x.photos?.[0] || x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)
 const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${eager ? "" : ' loading="lazy"'}>`;
 const shown = page => !(SITE.hidden || []).includes(page);
 // The little door on an album. Through it you see the album's second photo.
-const door = x => x.photos?.length > 1 ? `<span class="door" aria-hidden="true"><img src="${safe(x.photos[1])}" alt="" loading="lazy"><i></i></span>` : "";
+const door = x => x.photos?.length > 1 ? `<span class="glow" style="--d:${PHOTOS.indexOf(x) * -2.7}s" aria-hidden="true"></span><span class="door" style="--d:${PHOTOS.indexOf(x) * -2.7}s" aria-hidden="true"><img src="${safe(x.photos[1])}" alt="" loading="lazy"><i></i></span>` : "";
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
 const inside = page => `<div class="sub-menu">${VISUAL.map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
