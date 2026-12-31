@@ -31,7 +31,7 @@ Everything in a public repository can be seen by anyone, so don't upload drafts 
 
 ## Photo albums
 
-Give a photo `photos: ["media/a.jpg", "media/b.jpg"]` instead of `file:` and it becomes an album. The first one is the cover, and the rest show as layers behind it, in the same order.
+Give a photo `photos: ["media/a.jpg", "media/b.jpg"]` instead of `file:` and it becomes an album. The first one is the cover, with a small red note such as 1/5 that counts the photos inside. Opening it shows them in the same order.
 
 ## Before you upload a photo
 

@@ -32,9 +32,8 @@ const src = (u, sizes) => { const s = size(u); return `src="${safe(u)}"` + (s ? 
 const WALL = "(max-width:860px) 46vw, 380px"; // how wide a picture sits in the photo wall and in the rows of stills
 const pic = (x, eager, sizes = WALL) => `<img ${src(cover(x), sizes)} alt="${esc(x.alt || x.title)}"${x.focus ? ` style="object-position:${esc(x.focus)}"` : ""}${eager ? "" : ' loading="lazy"'}>`;
 const shown = page => !(SITE.hidden || []).includes(page);
-// An album looks like a block of prints: every photo in it is a layer, cover on top. Single photos stay flat.
-const prints = (x, eager) => x.photos?.length > 1 ? `<span class="prints" style="--n:${x.photos.length - 1}">${pic(x, eager)}${x.photos.map((p, k) =>
-  `<img class="print" style="--k:${k};z-index:${x.photos.length - k}" ${src(p, WALL)} alt="" loading="lazy">`).join("")}</span>` : pic(x, eager);
+// A series shows its cover flat, with a small red note saying how many photos are inside.
+const tally = x => x.photos?.length > 1 ? `<span class="tally" aria-hidden="true">1/${x.photos.length}</span>` : "";
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
 const count = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : "Coming soon";
@@ -85,7 +84,7 @@ const views = {
         <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt>${[].concat(b).map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl>
       </div></section>
       <section class="box"><h2>Favorites<svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 1 12 1 7.2 1 3.6 3.7 1 7 1c2.100 0 3.900 1.100 5 2.900C13.100 2.100 14.900 1 17 1c3.300 0 6 2.600 6 6.200C23 12 19 16 12 21.500z"/></svg></h2><div class="in"><ol class="eight">${top.map(({ page, x, r, wide, phone }) =>
-        `<li style="--r:${r};--w:${wide.w};--n:${wide.n};--pw:${phone.w};--pn:${phone.n}"><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1, `(max-width:560px) ${Math.ceil(phone.w * 86)}vw, (max-width:860px) ${Math.ceil(wide.w * 90)}vw, ${Math.ceil(wide.w * 790)}px`) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${kind(page, x)}</span></a></li>`).join("")}</ol></div></section>
+        `<li style="--r:${r};--w:${wide.w};--n:${wide.n};--pw:${phone.w};--pn:${phone.n}"><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1, `(max-width:560px) ${Math.ceil(phone.w * 86)}vw, (max-width:860px) ${Math.ceil(wide.w * 90)}vw, ${Math.ceil(wide.w * 790)}px`) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}${tally(x)}</div><b>${esc(x.title)}</b><span class="kind">${kind(page, x)}</span></a></li>`).join("")}</ol></div></section>
     </div></main>
     <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", VISUAL.filter(shown).map(p => NAMES[p]).join(", ").toLowerCase().replace(/^./, c => c.toUpperCase())], ["events", count(EVENTS.length, "event", "events")]].filter(([p]) => shown(p)).map(([p, t]) =>
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
@@ -98,7 +97,7 @@ const views = {
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1><div class="wall">${PHOTOS.map((x, k) =>
-    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, a series of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}">${prints(x, k < 3)}${label(x)}</button>`).join("")}</div></main>`,
+    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, a series of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}"><span class="shot">${pic(x, k < 3)}${tally(x)}</span>${label(x)}</button>`).join("")}</div></main>`,
   writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1><div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
