@@ -23,7 +23,7 @@ const SITE = {
   // Keep them plain black. Use a picture, or a single character:  { label: "Peace", text: "☮" }
   signs: [
     { label: "Taurus", picture: "media/taurus.svg" },
-    { label: "Year of the Goat", picture: "media/goat.svg" },
+    { label: "Year of the Sheep", picture: "media/sheep.svg" },
   ],
 
   // Longer text for the About page. Each "..." is one paragraph.
