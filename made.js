@@ -1,5 +1,5 @@
 /* Made by tools/make-pages.py. Don't edit by hand. */
-const PIECES = ["imitation-sun", "lic-hic", "heartbeats", "limbo", "untitled-10", "untitled-11", "untitled-9", "untitled-1", "untitled-2", "untitled-3", "untitled-4", "untitled-5", "untitled-6", "untitled-7", "untitled-8", "why-a-website", "short-one"];
+const PIECES = ["imitation-sun", "lic-hic", "heartbeats", "limbo", "untitled-10", "untitled-11", "untitled-9", "untitled-1", "untitled-2", "untitled-3", "untitled-4", "untitled-5", "untitled-6", "untitled-7", "untitled-8", "editorial", "why-a-website", "short-one"];
 // Each picture: its width, its height, then the widths of its small copies.
 const SIZES = {
  "media/imitation-sun.jpg": [ 2000, 1129, 640, 1200],
@@ -29,5 +29,14 @@ const SIZES = {
  "media/untitled-5.jpg": [ 2000, 1326, 640, 1200],
  "media/untitled-6.jpg": [ 2000, 1326, 640, 1200],
  "media/untitled-7.jpg": [ 1326, 2000, 640, 1200],
- "media/untitled-8.jpg": [ 1545, 1024, 640, 1200]
+ "media/untitled-8.jpg": [ 1545, 1024, 640, 1200],
+ "media/editorial-1.jpg": [ 1333, 2000, 640, 1200],
+ "media/editorial-2.jpg": [ 1333, 2000, 640, 1200],
+ "media/editorial-3.jpg": [ 2000, 1333, 640, 1200],
+ "media/editorial-4.jpg": [ 1333, 2000, 640, 1200],
+ "media/editorial-5.jpg": [ 2000, 1333, 640, 1200],
+ "media/editorial-6.jpg": [ 1333, 2000, 640, 1200],
+ "media/editorial-7.jpg": [ 2000, 1333, 640, 1200],
+ "media/editorial-8.jpg": [ 2000, 1333, 640, 1200],
+ "media/editorial-9.jpg": [ 2000, 1333, 640, 1200]
 };

@@ -128,6 +128,11 @@ const PHOTOS = [
   { id: "untitled-6", title: "Untitled (2024)", file: "media/untitled-6.jpg", alt: "A sign reading JEALOUS on a rooftop, in black and white" },
   { id: "untitled-7", title: "Untitled (2023)", file: "media/untitled-7.jpg", alt: "A person in a blue hooded coat standing in a red phone box" },
   { id: "untitled-8", title: "Untitled (2024)", file: "media/untitled-8.jpg", alt: "Three people on a red bench in the woods as someone walks by" },
+  { id: "editorial", title: "Editorial", label: "Collection", quiet: true, alt: "A person with a black bob lying on a striped blanket under a lamp, holding a cigarette", shoots: [
+    { title: "Imitation Pulp fiction, HC\u00a0SS (2025)", photos: ["media/editorial-1.jpg"] },
+    { title: "HC\u00a0SS (2025)", photos: ["media/editorial-2.jpg", "media/editorial-3.jpg", "media/editorial-4.jpg", "media/editorial-5.jpg", "media/editorial-6.jpg"] },
+    { title: "HC\u00a0SS (2024)", photos: ["media/editorial-7.jpg", "media/editorial-8.jpg", "media/editorial-9.jpg"] },
+  ] },
 ];
 for (const x of PHOTOS) if (x.shoots) x.photos = x.shoots.flatMap(s => s.photos); // leave this line as it is
 
