@@ -169,25 +169,47 @@ const pieces = {
   writing: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:28px">${x.date ? `<p>${esc(x.date)}</p>` : ""}${paras(x.text)}</div>`,
 };
 
-// Picture viewer, for photos and video stills. Opening it adds a step to the browser's history, so Back closes it.
-let box, set = [], i = 0;
+// Picture viewer, for photos and video stills. The pictures sit side by side in a strip, so a finger or a trackpad
+// moves them, and it settles on one. Opening it adds a step to the browser's history, so Back closes it.
+let box, strip, set = [], i = 0, aim = null; // aim: where a button press is taking the strip, until it gets there
 const step = (how, state, to) => { try { history[how + "State"](state, "", to || location.href); } catch {} }; // refused when the files are opened straight from a folder
 const name = t => { if (!ONE_FILE) document.title = (t ? t + " · " : "") + SITE.name; };
-function show() {
+function show() { // the words for picture i. It and its neighbors load now, the rest when they're near
   const p = set[i];
-  box.querySelector("img").src = p.file; box.querySelector("img").alt = p.alt || p.title; box.querySelector("b").textContent = p.title; box.querySelector(".count").textContent = p.count || "";
+  [...strip.children].forEach((el, k) => {
+    const near = Math.min(Math.abs(k - i), set.length - Math.abs(k - i)) < 2, img = el.firstChild;
+    if (near && !img.getAttribute("src")) img.src = set[k].file;
+    el.ariaHidden = k !== i;
+  });
+  box.querySelector("b").textContent = p.title; box.querySelector(".count").textContent = p.count || "";
   if (p.at) name(p.title);
 }
+function slide(n, smooth) { // move the strip to picture n
+  i = n; show();
+  smooth &&= !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  aim = smooth ? n : null;
+  strip.scrollTo({ left: n * strip.clientWidth, behavior: smooth ? "smooth" : "instant" });
+}
+const mark = () => step("replace", history.state?.view ? { view: true, i } : history.state, set[i].at);
 // fresh: opened by a press on this page, rather than by arriving at the photo's own address
 function openPictures(list, at, fresh) {
   if (!list[at]) return;
-  set = list; i = at;
+  set = list;
   if (!box) {
     box = document.createElement("dialog");
-    box.innerHTML = `<figure><img alt=""></figure><div class="bar"><b></b><span class="count" aria-live="polite"></span><button class="do" type="button" data-s="-1">Previous</button><button class="do" type="button" data-s="1">Next</button><button class="do" type="button" data-s="0">Close</button></div>`;
+    box.innerHTML = `<div class="strip" tabindex="-1"></div><div class="bar"><b></b><span class="count" aria-live="polite"></span><button class="do" type="button" data-s="-1">Previous</button><button class="do" type="button" data-s="1" autofocus>Next</button><button class="do" type="button" data-s="0">Close</button></div>`;
     document.body.append(box);
+    strip = box.firstChild;
     box.addEventListener("click", e => { const s = e.target.dataset?.s; if (s === "0") box.close(); else if (s) box.step(+s); });
-    box.addEventListener("keydown", e => { if (e.key === "ArrowRight") box.step(1); if (e.key === "ArrowLeft") box.step(-1); });
+    box.addEventListener("keydown", e => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); box.step(s); } });
+    strip.addEventListener("scroll", () => {
+      if (!box.open || !strip.clientWidth) return;
+      const at = strip.scrollLeft / strip.clientWidth, n = Math.min(set.length - 1, Math.max(0, Math.round(at)));
+      if (aim !== null) { if (Math.abs(at - aim) < .02) aim = null; return; }
+      if (n !== i) { i = n; show(); mark(); }
+    }, { passive: true });
+    for (const e of ["wheel", "touchstart", "pointerdown"]) strip.addEventListener(e, () => { aim = null; }, { passive: true }); // the hand takes over
+    new ResizeObserver(() => box.open && slide(i)).observe(strip);
     box.addEventListener("close", () => {
       if (history.state?.view) return history.back(); // closed with the button or Escape: undo the step
       const [p, id] = here();
@@ -195,8 +217,11 @@ function openPictures(list, at, fresh) {
       if (OPENS[p]) name(NAMES[p]);
     });
   }
-  box.step = s => { i = (i + s + set.length) % set.length; show(); step("replace", history.state?.view ? { view: true, i } : history.state, set[i].at); };
-  show(); if (!box.open) box.showModal();
+  // From the last picture to the first there is no smooth way round, so that one jumps.
+  box.step = s => { const n = (i + s + set.length) % set.length; slide(n, Math.abs(n - i) === 1); mark(); };
+  strip.replaceChildren(...set.map(p => { const el = document.createElement("figure"), img = new Image(); img.alt = p.alt || p.title; el.append(img); return el; }));
+  if (!box.open) box.showModal();
+  slide(at);
   if (fresh) step("push", { view: true, i }, set[i].at);
 }
 function openPhoto(id, fresh) {
@@ -309,7 +334,7 @@ addEventListener("popstate", e => {
   if (e.state?.view) { // Forward, to a picture that was open
     if (box?.open) return;
     const [page, id] = here();
-    if (OPENS[page] && id) { openPhoto(id); i = e.state.i < set.length ? e.state.i : 0; show(); }
+    if (OPENS[page] && id) { openPhoto(id); slide(e.state.i < set.length ? e.state.i : 0); }
     else if (page === "videos") openStill(e.state.i, false);
   } else if (box?.open) box.close();
   else if (!location.hash) draw();
