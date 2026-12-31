@@ -109,8 +109,12 @@ const PROJECTS = [
    One photo:  { id: "gull", title: "Untitled (2023)", file: "media/gull.jpg", alt: "A gull over brick houses" }
    "alt" is optional: a few words read out to people who can't see the picture.
    An album:   { id: "trip", title: "The trip", photos: ["media/a.jpg", "media/b.jpg"] }
-   Albums sit in with the single photos and look like a block of prints.
-   The first photo is the cover, and the rest show as layers behind it, in this order. */
+   Albums sit in with the single photos. The first photo is the cover, with a red note that counts them.
+   Several shoots behind one cover, each with its own name in the viewer. "quiet" keeps it out of the random button:
+               { id: "editorial", title: "Editorial", label: "Collection", quiet: true, shoots: [
+                 { title: "Magazine (2025)", photos: ["media/a.jpg", "media/b.jpg"] },
+                 { title: "Other magazine (2026)", photos: ["media/c.jpg"] },
+               ] } */
 const PHOTOS = [
   { id: "limbo", title: "Limbo", photos: ["media/limbo-1.jpg", "media/limbo-2.jpg", "media/limbo-3.jpg", "media/limbo-4.jpg", "media/limbo-5.jpg"] },
   { id: "untitled-9", title: "Untitled (2026)", file: "media/untitled-9.jpg", alt: "A ring of blurred hands touching fingertips in the dark, in black and white" },
@@ -123,6 +127,7 @@ const PHOTOS = [
   { id: "untitled-7", title: "Untitled (2023)", file: "media/untitled-7.jpg", alt: "A person in a blue hooded coat standing in a red phone box" },
   { id: "untitled-8", title: "Untitled (2024)", file: "media/untitled-8.jpg", alt: "Three people on a red bench in the woods as someone walks by" },
 ];
+for (const x of PHOTOS) if (x.shoots) x.photos = x.shoots.flatMap(s => s.photos); // leave this line as it is
 
 /* EVENTS. Each one is a poster, in whatever shape it was made.
    "link" is optional: ["Tickets", "https://..."]. Order them however you like. */

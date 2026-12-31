@@ -33,6 +33,8 @@ Everything in a public repository can be seen by anyone, so don't upload drafts 
 
 Give a photo `photos: ["media/a.jpg", "media/b.jpg"]` instead of `file:` and it becomes an album. The first one is the cover, with a small red note such as 1/5 that counts the photos inside. Opening it shows them in the same order.
 
+For several shoots behind one cover, use `shoots:` with a title and photos for each. There's an example at the top of PHOTOS in `content.js`.
+
 ## Before you upload a photo
 
 Phone photos can hold the exact place they were taken, and everything here is public, including older versions. Remove the location first (on iPhone: Share, Options, turn off Location), or send the photo to Claude, who strips it and adds your copyright.

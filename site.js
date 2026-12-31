@@ -15,7 +15,7 @@ const MENU = ["audio", "videos", "visual", "events", "about"]; // what the top m
 const VISUAL = ["photos", "writing", "projects"]; // what sits inside Visual
 const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
 const KIND = { videos: "Video", audio: "Audio", projects: "Project", photos: "Photo", writing: "Writing", events: "Event" };
-const kind = (page, x) => x.photos ? "Photo series" : KIND[page]; // albums say so everywhere
+const kind = (page, x) => x.photos ? x.label || "Photo series" : KIND[page]; // albums say so everywhere
 const label = x => x.photos ? `<span class="series"><b>${esc(x.title)}</b> ${kind("photos", x)}</span>` : ""; // under an album
 const ONE_FILE = document.documentElement.hasAttribute("data-one-file"); // preview mode: all pages inside one
 
@@ -97,7 +97,7 @@ const views = {
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1><div class="wall">${PHOTOS.map((x, k) =>
-    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, a series of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}"><span class="shot">${pic(x, k < 3)}${tally(x)}</span>${label(x)}</button>`).join("")}</div></main>`,
+    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, ${x.shoots ? "a collection" : "a series"} of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}"><span class="shot">${pic(x, k < 3)}${tally(x)}</span>${label(x)}</button>`).join("")}</div></main>`,
   writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1><div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
@@ -195,7 +195,8 @@ function openPictures(list, at, fresh) {
 }
 function openPhoto(id, fresh) {
   const x = PHOTOS.find(p => p.id === id); if (!x) return;
-  if (x.photos) return openPictures(x.photos.map((file, k) => ({ file, title: x.title, count: `${k + 1} of ${x.photos.length}`, at: url("photos", x.id) })), 0, fresh);
+  const names = x.shoots?.flatMap(s => s.photos.map(() => s.title)); // a collection names the shoot each photo is from
+  if (x.photos) return openPictures(x.photos.map((file, k) => ({ file, title: names?.[k] || x.title, count: `${k + 1} of ${x.photos.length}`, at: url("photos", x.id) })), 0, fresh);
   const singles = PHOTOS.filter(p => !p.photos);
   openPictures(singles.map(p => ({ file: p.file, title: p.title, alt: p.alt, at: url("photos", p.id) })), singles.indexOf(x), fresh);
 }
@@ -284,7 +285,7 @@ document.addEventListener("click", e => {
   else if (t.dataset.event) openEvent(t.dataset.event, true);
   else if (t.dataset.still) openStill(+t.dataset.still);
   else if ("random" in t.dataset) {
-    const now = here()[1], pool = all.filter(a => a.x.id !== now), r = pool[Math.floor(Math.random() * pool.length)];
+    const now = here()[1], pool = all.filter(a => a.x.id !== now && !a.x.quiet), r = pool[Math.floor(Math.random() * pool.length)];
     if (r) location.href = url(r.page, r.x.id);
   } else navigator.clipboard.writeText(SITE.email).then(() => t.textContent = "Copied", () => {});
 });

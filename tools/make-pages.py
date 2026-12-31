@@ -80,7 +80,7 @@ for page, l in lists.items():
     for x in l:
         i = x["id"]
         if not re.fullmatch(r"[a-z0-9-]+", i) or i in MAIN or i in pages: raise SystemExit(f'The id "{i}" is taken or has odd characters. Pick another.')
-        kind = "Photo series" if x.get("photos") else OWN_PAGE[page][1]
+        kind = x.get("label", "Photo series") if x.get("photos") else OWN_PAGE[page][1]
         about = x.get("note") or (x.get("text") or [None])[0] or f"{kind} by {site['name']}."
         pic = (preview(cover(x)), x.get("alt") or x["title"]) if cover(x) else front
         (ROOT / f"{i}.html").write_text(dress(base, x["title"], f"{x['title']} · {site['name']}", about, f"{i}.html", *pic))
