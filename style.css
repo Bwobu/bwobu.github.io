@@ -112,6 +112,18 @@ main.visual{padding-bottom:0}
 .strip img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .visual .list h3{margin:0}
 .note{font-size:17px;padding:14px;background:#eee}
+@media(max-width:560px){dialog .count{flex:1 0 55%}dialog .bar button.do{flex:1}}
+/* the little door on albums */
+.hold{display:block;position:relative;overflow:hidden}
+.door{position:absolute;right:16px;bottom:0;width:32px;height:50px;perspective:130px;border:2.5px solid #111;border-bottom:0;border-radius:18px 18px 0 0;background:#111}
+.wall .door img,.strip .door img,.door img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:15px 15px 0 0}
+.door i{position:absolute;inset:0;background:#fff;border-radius:15px 15px 0 0;border-right:1.5px solid #111;transform-origin:0 50%;transform:rotateY(0deg);transition:transform .3s ease-in}
+.door i::after{content:"";position:absolute;right:4px;top:54%;width:5px;height:5px;border-radius:50%;background:#111}
+@media(hover:none){.door i{transform:rotateY(-38deg)}}
+@media(hover:hover){.wall button:hover .door i,.strip a:hover .door i{animation:creak .9s ease-out forwards}}
+.wall button:focus-visible .door i,.strip a:focus-visible .door i{transform:rotateY(-62deg)}
+.wall button.open .door i{animation:none;transform:rotateY(-100deg);transition:transform .4s ease-in}
+@keyframes creak{0%{transform:rotateY(0)}22%{transform:rotateY(-14deg)}34%{transform:rotateY(-11deg)}58%{transform:rotateY(-40deg)}68%{transform:rotateY(-37deg)}100%{transform:rotateY(-62deg)}}
 /* audio */
 .tracks{border-top:1px dotted}
 .track{display:grid;grid-template-columns:clamp(96px,15vw,170px) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:center;padding:20px 0;border-bottom:1px dotted}
@@ -166,10 +178,11 @@ dialog[open]{display:flex;flex-direction:column}
 dialog figure{flex:1;min-height:0;margin:0;padding:16px 16px 0;display:grid;place-items:center}
 dialog img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
 dialog .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px}
-dialog .bar b{font:800 18px/1.3 var(--sans);margin-right:auto}
+dialog .bar b{font:800 18px/1.3 var(--sans);margin-right:6px}
+dialog .count{font:600 16px/1.3 var(--sans);margin-right:auto}
 dialog button.do{--fg:#111;--bg:#fff}
 
 @media(max-width:860px){.front,.about{grid-template-columns:minmax(0,1fr)}.desk{gap:12px}.me .in{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 18px}.me p{margin-top:0}.me img{grid-row:1/3}.doors{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.doors a:last-child:nth-child(odd){grid-column:1/-1}.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wall{columns:2}}
 @media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.me .in{grid-template-columns:110px minmax(0,1fr);gap:0 14px}.me dl{grid-column:1/-1}.me img{grid-row:1}.wall{column-gap:10px}.wall button{margin-bottom:10px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.me .in{grid-template-columns:110px minmax(0,1fr);gap:0 14px}.me dl{grid-column:1/-1}.me img{grid-row:1}.wall{column-gap:10px}.wall button{margin-bottom:10px}.door{right:11px;width:27px;height:42px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.door i{animation:none!important}.wall button:hover .door i,.strip a:hover .door i{transform:rotateY(-62deg)}}

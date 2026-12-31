@@ -104,10 +104,14 @@ const PROJECTS = [
     images: ["media/moon.jpg", "media/sea.jpg"], link: null },
 ];
 
-/* PHOTOS. They keep their own shape, so tall and wide both work. */
+/* PHOTOS. They keep their own shape, so tall and wide both work.
+   One photo:  { id: "clouds", title: "Straight up", file: "media/clouds.jpg" }
+   An album:   { id: "trip", title: "The trip", photos: ["media/a.jpg", "media/b.jpg"] }
+   Albums sit in with the single photos and get a little door in the corner.
+   The first photo is the cover. The second one shows through the door. */
 const PHOTOS = [
-  { id: "windows", title: "Everyone's home", file: "media/windows.jpg" },
-  { id: "sea", title: "Low sun, still", file: "media/sea.jpg" },
+  { id: "windows", title: "Everyone's home", photos: ["media/windows.jpg", "media/windows-2.jpg", "media/windows-3.jpg", "media/windows-4.jpg"] },
+  { id: "sea", title: "Low sun, going", photos: ["media/sea.jpg", "media/sea-2.jpg", "media/sea-3.jpg", "media/sea-4.jpg"] },
   { id: "clouds", title: "Straight up", file: "media/clouds.jpg" },
   { id: "flower", title: "Pink one", file: "media/flower.jpg" },
   { id: "lights", title: "Out of focus, still", file: "media/lights.jpg" },

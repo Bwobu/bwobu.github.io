@@ -12,9 +12,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const safe = u => /^(https?:|mailto:|media\/)/i.test(u) ? esc(u) : "#";
 const url = (page, id) => ONE_FILE ? `#${page}${id ? "--" + id : ""}` : PAGES[page] + (id ? "#" + id : "");
 const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
-const cover = x => x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
+const cover = x => x.photos?.[0] || x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
 const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${eager ? "" : ' loading="lazy"'}>`;
 const shown = page => !(SITE.hidden || []).includes(page);
+// The little door on an album. Through it you see the album's second photo.
+const door = x => x.photos?.length > 1 ? `<span class="door" aria-hidden="true"><img src="${safe(x.photos[1])}" alt="" loading="lazy"><i></i></span>` : "";
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
 const inside = page => `<div class="sub-menu">${VISUAL.map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
@@ -42,7 +44,7 @@ const views = {
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
   },
   visual: () => `<main class="visual"><div class="wrap"><h1>Visual</h1>${inside()}</div>
-    <section class="b-photos"><div class="wrap"><h2><a href="${url("photos")}">Photos</a></h2><div class="strip">${PHOTOS.slice(0, 4).map(x => `<a href="${url("photos", x.id)}">${pic(x)}</a>`).join("")}</div></div></section>
+    <section class="b-photos"><div class="wrap"><h2><a href="${url("photos")}">Photos</a></h2><div class="strip">${PHOTOS.slice(0, 4).map(x => `<a href="${url("photos", x.id)}"><span class="hold">${pic(x)}${door(x)}</span></a>`).join("")}</div></div></section>
     <section class="b-writing"><div class="wrap"><h2><a href="${url("writing")}">Writing</a></h2><div class="list">${WRITING.slice(0, 3).map(x => `<a href="${url("writing", x.id)}"><h3>${esc(x.title)}</h3><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></div></section>
     <section class="b-projects"><div class="wrap"><h2><a href="${url("projects")}">Random projects</a></h2><div class="tiles">${PROJECTS.slice(0, 2).map(x => tile("projects", x, "")).join("")}</div></div></section></main>`,
   videos: () => tiles("videos", '<span class="play">Play</span>'),
@@ -52,7 +54,7 @@ const views = {
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1>${inside("photos")}<div class="wall">${PHOTOS.map(x =>
-    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${esc(x.title)}">${pic(x)}</button>`).join("")}</div></main>`,
+    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `the album ${esc(x.title)}, ${x.photos.length} photos` : esc(x.title)}"><span class="hold">${pic(x)}${door(x)}</span></button>`).join("")}</div></main>`,
   writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${inside("writing")}<div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
@@ -113,13 +115,13 @@ const pieces = {
 };
 
 let box, set = [], i = 0; // picture viewer, for photos and video stills
-const show = () => { const p = set[i]; box.querySelector("img").src = p.file; box.querySelector("img").alt = p.title; box.querySelector("b").textContent = p.title; };
+const show = () => { const p = set[i]; box.querySelector("img").src = p.file; box.querySelector("img").alt = p.title; box.querySelector("b").textContent = p.title; box.querySelector(".count").textContent = p.count || ""; };
 function openPictures(list, at) {
   if (!list[at]) return;
   set = list; i = at;
   if (!box) {
     box = document.createElement("dialog");
-    box.innerHTML = `<figure><img alt=""></figure><div class="bar"><b></b><button class="do" type="button" data-s="-1">Previous</button><button class="do" type="button" data-s="1">Next</button><button class="do" type="button" data-s="0">Close</button></div>`;
+    box.innerHTML = `<figure><img alt=""></figure><div class="bar"><b></b><span class="count" aria-live="polite"></span><button class="do" type="button" data-s="-1">Previous</button><button class="do" type="button" data-s="1">Next</button><button class="do" type="button" data-s="0">Close</button></div>`;
     document.body.append(box);
     box.addEventListener("click", e => { const s = e.target.dataset?.s; if (s === "0") box.close(); else if (s) box.step(+s); });
     box.addEventListener("keydown", e => { if (e.key === "ArrowRight") box.step(1); if (e.key === "ArrowLeft") box.step(-1); });
@@ -128,7 +130,17 @@ function openPictures(list, at) {
   box.step = s => { i = (i + s + set.length) % set.length; show(); };
   show(); if (!box.open) box.showModal();
 }
-const openPhoto = id => openPictures(PHOTOS, PHOTOS.findIndex(p => p.id === id));
+function openPhoto(id) {
+  const x = PHOTOS.find(p => p.id === id); if (!x) return;
+  if (x.photos) return openPictures(x.photos.map((file, k) => ({ file, title: x.title, count: `${k + 1} of ${x.photos.length}` })), 0);
+  const singles = PHOTOS.filter(p => !p.photos);
+  openPictures(singles, singles.indexOf(x));
+}
+function enter(button) { // let an album's door swing open before going in
+  const go = () => { openPhoto(button.dataset.photo); button.classList.remove("open"); };
+  if (!button.querySelector(".door") || matchMedia("(prefers-reduced-motion: reduce)").matches) return go();
+  button.classList.add("open"); setTimeout(go, 420);
+}
 const openEvent = id => openPictures(EVENTS.map(x => ({ file: x.poster, title: x.title })), EVENTS.findIndex(x => x.id === id));
 const OPENS = { photos: openPhoto, events: openEvent }; // pages whose pieces open in the viewer
 function openStill(n) {
@@ -156,7 +168,7 @@ function draw(moved) {
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-win],[data-photo],[data-event],[data-still],[data-random],[data-copy]"); if (!t) return;
   if (t.dataset.win) { const w = t.closest(".win"), s = t.dataset.win; setWin(w, w.classList.contains(s) ? "" : s); }
-  else if (t.dataset.photo) openPhoto(t.dataset.photo);
+  else if (t.dataset.photo) enter(t);
   else if (t.dataset.event) openEvent(t.dataset.event);
   else if (t.dataset.still) openStill(+t.dataset.still);
   else if ("random" in t.dataset) {

@@ -18,3 +18,7 @@ Keep photos around 2000 px wide and clips under 25 MB (GitHub's limit for upload
 3. The site appears at `https://yourusername.github.io`.
 
 Everything in a public repository can be seen by anyone, so don't upload drafts you want kept private.
+
+## Photo albums
+
+Give a photo `photos: ["media/a.jpg", "media/b.jpg"]` instead of `file:` and it becomes an album. The first one is the cover, the second shows through the little door.
