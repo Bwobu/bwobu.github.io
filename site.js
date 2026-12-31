@@ -1,7 +1,7 @@
 /* Draws every page from content.js. You shouldn't need to edit this file. */
 {
-const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", visual: "visual.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html" };
-const NAMES = { audio: "Audio", videos: "Audio Visual", visual: "Visual", photos: "Photos", writing: "Writing", projects: "Random projects", events: "Events", about: "About" };
+const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", visual: "visual.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html", invigorate: "invigorate.html" };
+const NAMES = { audio: "Audio", videos: "Audio Visual", visual: "Visual", photos: "Photos", writing: "Writing", projects: "Random projects", events: "Events", about: "About", invigorate: "Invigorate" };
 const MENU = ["audio", "videos", "visual", "events", "about"]; // what the top menu shows, in order
 const VISUAL = ["photos", "writing", "projects"]; // what sits inside Visual
 const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
@@ -30,6 +30,8 @@ function here() {
 }
 
 const views = {
+  // The hidden page. The only way in is the little red figure at the bottom of the front page.
+  invigorate: () => `<main class="invigorate"><img src="media/invigorate.jpg" alt="A glowing red figure with one arm raised over its head"><a href="${url("home")}">Back</a><h1>Invigorate</h1></main>`,
   home() {
     const top = SITE.top8.map(id => all.find(a => a.x.id === id)).filter(Boolean);
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
@@ -156,9 +158,9 @@ function draw(moved) {
   document.documentElement.classList.remove("held");
   if (box?.open && !(OPENS[page] && x)) box.close();
   const body = x && pieces[page] ? `<main class="wrap piece">${back(page)}${pieces[page](x)}</main>` : views[page]();
-  document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.filter(shown).map(p =>
+  document.getElementById("site").innerHTML = page === "invigorate" ? body : `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.filter(shown).map(p =>
     `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
-    <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.${SITE.samples ? "<br>Some of these are samples, until the real ones go up." : ""}</p><button class="do" type="button" data-random>Show me something random</button></div></footer>`;
+    <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.${SITE.samples ? "<br>Some of these are samples, until the real ones go up." : ""}</p><button class="do" type="button" data-random>Show me something random</button></div>${page === "home" ? `<a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a>` : ""}</footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
   if (page === "audio") wireAudio();
   if (x && OPENS[page]) OPENS[page](id);
