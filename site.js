@@ -1,0 +1,107 @@
+/* Draws every page from content.js. You shouldn't need to edit this file. */
+{
+const PAGES = { home: "index.html", videos: "videos.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", about: "about.html" };
+const NAMES = { videos: "Videos", projects: "Projects", photos: "Photos", writing: "Writing", about: "About" };
+const LISTS = { videos: VIDEOS, projects: PROJECTS, photos: PHOTOS, writing: WRITING };
+const KIND = { videos: "Video", projects: "Project", photos: "Photo", writing: "Writing" };
+const ONE_FILE = document.documentElement.hasAttribute("data-one-file"); // preview mode: all pages inside one
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const safe = u => /^(https?:|mailto:|media\/)/i.test(u) ? esc(u) : "#";
+const url = (page, id) => ONE_FILE ? `#${page}${id ? "--" + id : ""}` : PAGES[page] + (id ? "#" + id : "");
+const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
+const cover = x => x.cover || x.file;
+const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${eager ? "" : ' loading="lazy"'}>`;
+const all = Object.entries(LISTS).flatMap(([page, list]) => list.map(x => ({ page, x })));
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function here() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!ONE_FILE) return [document.body.dataset.page, h];
+  const [p, id] = h.split("--");
+  return [PAGES[p] ? p : "home", id || ""];
+}
+
+const views = {
+  home() {
+    const top = SITE.top8.map(id => all.find(a => a.x.id === id)).filter(Boolean);
+    return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
+      <section class="box me"><h2>${esc(SITE.name)}</h2><div class="in">
+        <img src="${safe(SITE.picture)}" alt=""><p>${esc(SITE.tagline)}</p>
+        <dl>${SITE.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+      </div></section>
+      <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
+        `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text[0])}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>
+    </div></main>
+    <div class="doors">${[["videos", "clip", "clips"], ["projects", "project", "projects"], ["photos", "photo", "photos"], ["writing", "piece", "pieces"]].map(([p, a, b]) =>
+      `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${count(LISTS[p].length, a, b)}</span></a>`).join("")}</div>`;
+  },
+  videos: () => tiles("videos", '<span class="play">Play</span>'),
+  projects: () => tiles("projects", ""),
+  photos: () => `<main class="wrap"><h1>Photos</h1><div class="wall">${PHOTOS.map(x =>
+    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${esc(x.title)}">${pic(x)}</button>`).join("")}</div></main>`,
+  writing: () => `<main class="wrap"><h1>Writing</h1><div class="list">${WRITING.map(x =>
+    `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
+  about: () => `<main class="wrap"><h1>About</h1><div class="about"><div class="words">${paras(SITE.about)}</div>
+    <section class="box contact"><h2>Contacting ${esc(SITE.name)}</h2><div class="in">
+      ${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><div><button class="do" type="button" data-copy>Copy address</button></div>` : `<p class="soon">Your email address goes here.</p>`}
+      ${SITE.links.length ? SITE.links.map(([t, u]) => `<a href="${safe(u)}">${esc(t)}</a>`).join("") : SITE.samples ? `<p class="soon">Links to your other accounts go here.</p>` : ""}
+    </div></section></div></main>`,
+};
+const tiles = (page, tag) => `<main class="wrap"><h1>${NAMES[page]}</h1><div class="tiles">${LISTS[page].map(x =>
+  `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3><p>${esc(x.note)}</p></a>`).join("")}</div></main>`;
+
+function player(x) {
+  const yt = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(x.link || "");
+  const vm = /vimeo\.com\/(?:video\/)?(\d+)/.exec(x.link || "");
+  const src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : "";
+  if (src) return `<iframe src="${src}" title="${esc(x.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  return `<video src="${safe(x.file)}" poster="${safe(x.cover || "")}" controls autoplay muted loop playsinline></video>`;
+}
+const pieces = {
+  videos: x => `<h1>${esc(x.title)}</h1><div class="stage">${player(x)}</div><p style="margin-top:18px">${esc(x.note)}</p>`,
+  projects: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:24px">${paras(x.text)}${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</div>
+    <div class="stack">${(x.images || []).map(s => `<img src="${safe(s)}" alt="${esc(x.title)}">`).join("")}</div>`,
+  writing: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:28px">${x.date ? `<p>${esc(x.date)}</p>` : ""}${paras(x.text)}</div>`,
+};
+
+let box; // photo viewer
+function openPhoto(id) {
+  let i = PHOTOS.findIndex(p => p.id === id); if (i < 0) return;
+  if (!box) {
+    box = document.createElement("dialog");
+    box.innerHTML = `<figure><img alt=""></figure><div class="bar"><b></b><button class="do" type="button" data-s="-1">Previous</button><button class="do" type="button" data-s="1">Next</button><button class="do" type="button" data-s="0">Close</button></div>`;
+    document.body.append(box);
+    box.addEventListener("click", e => { const s = e.target.dataset?.s; if (s === "0") box.close(); else if (s) box.step(+s); });
+    box.addEventListener("keydown", e => { if (e.key === "ArrowRight") box.step(1); if (e.key === "ArrowLeft") box.step(-1); });
+    box.addEventListener("close", () => { if (here()[0] === "photos" && here()[1]) history.replaceState(null, "", ONE_FILE ? "#photos" : location.pathname); });
+  }
+  const show = () => { const p = PHOTOS[i]; box.querySelector("img").src = p.file; box.querySelector("img").alt = p.title; box.querySelector("b").textContent = p.title; };
+  box.step = s => { i = (i + s + PHOTOS.length) % PHOTOS.length; show(); };
+  show(); if (!box.open) box.showModal();
+}
+
+function draw() {
+  const [page, id] = here();
+  const x = id && LISTS[page]?.find(p => p.id === id);
+  document.body.dataset.page = page;
+  if (box?.open && page !== "photos") box.close();
+  const body = x && pieces[page] ? `<main class="wrap piece"><a class="back" href="${url(page)}">Back to ${NAMES[page].toLowerCase()}</a>${pieces[page](x)}</main>` : views[page]();
+  document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${Object.keys(NAMES).map(p =>
+    `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
+    <footer><div class="wrap"><p>${SITE.samples ? "Sample pieces, until the real ones go up." : esc(SITE.name)}</p><button class="do" type="button" data-random>Show me something random</button></div></footer>`;
+  if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
+  if (page === "photos" && x) openPhoto(id);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-photo],[data-random],[data-copy]"); if (!t) return;
+  if (t.dataset.photo) openPhoto(t.dataset.photo);
+  else if ("random" in t.dataset) {
+    const now = here()[1], pool = all.filter(a => a.x.id !== now), r = pool[Math.floor(Math.random() * pool.length)];
+    if (r) location.href = url(r.page, r.x.id);
+  } else navigator.clipboard.writeText(SITE.email).then(() => t.textContent = "Copied", () => {});
+});
+addEventListener("hashchange", () => { draw(); scrollTo(0, 0); });
+draw();
+}

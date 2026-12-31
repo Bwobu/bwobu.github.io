@@ -1,0 +1,20 @@
+# Personal art website
+
+Plain files, no build step. Open `index.html` in a browser to see it.
+
+## Change something
+Everything you see comes from `content.js`: your name, bio, email, links, the Top 8 and every piece.
+
+## Add a piece
+1. Put the image or clip in `media/`.
+2. In `content.js`, copy an existing block in the right list, paste it, and change the id, title and file name.
+3. To feature it on the front page, put its id in `top8`.
+
+Keep photos around 2000 px wide and clips under 25 MB (GitHub's limit for uploads in the browser). Put longer videos on YouTube or Vimeo and use `link:` instead of `file:`.
+
+## Publish on GitHub Pages
+1. Create a **public** repository named `yourusername.github.io` and upload everything in this folder.
+2. Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
+3. The site appears at `https://yourusername.github.io`.
+
+Everything in a public repository can be seen by anyone, so don't upload drafts you want kept private.

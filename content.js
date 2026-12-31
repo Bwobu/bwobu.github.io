@@ -1,0 +1,80 @@
+/* ------------------------------------------------------------------
+   EVERYTHING ON THE SITE COMES FROM THIS FILE.
+   Change the words between the quotes, save, done.
+
+   To add a piece: put the file in the "media" folder, then copy an
+   existing { ... } block below, paste it, and change the details.
+   Every piece needs its own "id": lowercase, no spaces.
+   ------------------------------------------------------------------ */
+
+const SITE = {
+  name: "Norbu",
+  tagline: "Videos, projects, photos and writing, all in one place.",
+  picture: "media/flower.jpg",
+
+  // The little facts in your profile box. Add, change or delete lines.
+  facts: [
+    ["Making", "add what you're working on"],
+    ["Listening to", "add a song"],
+    ["Last updated", "add a date"],
+  ],
+
+  // Longer text for the About page. Each "..." is one paragraph.
+  about: [
+    "This is where your bio goes. Two or three sentences is plenty: who you are, what you make, and what you want people to write to you about.",
+    "A second paragraph is optional. Delete this line if one is enough.",
+  ],
+
+  // Anyone can see this address, so use one you are happy to make public.
+  email: "makingnorbu@yahoo.com",
+
+  // Example: ["Instagram", "https://instagram.com/yourname"]
+  links: [],
+
+  // Shows the small "sample pieces" note. Change to false once the work is yours.
+  samples: true,
+
+  // The eight pieces on the front page, by id, in order.
+  top8: ["sea-clip", "windows", "rays", "why-a-website", "flower", "check-clip", "moon", "clouds"],
+};
+
+/* VIDEOS
+   Short clip: put an .mp4 in media and use  file: "media/clip.mp4"
+   Long video: upload to YouTube or Vimeo and use  link: "https://youtu.be/..."
+   "cover" is the still image people see first. */
+const VIDEOS = [
+  { id: "sea-clip", title: "Low sun", note: "A four second loop.", file: "media/sea-clip.mp4", cover: "media/sea.jpg" },
+  { id: "check-clip", title: "Checkers", note: "Red and white, moving.", file: "media/check-clip.mp4", cover: "media/check.jpg" },
+  { id: "lights-clip", title: "Out of focus", note: "Traffic, more or less.", file: "media/lights-clip.mp4", cover: "media/lights.jpg" },
+];
+
+/* PROJECTS
+   "images" can hold as many pictures as you like.
+   "link" is optional: ["Words to click", "https://..."] */
+const PROJECTS = [
+  { id: "rays", title: "Sunrise poster", note: "Print, three colors.", cover: "media/rays.jpg",
+    text: ["A project page has room for a few paragraphs about what it is and how it was made.", "Pictures stack underneath, as many as you want."],
+    images: ["media/rays.jpg", "media/check.jpg"], link: null },
+  { id: "moon", title: "Night hills", note: "Four layers of paper.", cover: "media/moon.jpg",
+    text: ["Use a project for anything with more than one part: a series, a zine, a build, a show."],
+    images: ["media/moon.jpg", "media/sea.jpg"], link: null },
+];
+
+/* PHOTOS. They keep their own shape, so tall and wide both work. */
+const PHOTOS = [
+  { id: "windows", title: "Everyone's home", file: "media/windows.jpg" },
+  { id: "sea", title: "Low sun, still", file: "media/sea.jpg" },
+  { id: "clouds", title: "Straight up", file: "media/clouds.jpg" },
+  { id: "flower", title: "Pink one", file: "media/flower.jpg" },
+  { id: "lights", title: "Out of focus, still", file: "media/lights.jpg" },
+];
+
+/* WRITING. Each "..." is one paragraph. Newest first. */
+const WRITING = [
+  { id: "why-a-website", title: "Why have a website", date: "",
+    text: ["This is a sample piece, here to show how writing looks on the page.",
+           "Paragraphs are set wide enough to read comfortably and narrow enough that you don't lose your place. There's no feed, no like count and nothing to scroll past to get here.",
+           "Swap this for something of yours. It can be a line or ten pages."] },
+  { id: "short-one", title: "A short one", date: "",
+    text: ["Short pieces work too. This one is two sentences."] },
+];
