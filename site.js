@@ -1,7 +1,7 @@
 /* Draws every page from content.js. You shouldn't need to edit this file. */
 {
 const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", visual: "visual.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html" };
-const NAMES = { audio: "Audio", videos: "Audio visual", visual: "Visual", photos: "Photos", writing: "Writing", projects: "Random projects", events: "Events", about: "About" };
+const NAMES = { audio: "Audio", videos: "Audio Visual", visual: "Visual", photos: "Photos", writing: "Writing", projects: "Random projects", events: "Events", about: "About" };
 const MENU = ["audio", "videos", "visual", "events", "about"]; // what the top menu shows, in order
 const VISUAL = ["photos", "writing", "projects"]; // what sits inside Visual
 const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
@@ -17,7 +17,7 @@ const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${e
 const shown = page => !(SITE.hidden || []).includes(page);
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
 const inside = page => `<div class="sub-menu">${VISUAL.map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
-const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page].toLowerCase()}</a>`;
+const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 function here() {
