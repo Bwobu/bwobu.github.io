@@ -24,7 +24,7 @@ const SITE = {
   // Keep them plain black. Use a picture, or a single character:  { label: "Peace", text: "☮" }
   signs: [
     { label: "Taurus", picture: "media/taurus.svg" },
-    { label: "Year of the Sheep", picture: "media/sheep.svg" },
+    { label: "Year of the Sheep", picture: "media/sheep.svg", wanders: true },
   ],
 
   // Longer text for the About page. Each "..." is one paragraph.
@@ -61,8 +61,6 @@ const SITE = {
   // Pages to hide for now. Take a name out of the list to bring the page back: hidden: [],
   hidden: ["events", "projects"],
 
-  // Shows the small "sample pieces" note. Change to false once the work is yours.
-  samples: true,
 
   // The eight pieces on the front page, by id, in order.
   top8: ["heartbeats", "imitation-sun", "limbo", "untitled-2", "untitled-3", "untitled-5", "untitled-7", "untitled-6"],
@@ -89,11 +87,7 @@ const VIDEOS = [
 ];
 
 /* AUDIO. Put an .mp3 in media. "cover" and "note" are optional. */
-const AUDIO = [
-  { id: "track-1", title: "Sample track 1", note: "Slow chords.", file: "media/track-1.mp3", cover: "media/lights.jpg" },
-  { id: "track-2", title: "Sample track 2", note: "Something plucked.", file: "media/track-2.mp3", cover: "media/moon.jpg" },
-  { id: "track-3", title: "Sample track 3", note: "A bit faster.", file: "media/track-3.mp3", cover: "media/check.jpg" },
-];
+const AUDIO = []; // while this is empty, the page says "Coming soon"
 
 /* PROJECTS
    "images" can hold as many pictures as you like.

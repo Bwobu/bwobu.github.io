@@ -101,7 +101,7 @@ h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-
 /* title and signs share one line: --f shrinks them together so nothing wraps, however many signs there are */
 .name{--f:min(76px,calc(100cqi / var(--ems)));container-type:inline-size;display:flex;align-items:center}
 .name h1{flex:none;white-space:nowrap;font-size:var(--f)}
-.name img,.name span{flex:none;width:calc(var(--f)*.78);height:calc(var(--f)*.78);margin-left:calc(var(--f)*.2)}
+.name img,.name span,.name .sheep{flex:none;width:calc(var(--f)*.78);height:calc(var(--f)*.78);margin-left:calc(var(--f)*.2)}
 .name span{display:grid;place-items:center;font-size:calc(var(--f)*.6);line-height:1;color:#111}
 .name+.about{margin-top:clamp(24px,4vw,44px)}
 /* visual */
@@ -209,3 +209,16 @@ body[data-page=writing] .red img{filter:grayscale(1) brightness(2.3)} /* red on 
 .watch .ask:first-child{margin-top:0}
 video.silent::-webkit-media-controls-mute-button,video.silent::-webkit-media-controls-volume-slider,video.silent::-webkit-media-controls-volume-control-container{display:none}
 .heart{width:.95em;height:.87em;margin-left:.4em;fill:#fff;vertical-align:-.08em}
+/* the wandering sheep: --fg makes it white on dark pages. On other pages it stands on the footer line. */
+.sheep{display:block;padding:0;border:0;background:none;color:var(--fg);cursor:pointer}
+.sheep svg{display:block;width:100%;height:100%;overflow:visible}
+.sheep.walk{pointer-events:none}.sheep.walk svg{transform:scaleX(-1)}
+.leg{transform-origin:44px 68px}.leg+.leg{transform-origin:70px 68px}
+.walk .leg{animation:step .135s ease-in-out infinite alternate}.walk .leg+.leg{animation-direction:alternate-reverse}
+@keyframes step{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.field{display:flex;justify-content:flex-end;margin-top:-40px;height:40px;align-items:flex-end}
+body[data-page=home] .field{margin-top:12px}
+.field .sheep{width:40px;height:40px;margin-bottom:-1px}
+#site{overflow-x:clip}
+.soon-big{font:800 clamp(30px,3.4vw,42px)/1.3 var(--sans);letter-spacing:-.03em}
+.tracks:empty{display:none}

@@ -33,7 +33,7 @@ const prints = x => x.photos?.length > 1 ? `<span class="prints" style="--n:${x.
   `<img class="print" style="--k:${k};z-index:${x.photos.length - k}" src="${safe(p)}" alt="" loading="lazy">`).join("")}</span>` : pic(x);
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
-const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const count = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : "Coming soon";
 
 function here() {
   let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch {}
@@ -61,7 +61,7 @@ const views = {
   },
   visual: () => `<main class="wrap visual"><h1 hidden>Visual</h1>${VISUAL.filter(shown).map(p => `<a href="${url(p)}">${NAMES[p]}</a>`).join("")}</main>`,
   videos: () => tiles("videos", '<span class="play">Play</span>'),
-  audio: () => `<main class="wrap"><h1>Audio</h1><div class="tracks">${AUDIO.map(x =>
+  audio: () => `<main class="wrap"><h1>Audio</h1>${AUDIO.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="tracks">${AUDIO.map(x =>
     `<article class="track" id="track-row-${esc(x.id)}">${x.cover ? pic(x) : ""}<div><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}
       <div class="ctl"><button type="button" data-play aria-label="Play ${esc(x.title)}">${icon("M4 2.5v11l9-5.5z")}</button><input type="range" min="0" max="1000" value="0" aria-label="Position in ${esc(x.title)}"><span class="time">0:00</span></div>
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
@@ -72,11 +72,11 @@ const views = {
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
-  about: () => `<main class="wrap"><div class="name" style="--ems:${(6 + SITE.name.length) * .54 + (SITE.signs || []).length}"><h1>About ${esc(SITE.name)}</h1>${(SITE.signs || []).map(s => s.picture
+  about: () => `<main class="wrap"><div class="name" style="--ems:${(6 + SITE.name.length) * .54 + (SITE.signs || []).length}"><h1>About ${esc(SITE.name)}</h1>${(SITE.signs || []).map(s => s.wanders ? (away() ? `<span></span>` : sheep(s.label)) : s.picture
     ? `<img src="${safe(s.picture)}" alt="${esc(s.label)}" title="${esc(s.label)}">` : `<span role="img" aria-label="${esc(s.label)}" title="${esc(s.label)}">${esc(s.text)}\uFE0E</span>`).join("")}</div><div class="about"><div class="words">${SITE.picture ? `<img class="face" src="${safe(SITE.picture)}" alt="${esc(SITE.name)}">` : ""}${paras(SITE.about)}</div>
     <section class="box contact"><h2>Contacting ${esc(SITE.name)}</h2><div class="in">
       ${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><div><button class="do" type="button" data-copy>Copy address</button></div>` : `<p class="soon">Your email address goes here.</p>`}
-      ${SITE.links.length ? SITE.links.map(([t, u]) => `<a href="${safe(u)}">${esc(t)}</a>`).join("") : SITE.samples ? `<p class="soon">Links to your other accounts go here.</p>` : ""}
+      ${SITE.links.length ? SITE.links.map(([t, u]) => `<a href="${safe(u)}">${esc(t)}</a>`).join("") : ""}
     </div></section></div>
     ${SITE.windows?.length ? `<div class="desk">${SITE.windows.map(win).join("")}</div>` : ""}</main>`,
 };
@@ -156,6 +156,26 @@ function openStill(n) {
   if (x) openPictures(x.stills.map((file, k) => ({ file, title: `${x.title}, still ${k + 1}` })), n);
 }
 
+// The sheep beside "About Norbu". Click it and it walks off, then waits at the bottom of another page
+// (remembered in the visitor's own browser). Click it there and it goes home.
+const SHEEP = `<svg viewBox="4 10 88 88" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M85.2 50.8A9.4 9.4 0 0 1 72.0 61.3A11.4 11.4 0 0 1 51.8 63.7A10.7 10.7 0 0 1 34.0 56.9A8.2 8.2 0 0 1 27.0 44.0A8.2 8.2 0 0 1 34.0 31.1A10.7 10.7 0 0 1 51.8 24.3A11.4 11.4 0 0 1 72.0 26.7A9.4 9.4 0 0 1 85.2 37.2A7.7 7.7 0 0 1 85.2 50.8Z"/><path class="leg" d="M44 68V92"/><path class="leg" d="M70 68V92"/></g><g fill="currentColor"><ellipse cx="17" cy="47" rx="11" ry="16" transform="rotate(14 17 47)"/><path d="M22 36Q33 32 38 42Q30 47 22 42Z"/></g></svg>`;
+const sheep = name => `<button class="sheep" type="button" data-sheep aria-label="${esc(name)}">${SHEEP}</button>`;
+const fields = () => ["home", ...MENU.filter(p => p !== "about"), ...VISUAL].filter(shown);
+let strayed = ""; // the page the sheep is on, or "" when it's home
+try { strayed = localStorage.getItem("sheep") || ""; } catch {}
+const away = () => fields().includes(strayed) ? strayed : "";
+function stray(el) {
+  if (el.classList.contains("walk")) return;
+  const pool = fields();
+  strayed = here()[0] === "about" ? pool[Math.floor(Math.random() * pool.length)] : "";
+  try { localStorage.setItem("sheep", strayed); } catch {}
+  const gone = () => el.style.visibility = "hidden";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return gone();
+  const { left, width } = el.getBoundingClientRect(), far = document.documentElement.clientWidth - left + 10;
+  el.classList.add("walk");
+  el.animate([{ transform: "none" }, { transform: `translateX(${far}px)` }], { duration: far / width / 1.9 * 1000, fill: "forwards" }).onfinish = e => { gone(); e.target.cancel(); };
+}
+
 function draw(moved) {
   let [page, id] = here();
   if (!shown(page)) [page, id] = ["home", ""];
@@ -165,8 +185,8 @@ function draw(moved) {
   if (box?.open && !(OPENS[page] && x)) box.close();
   const body = x && pieces[page] ? `<main class="wrap piece">${back(page)}${pieces[page](x)}</main>` : views[page]();
   document.getElementById("site").innerHTML = page === "invigorate" ? body : `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.filter(shown).map(p =>
-    `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
-    <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.${SITE.samples ? "<br>Some of these are samples, until the real ones go up." : ""}</p><div class="last"><button class="do" type="button" data-random>Show me something random</button><a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a></div></div></footer>`;
+    `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}${away() === page && !(x && pieces[page]) ? `<div class="field wrap">${sheep("A sheep")}</div>` : ""}
+    <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.</p><div class="last"><button class="do" type="button" data-random>Show me something random</button><a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a></div></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
   if (page === "audio") wireAudio();
   if (x && OPENS[page]) OPENS[page](id);
@@ -174,8 +194,9 @@ function draw(moved) {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-win],[data-photo],[data-event],[data-still],[data-random],[data-copy]"); if (!t) return;
+  const t = e.target.closest("[data-win],[data-photo],[data-event],[data-still],[data-random],[data-copy],[data-sheep]"); if (!t) return;
   if (t.dataset.win) { const w = t.closest(".win"), s = t.dataset.win; setWin(w, w.classList.contains(s) ? "" : s); }
+  else if ("sheep" in t.dataset) stray(t);
   else if (t.dataset.photo) openPhoto(t.dataset.photo);
   else if (t.dataset.event) openEvent(t.dataset.event);
   else if (t.dataset.still) openStill(+t.dataset.still);
@@ -186,5 +207,7 @@ document.addEventListener("click", e => {
 });
 addEventListener("keydown", e => { const w = e.key === "Escape" && document.querySelector(".win.max"); if (w) setWin(w, ""); });
 addEventListener("hashchange", () => draw(true));
+// Coming back with the browser's Back button shows a saved page, so put the sheep where it is now.
+addEventListener("pageshow", e => { if (!e.persisted) return; try { strayed = localStorage.getItem("sheep") || ""; } catch {} if (here()[0] === "about" || document.querySelector(".field") || away() === here()[0]) draw(); });
 draw();
 }
