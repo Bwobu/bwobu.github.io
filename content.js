@@ -109,6 +109,7 @@ const PROJECTS = [
    The first photo is the cover, and the rest show as layers behind it, in this order. */
 const PHOTOS = [
   { id: "limbo", title: "Limbo", photos: ["media/limbo-1.jpg", "media/limbo-2.jpg", "media/limbo-3.jpg", "media/limbo-4.jpg", "media/limbo-5.jpg"] },
+  { id: "untitled-9", title: "Untitled (2026)", file: "media/untitled-9.jpg", alt: "A ring of blurred hands touching fingertips in the dark, in black and white" },
   { id: "untitled-1", title: "Untitled (2023)", file: "media/untitled-1.jpg", alt: "People far off on a grassy hill under a pale sky" },
   { id: "untitled-2", title: "Untitled (2024)", file: "media/untitled-2.jpg", alt: "White cliffs above a pebble beach and breaking waves" },
   { id: "untitled-3", title: "Untitled (2023)", file: "media/untitled-3.jpg", alt: "A gull flying past brick houses, with an orange light leak" },
