@@ -53,7 +53,7 @@ const SITE = {
       { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights.jpg", whole: true },
     ] },
     { title: "Watching", items: [
-      { title: "HBO's Harry Potter and the Philosopher's Stone", by: "2026", line: "HBO's Harry Potter and the Philosopher's Stone", link: "https://www.youtube.com/watch?v=5wUzpKCAD6k" },
+      { title: "Wuthering Heights", by: "2026", line: "Wuthering Heights (2026)", link: "https://www.youtube.com/watch?v=3fLCdIYShEQ" },
     ] },
   ],
 
