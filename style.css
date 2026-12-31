@@ -217,7 +217,7 @@ body[data-page=home] .field{margin-top:12px}
 .field .beast{width:40px;height:40px;margin-bottom:-1px}
 #site{overflow-x:clip}
 .soon-big{font:400 clamp(30px,3.4vw,42px)/1.3 var(--sans);letter-spacing:-.03em}
-.tracks:empty{display:none}
+.tracks:empty,.list:empty{display:none}
 .stage{position:relative}
 .start{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer}
 .start .play{font-size:18px;line-height:44px;padding:0 16px}
