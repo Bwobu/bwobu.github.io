@@ -9,7 +9,7 @@
 
 const SITE = {
   name: "Norbu",
-  tagline: "Videos, projects, photos and writing, all in one place.",
+  tagline: "Videos, audio, projects, photos and writing, all in one place.",
   picture: "media/flower.jpg",
 
   // The little facts in your profile box. Add, change or delete lines.
@@ -80,6 +80,13 @@ const VIDEOS = [
   { id: "lights-clip", title: "Out of focus", note: "Traffic, more or less.", file: "media/lights-clip.mp4", cover: "media/lights.jpg",
     text: ["A sample description. One short paragraph looks fine here too."],
     stills: ["media/lights-still-1.jpg", "media/lights-still-2.jpg", "media/lights-still-3.jpg"] },
+];
+
+/* AUDIO. Put an .mp3 in media. "cover" and "note" are optional. */
+const AUDIO = [
+  { id: "track-1", title: "Sample track 1", note: "Slow chords.", file: "media/track-1.mp3", cover: "media/lights.jpg" },
+  { id: "track-2", title: "Sample track 2", note: "Something plucked.", file: "media/track-2.mp3", cover: "media/moon.jpg" },
+  { id: "track-3", title: "Sample track 3", note: "A bit faster.", file: "media/track-3.mp3", cover: "media/check.jpg" },
 ];
 
 /* PROJECTS

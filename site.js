@@ -1,16 +1,16 @@
 /* Draws every page from content.js. You shouldn't need to edit this file. */
 {
-const PAGES = { home: "index.html", videos: "videos.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html" };
-const NAMES = { videos: "Videos", projects: "Projects", photos: "Photos", writing: "Writing", events: "Events", about: "About" };
-const LISTS = { videos: VIDEOS, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
-const KIND = { videos: "Video", projects: "Project", photos: "Photo", writing: "Writing", events: "Event" };
+const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html" };
+const NAMES = { videos: "Videos", audio: "Audio", projects: "Projects", photos: "Photos", writing: "Writing", events: "Events", about: "About" };
+const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
+const KIND = { videos: "Video", audio: "Audio", projects: "Project", photos: "Photo", writing: "Writing", events: "Event" };
 const ONE_FILE = document.documentElement.hasAttribute("data-one-file"); // preview mode: all pages inside one
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const safe = u => /^(https?:|mailto:|media\/)/i.test(u) ? esc(u) : "#";
 const url = (page, id) => ONE_FILE ? `#${page}${id ? "--" + id : ""}` : PAGES[page] + (id ? "#" + id : "");
 const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
-const cover = x => x.cover || x.poster || x.file;
+const cover = x => x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
 const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${eager ? "" : ' loading="lazy"'}>`;
 const all = Object.entries(LISTS).flatMap(([page, list]) => list.map(x => ({ page, x })));
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -31,12 +31,16 @@ const views = {
         <dl>${SITE.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       </div></section>
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
-        `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text[0])}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>
+        `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>
     </div></main>
-    <div class="doors">${[["videos", "clip", "clips"], ["projects", "project", "projects"], ["photos", "photo", "photos"], ["writing", "piece", "pieces"], ["events", "event", "events"]].map(([p, a, b]) =>
+    <div class="doors">${[["videos", "clip", "clips"], ["audio", "track", "tracks"], ["projects", "project", "projects"], ["photos", "photo", "photos"], ["writing", "piece", "pieces"], ["events", "event", "events"]].map(([p, a, b]) =>
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${count(LISTS[p].length, a, b)}</span></a>`).join("")}</div>`;
   },
   videos: () => tiles("videos", '<span class="play">Play</span>'),
+  audio: () => `<main class="wrap"><h1>Audio</h1><div class="tracks">${AUDIO.map(x =>
+    `<article class="track" id="track-row-${esc(x.id)}">${x.cover ? pic(x) : ""}<div><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}
+      <div class="ctl"><button type="button" data-play aria-label="Play ${esc(x.title)}">${icon("M4 2.5v11l9-5.5z")}</button><input type="range" min="0" max="1000" value="0" aria-label="Position in ${esc(x.title)}"><span class="time">0:00</span></div>
+      <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap"><h1>Photos</h1><div class="wall">${PHOTOS.map(x =>
     `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${esc(x.title)}">${pic(x)}</button>`).join("")}</div></main>`,
@@ -69,6 +73,20 @@ function setWin(w, state) { // state: "min", "max" or "" for normal size
 }
 const tiles = (page, tag) => `<main class="wrap"><h1>${NAMES[page]}</h1><div class="tiles">${LISTS[page].map(x =>
   `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3><p>${esc(x.note)}</p></a>`).join("")}</div></main>`;
+
+const clock = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
+function wireAudio() {
+  document.querySelectorAll(".track").forEach(row => {
+    const a = row.querySelector("audio"), b = row.querySelector("[data-play]"), r = row.querySelector("input"), t = row.querySelector(".time"), name = row.querySelector("h3").textContent;
+    const tick = () => { if (a.duration) r.value = a.currentTime / a.duration * 1000; r.style.setProperty("--at", r.value / 10 + "%"); t.textContent = `${clock(a.currentTime)} / ${clock(a.duration)}`; };
+    const face = () => { b.innerHTML = icon(a.paused ? "M4 2.5v11l9-5.5z" : "M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"); b.setAttribute("aria-label", (a.paused ? "Play " : "Pause ") + name); };
+    b.addEventListener("click", () => a.paused ? a.play().catch(() => {}) : a.pause());
+    a.addEventListener("play", () => { document.querySelectorAll("audio").forEach(o => o !== a && o.pause()); face(); });
+    a.addEventListener("pause", face);
+    for (const e of ["timeupdate", "loadedmetadata", "ended"]) a.addEventListener(e, tick);
+    r.addEventListener("input", () => { if (a.duration) a.currentTime = r.value / 1000 * a.duration; tick(); });
+  });
+}
 
 function player(x) {
   const yt = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(x.link || "");
@@ -109,7 +127,7 @@ function openStill(n) {
   if (x) openPictures(x.stills.map((file, k) => ({ file, title: `${x.title}, still ${k + 1}` })), n);
 }
 
-function draw() {
+function draw(moved) {
   const [page, id] = here();
   const x = id && LISTS[page]?.find(p => p.id === id);
   document.body.dataset.page = page;
@@ -120,7 +138,9 @@ function draw() {
     `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
     <footer><div class="wrap"><p>${SITE.samples ? "Sample pieces, until the real ones go up." : esc(SITE.name)}</p><button class="do" type="button" data-random>Show me something random</button></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
+  if (page === "audio") wireAudio();
   if (x && OPENS[page]) OPENS[page](id);
+  if (x && page === "audio") document.getElementById("track-row-" + id).scrollIntoView({ block: "center" }); else if (moved) scrollTo(0, 0);
 }
 
 document.addEventListener("click", e => {
@@ -135,6 +155,6 @@ document.addEventListener("click", e => {
   } else navigator.clipboard.writeText(SITE.email).then(() => t.textContent = "Copied", () => {});
 });
 addEventListener("keydown", e => { const w = e.key === "Escape" && document.querySelector(".win.max"); if (w) setWin(w, ""); });
-addEventListener("hashchange", () => { draw(); scrollTo(0, 0); });
+addEventListener("hashchange", () => draw(true));
 draw();
 }
