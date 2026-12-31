@@ -20,10 +20,10 @@ const SITE = {
   ],
 
   // The signs after your name on the About page. "label" shows when someone hovers.
-  // Use a picture, or a single character or emoji:  { label: "Peace", text: "☮" }
+  // Keep them plain black. Use a picture, or a single character:  { label: "Peace", text: "☮" }
   signs: [
-    { label: "Taurus", picture: "media/sign-taurus.svg" },
-    { label: "Year of the Goat", picture: "media/sign-goat.svg" },
+    { label: "Taurus", picture: "media/taurus.svg" },
+    { label: "Year of the Goat", picture: "media/goat.svg" },
   ],
 
   // Longer text for the About page. Each "..." is one paragraph.
