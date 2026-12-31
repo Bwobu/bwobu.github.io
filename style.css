@@ -90,6 +90,12 @@ h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-
 .contact h2{background:#111;color:#fff}
 .contact a,.contact .soon{display:block;padding:12px 0;font-size:20px;overflow-wrap:anywhere}
 .contact .in>*+*{border-top:1px dotted #111}
+.name{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.name h2{font-size:clamp(32px,5vw,52px);line-height:1;font-weight:800;letter-spacing:-.035em;margin-right:6px}
+.name img,.name span{width:clamp(38px,4.6vw,48px);height:clamp(38px,4.6vw,48px)}
+.name span{display:grid;place-items:center;font-size:clamp(30px,4vw,42px);line-height:1}
+.name+.about{margin-top:clamp(20px,3vw,32px)}
+main.wrap>h1+.name{margin-top:16px}
 /* About page windows */
 .desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;margin-top:clamp(36px,5vw,64px)}
 .win{background:#fff;color:#111;border:2px solid #111}

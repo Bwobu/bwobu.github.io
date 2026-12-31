@@ -44,7 +44,8 @@ const views = {
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
-  about: () => `<main class="wrap"><h1>About</h1><div class="about"><div class="words">${paras(SITE.about)}</div>
+  about: () => `<main class="wrap"><h1>About</h1><div class="name"><h2>${esc(SITE.name)}</h2>${(SITE.signs || []).map(s => s.picture
+    ? `<img src="${safe(s.picture)}" alt="${esc(s.label)}" title="${esc(s.label)}">` : `<span role="img" aria-label="${esc(s.label)}" title="${esc(s.label)}">${esc(s.text)}</span>`).join("")}</div><div class="about"><div class="words">${paras(SITE.about)}</div>
     <section class="box contact"><h2>Contacting ${esc(SITE.name)}</h2><div class="in">
       ${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><div><button class="do" type="button" data-copy>Copy address</button></div>` : `<p class="soon">Your email address goes here.</p>`}
       ${SITE.links.length ? SITE.links.map(([t, u]) => `<a href="${safe(u)}">${esc(t)}</a>`).join("") : SITE.samples ? `<p class="soon">Links to your other accounts go here.</p>` : ""}
@@ -56,7 +57,7 @@ const apple = x => /^https:\/\/music\.apple\.com\//.test(x.player || "") ? `<ifr
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
-  <ul>${w.items.map(x => `<li>${apple(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
+  <ul>${w.items.map(x => `<li>${apple(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link || x.player ? `<a href="${safe(x.link || x.player)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
 function setWin(w, state) { // state: "min", "max" or "" for normal size
   document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));
   w.classList.toggle("min", state === "min"); w.classList.toggle("max", state === "max");

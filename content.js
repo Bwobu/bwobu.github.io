@@ -19,6 +19,13 @@ const SITE = {
     ["Last updated", "add a date"],
   ],
 
+  // The signs after your name on the About page. "label" shows when someone hovers.
+  // Use a picture, or a single character or emoji:  { label: "Peace", text: "☮" }
+  signs: [
+    { label: "Taurus", picture: "media/sign-taurus.svg" },
+    { label: "Year of the Goat", picture: "media/sign-goat.svg" },
+  ],
+
   // Longer text for the About page. Each "..." is one paragraph.
   about: [
     "This is where your bio goes. Two or three sentences is plenty: who you are, what you make, and what you want people to write to you about.",
