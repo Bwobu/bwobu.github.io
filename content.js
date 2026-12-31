@@ -136,3 +136,9 @@ const WRITING = [
   { id: "short-one", title: "A short one", date: "",
     text: ["Short pieces work too. This one is two sentences."] },
 ];
+
+/* INVIGORATE. The log on the hidden page, shown under the big picture, newest first.
+   Leave out any part an entry doesn't have:
+   { date: "January 2, 2027", title: "...", text: ["One paragraph.", "Another."], photos: ["media/a.jpg"] }, */
+const INVIGORATE = [
+];

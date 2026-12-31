@@ -211,3 +211,10 @@ footer{position:relative}
 .invigorate a{top:20px;padding:10px 0;font:700 17px/1.3 var(--sans)}
 .invigorate h1{bottom:clamp(20px,4vw,40px);font-size:clamp(52px,11vw,150px);line-height:.95}
 @media(max-width:560px){.red{left:auto;right:26px}}
+.log{background:#14061c;color:#ffe6cf;padding:clamp(40px,7vw,90px) clamp(16px,4vw,40px)}
+.log article{max-width:660px;margin:0 auto}
+.log article+article{margin-top:56px;padding-top:56px;border-top:1px dotted}
+.log .when{font:600 16px/1.4 var(--sans);color:#ff7a6b}
+.log h2{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:4px 0 16px}
+.log p{font-size:21px;line-height:1.5}.log p.when{font-size:16px}.log p:not(.when)+p{margin-top:1em}
+.log img{width:100%;height:auto;margin-top:22px}

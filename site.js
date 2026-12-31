@@ -31,7 +31,8 @@ function here() {
 
 const views = {
   // The hidden page. The only way in is the little red figure at the bottom of the front page.
-  invigorate: () => `<main class="invigorate"><img src="media/invigorate.jpg" alt="A glowing red figure with one arm raised over its head"><a href="${url("home")}">Back</a><h1>Invigorate</h1></main>`,
+  invigorate: () => `<main class="invigorate"><img src="media/invigorate.jpg" alt="A glowing red figure with one arm raised over its head"><a href="${url("home")}">Back</a><h1>Invigorate</h1></main>${INVIGORATE.length ? `<div class="log">${INVIGORATE.map(x =>
+    `<article>${x.date ? `<p class="when">${esc(x.date)}</p>` : ""}${x.title ? `<h2>${esc(x.title)}</h2>` : ""}${paras(x.text || [])}${(x.photos || []).map(p => `<img src="${safe(p)}" alt="${esc(x.title || x.date)}" loading="lazy">`).join("")}</article>`).join("")}</div>` : ""}`,
   home() {
     const top = SITE.top8.map(id => all.find(a => a.x.id === id)).filter(Boolean);
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
