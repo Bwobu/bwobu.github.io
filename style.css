@@ -1,9 +1,10 @@
-:root{--blue:#2230f0;--ink:#111;--paper:#fff;--pink:#ffbfdc;--orange:#ff7426;--yellow:#ffd62e;--bg:var(--blue);--fg:#fff;--line:currentColor;
+/* --av is the Audio Visual color. It was black, #111. */
+:root{--av:#d3202c;--blue:#2230f0;--ink:#111;--paper:#fff;--pink:#ffbfdc;--orange:#ff7426;--yellow:#ffd62e;--bg:var(--blue);--fg:#fff;--line:currentColor;
 --sans:Archivo,"Helvetica Neue",Arial,sans-serif;--serif:"Times New Roman",Times,serif}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:19px/1.5 var(--serif);overflow-x:clip}
-body[data-page=videos]{--bg:#111;--fg:#fff}
+body[data-page=videos]{--bg:var(--av);--fg:#fff}
 body[data-page=audio]{--bg:#5a24c9;--fg:#fff}
 body[data-page=projects]{--bg:var(--orange);--fg:#111}
 body[data-page=photos]{--bg:#fff;--fg:#111}
@@ -53,7 +54,7 @@ a:hover>.pic img{transform:scale(1.04)}
 .doors a{padding:26px clamp(14px,1.7vw,28px) 30px;text-decoration:none;font:800 clamp(24px,2.5vw,36px)/1.05 var(--sans);letter-spacing:-.03em}
 .doors a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .doors span{display:block;font:17px/1.4 var(--serif);letter-spacing:0;margin-top:6px}
-.d-videos{background:#111;color:#fff}.d-projects{background:var(--orange);color:#111}.d-photos{background:#fff;color:#111}.d-visual{background:#fff;color:#111}.d-audio{background:#5a24c9;color:#fff}.d-events{background:#d3202c;color:#fff}.d-writing{background:var(--pink);color:#111}
+.d-videos{background:var(--av);color:#fff}.d-projects{background:var(--orange);color:#111}.d-photos{background:#fff;color:#111}.d-visual{background:#fff;color:#111}.d-audio{background:#5a24c9;color:#fff}.d-events{background:#d3202c;color:#fff}.d-writing{background:var(--pink);color:#111}
 
 /* sections */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
