@@ -29,8 +29,7 @@ const SITE = {
 
   // Longer text for the About page. Each "..." is one paragraph.
   about: [
-    "This is where your bio goes. Two or three sentences is plenty: who you are, what you make, and what you want people to write to you about.",
-    "A second paragraph is optional. Delete this line if one is enough.",
+    "I am Norbu and I have fun making a variety of things. This is where I keep them.",
   ],
 
   // Anyone can see this address, so use one you are happy to make public.
