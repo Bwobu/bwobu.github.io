@@ -124,8 +124,8 @@ const PHOTOS = [
   { id: "untitled-2", title: "Untitled (2024)", file: "media/untitled-2.jpg", alt: "White cliffs above a pebble beach and breaking waves" },
   { id: "untitled-3", title: "Untitled (2023)", file: "media/untitled-3.jpg", alt: "A gull flying past brick houses, with an orange light leak" },
   { id: "untitled-4", title: "Untitled (2024)", file: "media/untitled-4.jpg", alt: "People sitting inside a wooden boat, lit from the windows" },
-  { id: "untitled-5", title: "Untitled (2024)", file: "media/untitled-5.jpg", alt: "A long tunnel with curved walls and a lit ceiling" },
-  { id: "untitled-6", title: "Untitled (2024)", file: "media/untitled-6.jpg", alt: "A sign reading JEALOUS on a rooftop, in black and white" },
+  { id: "untitled-5", title: "Tunnel Vision (2024)", file: "media/untitled-5.jpg", alt: "A long tunnel with curved walls and a lit ceiling" },
+  { id: "untitled-6", title: "JEALOUS (2024)", file: "media/untitled-6.jpg", alt: "A sign reading JEALOUS on a rooftop, in black and white" },
   { id: "untitled-7", title: "Untitled (2023)", file: "media/untitled-7.jpg", alt: "A person in a blue hooded coat standing in a red phone box" },
   { id: "untitled-8", title: "Untitled (2024)", file: "media/untitled-8.jpg", alt: "Three people on a red bench in the woods as someone walks by" },
   { id: "editorial", title: "Editorial", label: "Collection", quiet: true, alt: "A person with a black bob lying on a striped blanket under a lamp, holding a cigarette", shoots: [
