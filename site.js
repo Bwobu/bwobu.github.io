@@ -35,7 +35,7 @@ const views = {
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
       <section class="box me"><h2>${esc(SITE.name)}</h2><div class="in">
         <img src="${safe(SITE.picture)}" alt="${esc(SITE.name)}"><p>${esc(SITE.tagline)}</p>
-        <dl>${SITE.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+        <dl>${SITE.facts.filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       </div></section>
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
         `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>

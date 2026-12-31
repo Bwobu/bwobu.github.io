@@ -13,10 +13,11 @@ const SITE = {
   picture: "media/norbu.jpg", // you, on the front page and the About page
 
   // The little facts in your profile box. Add, change or delete lines.
+  // A line with nothing in the second quotes stays hidden.
   facts: [
-    ["Making", "add what you're working on"],
+    ["Making", ""],
     ["Listening to", "Wuthering Heights, Charli xcx"],
-    ["Last updated", "add a date"],
+    ["Last updated", "December 30, 2026"],
   ],
 
   // The signs after your name on the About page. "label" shows when someone hovers.
