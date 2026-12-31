@@ -51,10 +51,10 @@ const SITE = {
       { title: "Wuthering Heights", by: "Charli xcx", player: "https://music.apple.com/us/album/wuthering-heights/1852566184" },
     ] },
     { title: "Reading", items: [
-      { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights-1847.jpg", whole: true },
+      { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights.jpg", whole: true },
     ] },
     { title: "Watching", items: [
-      { title: "Harry Potter", by: "HBO series, 2026", cover: "media/watching.svg" },
+      { title: "HBO's Harry Potter and the Philosopher's Stone", by: "2026", line: "HBO's Harry Potter and the Philosopher's Stone", cover: "media/watching.svg" },
     ] },
   ],
 

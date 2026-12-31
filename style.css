@@ -153,7 +153,7 @@ button:focus-visible>.prints,a:focus-visible>.prints{--s:min(20px,calc(90px / va
 .win span{font-size:17px}
 .win img{display:none;width:100%;aspect-ratio:4/3;object-fit:cover}
 .win li:first-child img{display:block}
-.win img.whole{aspect-ratio:auto;height:450px;object-fit:contain;background:#efe9da}
+.win img.whole{aspect-ratio:auto;height:450px;object-fit:contain}
 .win .music{width:100%;border:0;border-radius:10px;background:#eee}
 .win.min{align-self:start}.win.min ul{display:none}.win.min .top{border-bottom:0}
 .win.max{position:fixed;inset:clamp(10px,3vw,36px);z-index:5;display:flex;flex-direction:column;box-shadow:0 0 0 100vmax rgb(0 0 0/.55)}
