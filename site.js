@@ -117,7 +117,9 @@ function player(x) {
   const vm = /vimeo\.com\/(?:video\/)?(\d+)/.exec(x.link || "");
   const src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : "";
   if (src) return `<iframe src="${src}" title="${esc(x.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  return `<video${x.silent ? ' class="silent"' : ""} src="${safe(x.file)}" poster="${safe(x.cover || "")}" controls autoplay muted loop playsinline></video>`;
+  const v = `src="${safe(x.file)}" poster="${safe(x.cover || "")}" loop playsinline`;
+  // No sound: plays by itself. With sound: waits for a press, so it's never playing silently.
+  return x.silent ? `<video class="silent" ${v} controls autoplay muted></video>` : `<video ${v} preload="metadata"></video><button class="start" type="button" data-start aria-label="Play with sound"><span class="play">Play</span></button>`;
 }
 const pieces = {
   videos: x => `<h1>${esc(x.title)}</h1><div class="watch"><div class="stage">${player(x)}</div><div class="words">${paras(x.text?.length ? x.text : x.note ? [x.note] : [])}<p class="ask">Full video available <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Full video request: " + x.title)}&amp;body=${encodeURIComponent(`Hi ${SITE.name}, I saw the clip of ${x.title} on your site and would love to see the full video.`)}">upon request</a>.</p></div></div>${x.stills?.length ? `<h2 class="sub">Stills</h2><div class="stills">${x.stills.map((s, i) =>
@@ -189,14 +191,20 @@ function draw(moved) {
     <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.</p><div class="last"><button class="do" type="button" data-random>Show me something random</button><a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a></div></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
   if (page === "audio") wireAudio();
+  const v = document.querySelector(".stage [data-start]")?.previousElementSibling;
+  if (v) {
+    v.addEventListener("play", () => { v.controls = true; v.nextElementSibling?.remove(); });
+    if (moved && navigator.userActivation?.isActive !== false) v.play().catch(() => {}); // opened with a click: start right away if the browser allows sound
+  }
   if (x && OPENS[page]) OPENS[page](id);
   if (x && page === "audio") document.getElementById("track-row-" + id).scrollIntoView({ block: "center" }); else if (moved) scrollTo(0, 0);
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-win],[data-photo],[data-event],[data-still],[data-random],[data-copy],[data-sheep]"); if (!t) return;
+  const t = e.target.closest("[data-win],[data-photo],[data-event],[data-still],[data-random],[data-copy],[data-sheep],[data-start]"); if (!t) return;
   if (t.dataset.win) { const w = t.closest(".win"), s = t.dataset.win; setWin(w, w.classList.contains(s) ? "" : s); }
   else if ("sheep" in t.dataset) stray(t);
+  else if ("start" in t.dataset) { const v = t.previousElementSibling; v.play().catch(() => {}); v.focus(); }
   else if (t.dataset.photo) openPhoto(t.dataset.photo);
   else if (t.dataset.event) openEvent(t.dataset.event);
   else if (t.dataset.still) openStill(+t.dataset.still);

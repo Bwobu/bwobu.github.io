@@ -222,3 +222,7 @@ body[data-page=home] .field{margin-top:12px}
 #site{overflow-x:clip}
 .soon-big{font:800 clamp(30px,3.4vw,42px)/1.3 var(--sans);letter-spacing:-.03em}
 .tracks:empty{display:none}
+.stage{position:relative}
+.start{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer}
+.start .play{font-size:18px;line-height:44px;padding:0 16px}
+.start:hover .play{background:#fff}
