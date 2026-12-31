@@ -54,7 +54,7 @@ const SITE = {
       { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights-1847.jpg", whole: true },
     ] },
     { title: "Watching", items: [
-      { title: "Harry Potter", by: "The whole series", line: "Harry Potter, the whole series", cover: "media/watching.svg" },
+      { title: "Harry Potter", by: "HBO series, 2026", cover: "media/watching.svg" },
     ] },
   ],
 
