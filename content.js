@@ -109,8 +109,8 @@ const PROJECTS = [
 /* PHOTOS. They keep their own shape, so tall and wide both work.
    One photo:  { id: "clouds", title: "Straight up", file: "media/clouds.jpg" }
    An album:   { id: "trip", title: "The trip", photos: ["media/a.jpg", "media/b.jpg"] }
-   Albums sit in with the single photos and get a little door in the corner.
-   The first photo is the cover. The second one shows through the door. */
+   Albums sit in with the single photos and look like a block of prints.
+   The first photo is the cover, and the rest show as layers behind it, in this order. */
 const PHOTOS = [
   { id: "limbo", title: "Limbo", photos: ["media/limbo-1.jpg", "media/limbo-2.jpg", "media/limbo-3.jpg", "media/limbo-4.jpg", "media/limbo-5.jpg"] },
   { id: "windows", title: "Everyone's home", photos: ["media/windows.jpg", "media/windows-2.jpg", "media/windows-3.jpg", "media/windows-4.jpg"] },
