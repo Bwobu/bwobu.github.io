@@ -5,10 +5,19 @@ Plain files, no build step. Open `index.html` in a browser to see it.
 ## Change something
 Everything you see comes from `content.js`: your name, bio, email, links, your Favorites and every piece.
 
+## Swap what you're listening to, reading or watching
+In `content.js`, find `windows`. Each window has one entry, and it shows on both the About page and the front page.
+
+- **Listening to:** change `title`, `by` and `link`. The link is an Apple Music album or song (Share > Copy Link), and it becomes a player.
+- **Reading:** put a picture of the cover in `media/`, then change `title`, `by` and `cover`.
+- **Watching:** change `title`, `by` and `link`. The link is the official trailer on YouTube, and it becomes a player. If YouTube says the video can't play on other sites, add `embed: false`, and the title links to the trailer instead.
+
+`line` is optional: it's what the front page says instead of the title and `by`. Change or delete it when you swap.
+
 ## Add a piece
 1. Put the image or clip in `media/`.
 2. In `content.js`, copy an existing block in the right list, paste it, and change the id, title and file name.
-3. To feature it on the front page, put its id in `top8`.
+3. To feature it on the front page, put its id in `top8` (the Favorites).
 
 Keep photos around 2000 px wide and clips under 25 MB (GitHub's limit for uploads in the browser). Put longer videos on YouTube or Vimeo and use `link:` instead of `file:`.
 

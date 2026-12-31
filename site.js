@@ -81,13 +81,14 @@ const views = {
     ${SITE.windows?.length ? `<div class="desk">${SITE.windows.map(win).join("")}</div>` : ""}</main>`,
 };
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-const apple = x => ONE_FILE && x.player ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.player || "") ? `<iframe class="music" src="${esc(x.player.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.player) ? 175 : 450}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
+const apple = x => ONE_FILE && /music\.apple\.com/.test(x.link || "") ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.link || "") ? `<iframe class="music" src="${esc(x.link.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.link) ? 175 : 450}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
+const youtube = u => /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(u || "")?.[1] || "";
 // A YouTube trailer in a window. It waits for a press. YouTube needs to know which site is asking, hence referrerpolicy.
-const trailer = x => { const id = /^[\w-]{11}$/.test(x.youtube || "") && !ONE_FILE ? x.youtube : ""; return id ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Trailer: ${esc(x.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>` : ""; };
+const trailer = x => { const id = x.embed !== false && !ONE_FILE && youtube(x.link); return id ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Trailer: ${esc(x.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>` : ""; };
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
-  <ul>${w.items.map(x => `<li>${apple(x) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link || x.player ? `<a href="${safe(x.link || x.player)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
+  <ul>${w.items.map(x => `<li>${apple(x) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
 function setWin(w, state) { // state: "min", "max" or "" for normal size
   if (state === "min") w.querySelectorAll(".trailer").forEach(f => f.replaceWith(f.cloneNode())); // a fresh frame stops the video
   document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));
@@ -116,9 +117,9 @@ function wireAudio() {
 }
 
 function player(x) {
-  const yt = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(x.link || "");
+  const yt = youtube(x.link);
   const vm = /vimeo\.com\/(?:video\/)?(\d+)/.exec(x.link || "");
-  const src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : "";
+  const src = yt ? `https://www.youtube-nocookie.com/embed/${yt}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : "";
   if (src) return `<iframe src="${src}" title="${esc(x.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   const v = `src="${safe(x.file)}" poster="${safe(x.cover || "")}" loop playsinline`;
   // No sound: plays by itself. With sound: waits for a press, so it's never playing silently.

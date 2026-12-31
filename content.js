@@ -39,23 +39,22 @@ const SITE = {
   // Example: ["Instagram", "https://instagram.com/yourname"]
   links: [],
 
-  // The windows on the About page. The first line in each is shown big, with its picture,
-  // and also goes in the profile box on the front page. Change it here and both change.
-  // "line" is optional: other words for the front page.
-  // "youtube" is optional: the code after watch?v= in a YouTube address. It shows instead of the cover.
-  // "by" is the artist, author or director. "cover" and "link" are optional.
-  // For music, use  player:  with the album or song link from Apple Music (Share > Copy Link)
-  // instead of a cover.  whole: true  shows a tall picture without cropping it.
-  // To put a picture in: cover: "media/album.jpg"    To link: link: "https://..."
+  // WHAT YOU'RE INTO RIGHT NOW: the three windows on the About page. The first entry in each also goes in
+  // the profile box on the front page, so change it here and both change. To swap one, change:
+  //   Listening to: title, by (the artist), and link: an Apple Music album or song (Share > Copy Link).
+  //   Reading:      title, by (the author), and cover: a picture of the cover, in the media folder.
+  //   Watching:     title, by (the year), and link: the official trailer on YouTube.
+  //                 If YouTube won't let it play on other sites, add  embed: false  and a cover. The title links to it.
+  // "line" is optional: other words for the front page. "whole: true" shows a tall cover uncropped.
   windows: [
     { title: "Listening to", items: [
-      { title: "Wuthering Heights", by: "Charli xcx", player: "https://music.apple.com/us/album/wuthering-heights/1852566184" },
+      { title: "Wuthering Heights", by: "Charli xcx", link: "https://music.apple.com/us/album/wuthering-heights/1852566184" },
     ] },
     { title: "Reading", items: [
       { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights.jpg", whole: true },
     ] },
     { title: "Watching", items: [
-      { title: "HBO's Harry Potter and the Philosopher's Stone", by: "2026", line: "HBO's Harry Potter and the Philosopher's Stone", youtube: "5wUzpKCAD6k", cover: "media/watching.svg" },
+      { title: "HBO's Harry Potter and the Philosopher's Stone", by: "2026", line: "HBO's Harry Potter and the Philosopher's Stone", link: "https://www.youtube.com/watch?v=5wUzpKCAD6k" },
     ] },
   ],
 
