@@ -62,7 +62,7 @@ const SITE = {
   samples: true,
 
   // The eight pieces on the front page, by id, in order.
-  top8: ["sea-clip", "windows", "rays", "why-a-website", "flower", "check-clip", "moon", "clouds"],
+  top8: ["sea-clip", "limbo", "rays", "why-a-website", "flower", "check-clip", "moon", "clouds"],
 };
 
 /* VIDEOS
@@ -110,6 +110,7 @@ const PROJECTS = [
    Albums sit in with the single photos and get a little door in the corner.
    The first photo is the cover. The second one shows through the door. */
 const PHOTOS = [
+  { id: "limbo", title: "Limbo", photos: ["media/limbo-1.jpg", "media/limbo-2.jpg", "media/limbo-3.jpg", "media/limbo-4.jpg", "media/limbo-5.jpg"] },
   { id: "windows", title: "Everyone's home", photos: ["media/windows.jpg", "media/windows-2.jpg", "media/windows-3.jpg", "media/windows-4.jpg"] },
   { id: "sea", title: "Low sun, going", photos: ["media/sea.jpg", "media/sea-2.jpg", "media/sea-3.jpg", "media/sea-4.jpg"] },
   { id: "clouds", title: "Straight up", file: "media/clouds.jpg" },

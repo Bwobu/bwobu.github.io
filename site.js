@@ -158,7 +158,7 @@ function draw(moved) {
   const body = x && pieces[page] ? `<main class="wrap piece">${back(page)}${pieces[page](x)}</main>` : views[page]();
   document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.filter(shown).map(p =>
     `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
-    <footer><div class="wrap"><p>${SITE.samples ? "Sample pieces, until the real ones go up." : esc(SITE.name)}</p><button class="do" type="button" data-random>Show me something random</button></div></footer>`;
+    <footer><div class="wrap"><p>${SITE.samples ? "Some of these are samples, until the real ones go up." : esc(SITE.name)}</p><button class="do" type="button" data-random>Show me something random</button></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
   if (page === "audio") wireAudio();
   if (x && OPENS[page]) OPENS[page](id);
