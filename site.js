@@ -53,7 +53,7 @@ const views = {
         <img src="${safe(SITE.picture)}" alt="${esc(SITE.name)}"><p>${esc(SITE.tagline)}</p>
         <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       </div></section>
-      <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
+      <section class="box"><h2>Favorites<svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 1 12 1 7.2 1 3.6 3.7 1 7 1c2.100 0 3.900 1.100 5 2.900C13.100 2.100 14.900 1 17 1c3.300 0 6 2.600 6 6.200C23 12 19 16 12 21.500z"/></svg></h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
         `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${kind(page, x)}</span></a></li>`).join("")}</ol></div></section>
     </div></main>
     <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", VISUAL.filter(shown).map(p => NAMES[p]).join(", ").toLowerCase().replace(/^./, c => c.toUpperCase())], ["events", count(EVENTS.length, "event", "events")]].filter(([p]) => shown(p)).map(([p, t]) =>

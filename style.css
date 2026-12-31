@@ -207,3 +207,4 @@ body[data-page=writing] .red img{filter:grayscale(1) brightness(2.3)} /* red on 
 .name b{display:block;font:700 15px/1.25 var(--sans)}
 .watch .ask:first-child{margin-top:0}
 video.silent::-webkit-media-controls-mute-button,video.silent::-webkit-media-controls-volume-slider,video.silent::-webkit-media-controls-volume-control-container{display:none}
+.heart{width:.95em;height:.87em;margin-left:.4em;fill:#fff;vertical-align:-.08em}

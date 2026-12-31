@@ -3,7 +3,7 @@
 Plain files, no build step. Open `index.html` in a browser to see it.
 
 ## Change something
-Everything you see comes from `content.js`: your name, bio, email, links, the Top 8 and every piece.
+Everything you see comes from `content.js`: your name, bio, email, links, your Favorites and every piece.
 
 ## Add a piece
 1. Put the image or clip in `media/`.
