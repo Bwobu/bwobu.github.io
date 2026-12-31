@@ -136,8 +136,8 @@ const PHOTOS = [
     { title: "Retro Futurism IV, HC\u00a0SS (2025)", photos: ["media/editorial-5.jpg"] },
     { title: "Retro Futurism V, HC\u00a0SS (2025)", photos: ["media/editorial-6.jpg"] },
     { title: "Make-up Blindness I, HC\u00a0SS (2024)", photos: ["media/editorial-7.jpg"] },
-    { title: "22nd Birthday I, HC\u00a0SS (2024)", photos: ["media/editorial-8.jpg"] },
-    { title: "22nd Birthday II, HC\u00a0SS (2024)", photos: ["media/editorial-9.jpg"] },
+    { title: "21st Birthday I, HC\u00a0SS (2024)", photos: ["media/editorial-8.jpg"] },
+    { title: "21st Birthday II, HC\u00a0SS (2024)", photos: ["media/editorial-9.jpg"] },
   ] },
 ];
 for (const x of PHOTOS) if (x.shoots) x.photos = x.shoots.flatMap(s => s.photos); // leave this line as it is
