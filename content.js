@@ -41,11 +41,16 @@ const SITE = {
 /* VIDEOS
    Short clip: put an .mp4 in media and use  file: "media/clip.mp4"
    Long video: upload to YouTube or Vimeo and use  link: "https://youtu.be/..."
-   "cover" is the still image people see first. */
+   "cover" is the still image people see first.
+   "stills" are the pictures under the video on its own page. As many as you like,
+   or leave it out for none. */
 const VIDEOS = [
-  { id: "sea-clip", title: "Low sun", note: "A four second loop.", file: "media/sea-clip.mp4", cover: "media/sea.jpg" },
-  { id: "check-clip", title: "Checkers", note: "Red and white, moving.", file: "media/check-clip.mp4", cover: "media/check.jpg" },
-  { id: "lights-clip", title: "Out of focus", note: "Traffic, more or less.", file: "media/lights-clip.mp4", cover: "media/lights.jpg" },
+  { id: "sea-clip", title: "Low sun", note: "A four second loop.", file: "media/sea-clip.mp4", cover: "media/sea.jpg",
+    stills: ["media/sea-still-1.jpg", "media/sea-still-2.jpg", "media/sea-still-3.jpg"] },
+  { id: "check-clip", title: "Checkers", note: "Red and white, moving.", file: "media/check-clip.mp4", cover: "media/check.jpg",
+    stills: ["media/check-still-1.jpg", "media/check-still-2.jpg", "media/check-still-3.jpg"] },
+  { id: "lights-clip", title: "Out of focus", note: "Traffic, more or less.", file: "media/lights-clip.mp4", cover: "media/lights.jpg",
+    stills: ["media/lights-still-1.jpg", "media/lights-still-2.jpg", "media/lights-still-3.jpg"] },
 ];
 
 /* PROJECTS

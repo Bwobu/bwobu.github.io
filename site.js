@@ -59,15 +59,18 @@ function player(x) {
   return `<video src="${safe(x.file)}" poster="${safe(x.cover || "")}" controls autoplay muted loop playsinline></video>`;
 }
 const pieces = {
-  videos: x => `<h1>${esc(x.title)}</h1><div class="stage">${player(x)}</div><p style="margin-top:18px">${esc(x.note)}</p>`,
+  videos: x => `<h1>${esc(x.title)}</h1><div class="stage">${player(x)}</div><p style="margin-top:18px">${esc(x.note)}</p>${x.stills?.length ? `<h2 class="sub">Stills</h2><div class="stills">${x.stills.map((s, i) =>
+    `<button type="button" data-still="${i}" aria-label="Open still ${i + 1}"><img src="${safe(s)}" alt="Still ${i + 1} from ${esc(x.title)}" loading="lazy"></button>`).join("")}</div>` : ""}`,
   projects: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:24px">${paras(x.text)}${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</div>
     <div class="stack">${(x.images || []).map(s => `<img src="${safe(s)}" alt="${esc(x.title)}">`).join("")}</div>`,
   writing: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:28px">${x.date ? `<p>${esc(x.date)}</p>` : ""}${paras(x.text)}</div>`,
 };
 
-let box; // photo viewer
-function openPhoto(id) {
-  let i = PHOTOS.findIndex(p => p.id === id); if (i < 0) return;
+let box, set = [], i = 0; // picture viewer, for photos and video stills
+const show = () => { const p = set[i]; box.querySelector("img").src = p.file; box.querySelector("img").alt = p.title; box.querySelector("b").textContent = p.title; };
+function openPictures(list, at) {
+  if (!list[at]) return;
+  set = list; i = at;
   if (!box) {
     box = document.createElement("dialog");
     box.innerHTML = `<figure><img alt=""></figure><div class="bar"><b></b><button class="do" type="button" data-s="-1">Previous</button><button class="do" type="button" data-s="1">Next</button><button class="do" type="button" data-s="0">Close</button></div>`;
@@ -76,16 +79,20 @@ function openPhoto(id) {
     box.addEventListener("keydown", e => { if (e.key === "ArrowRight") box.step(1); if (e.key === "ArrowLeft") box.step(-1); });
     box.addEventListener("close", () => { if (here()[0] === "photos" && here()[1]) history.replaceState(null, "", ONE_FILE ? "#photos" : location.pathname); });
   }
-  const show = () => { const p = PHOTOS[i]; box.querySelector("img").src = p.file; box.querySelector("img").alt = p.title; box.querySelector("b").textContent = p.title; };
-  box.step = s => { i = (i + s + PHOTOS.length) % PHOTOS.length; show(); };
+  box.step = s => { i = (i + s + set.length) % set.length; show(); };
   show(); if (!box.open) box.showModal();
+}
+const openPhoto = id => openPictures(PHOTOS, PHOTOS.findIndex(p => p.id === id));
+function openStill(n) {
+  const x = VIDEOS.find(v => v.id === here()[1]);
+  if (x) openPictures(x.stills.map((file, k) => ({ file, title: `${x.title}, still ${k + 1}` })), n);
 }
 
 function draw() {
   const [page, id] = here();
   const x = id && LISTS[page]?.find(p => p.id === id);
   document.body.dataset.page = page;
-  if (box?.open && page !== "photos") box.close();
+  if (box?.open && !(page === "photos" && x)) box.close();
   const body = x && pieces[page] ? `<main class="wrap piece"><a class="back" href="${url(page)}">Back to ${NAMES[page].toLowerCase()}</a>${pieces[page](x)}</main>` : views[page]();
   document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${Object.keys(NAMES).map(p =>
     `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
@@ -95,8 +102,9 @@ function draw() {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-photo],[data-random],[data-copy]"); if (!t) return;
+  const t = e.target.closest("[data-photo],[data-still],[data-random],[data-copy]"); if (!t) return;
   if (t.dataset.photo) openPhoto(t.dataset.photo);
+  else if (t.dataset.still) openStill(+t.dataset.still);
   else if ("random" in t.dataset) {
     const now = here()[1], pool = all.filter(a => a.x.id !== now), r = pool[Math.floor(Math.random() * pool.length)];
     if (r) location.href = url(r.page, r.x.id);
