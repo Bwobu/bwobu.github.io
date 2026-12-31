@@ -52,10 +52,11 @@ const views = {
     ${SITE.windows?.length ? `<div class="desk">${SITE.windows.map(win).join("")}</div>` : ""}</main>`,
 };
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+const apple = x => /^https:\/\/music\.apple\.com\//.test(x.player || "") ? `<iframe class="music" src="${esc(x.player.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.player) ? 175 : 450}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
-  <ul>${w.items.map(x => `<li>${x.cover ? `<img src="${safe(x.cover)}" alt="">` : ""}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
+  <ul>${w.items.map(x => `<li>${apple(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
 function setWin(w, state) { // state: "min", "max" or "" for normal size
   document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));
   w.classList.toggle("min", state === "min"); w.classList.toggle("max", state === "max");

@@ -33,13 +33,15 @@ const SITE = {
 
   // The windows on the About page. The first line in each is shown big, with its picture.
   // "by" is the artist, author or director. "cover" and "link" are optional.
+  // For music, use  player:  with the album or song link from Apple Music (Share > Copy Link)
+  // instead of a cover.  whole: true  shows a tall picture without cropping it.
   // To put a picture in: cover: "media/album.jpg"    To link: link: "https://..."
   windows: [
     { title: "Listening to", items: [
-      { title: "Wuthering Heights", by: "Charli xcx", cover: "media/listening.svg" },
+      { title: "Wuthering Heights", by: "Charli xcx", player: "https://music.apple.com/us/album/wuthering-heights/1852566184" },
     ] },
     { title: "Reading", items: [
-      { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/reading.svg" },
+      { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights-1847.jpg", whole: true },
     ] },
     { title: "Watching", items: [
       { title: "Harry Potter", by: "The whole series", cover: "media/watching.svg" },
