@@ -150,14 +150,15 @@ const EVENTS = [
   { id: "event-three", title: "Event 3", date: "Date and time", place: "Place", poster: "media/poster-3.svg", link: null },
 ];
 
-/* WRITING. Each "..." is one paragraph. Newest first. */
-const WRITING = [
+/* WRITING. Each "..." is one paragraph. Newest first. While the list is empty, the page says "Coming soon".
+   Two sample pieces, kept to show the format:
   { id: "why-a-website", title: "Why have a website", date: "",
     text: ["This is a sample piece, here to show how writing looks on the page.",
            "Paragraphs are set wide enough to read comfortably and narrow enough that you don't lose your place. There's no feed, no like count and nothing to scroll past to get here.",
            "Swap this for something of yours. It can be a line or ten pages."] },
   { id: "short-one", title: "A short one", date: "",
-    text: ["Short pieces work too. This one is two sentences."] },
+    text: ["Short pieces work too. This one is two sentences."] }, */
+const WRITING = [
 ];
 
 /* INVIGORATE. The log on the hidden page, shown under the big picture, newest first.

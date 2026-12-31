@@ -98,7 +98,7 @@ const views = {
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1><div class="wall">${PHOTOS.map((x, k) =>
     `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, ${x.shoots ? "a collection" : "a series"} of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}"><span class="shot">${pic(x, k < 3)}${tally(x)}</span>${label(x)}</button>`).join("")}</div></main>`,
-  writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1><div class="list">${WRITING.map(x =>
+  writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${WRITING.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
