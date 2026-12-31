@@ -1,7 +1,9 @@
 /* Draws every page from content.js. You shouldn't need to edit this file. */
 {
-const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html" };
-const NAMES = { videos: "Videos", audio: "Audio", projects: "Projects", photos: "Photos", writing: "Writing", events: "Events", about: "About" };
+const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", visual: "visual.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html" };
+const NAMES = { audio: "Audio", videos: "Audio visual", visual: "Visual", photos: "Photos", writing: "Writing", projects: "Random projects", events: "Events", about: "About" };
+const MENU = ["audio", "videos", "visual", "events", "about"]; // what the top menu shows, in order
+const VISUAL = ["photos", "writing", "projects"]; // what sits inside Visual
 const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
 const KIND = { videos: "Video", audio: "Audio", projects: "Project", photos: "Photo", writing: "Writing", events: "Event" };
 const ONE_FILE = document.documentElement.hasAttribute("data-one-file"); // preview mode: all pages inside one
@@ -13,6 +15,7 @@ const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
 const cover = x => x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
 const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${eager ? "" : ' loading="lazy"'}>`;
 const all = Object.entries(LISTS).flatMap(([page, list]) => list.map(x => ({ page, x })));
+const inside = page => `<div class="sub-menu">${VISUAL.map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 function here() {
@@ -33,18 +36,22 @@ const views = {
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
         `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>
     </div></main>
-    <div class="doors">${[["videos", "clip", "clips"], ["audio", "track", "tracks"], ["projects", "project", "projects"], ["photos", "photo", "photos"], ["writing", "piece", "pieces"], ["events", "event", "events"]].map(([p, a, b]) =>
-      `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${count(LISTS[p].length, a, b)}</span></a>`).join("")}</div>`;
+    <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", "Photos, writing, random projects"], ["events", count(EVENTS.length, "event", "events")]].map(([p, t]) =>
+      `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
   },
+  visual: () => `<main class="visual"><div class="wrap"><h1>Visual</h1>${inside()}</div>
+    <section class="b-photos"><div class="wrap"><h2><a href="${url("photos")}">Photos</a></h2><div class="strip">${PHOTOS.slice(0, 4).map(x => `<a href="${url("photos", x.id)}">${pic(x)}</a>`).join("")}</div></div></section>
+    <section class="b-writing"><div class="wrap"><h2><a href="${url("writing")}">Writing</a></h2><div class="list">${WRITING.slice(0, 3).map(x => `<a href="${url("writing", x.id)}"><h3>${esc(x.title)}</h3><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></div></section>
+    <section class="b-projects"><div class="wrap"><h2><a href="${url("projects")}">Random projects</a></h2><div class="tiles">${PROJECTS.slice(0, 2).map(x => tile("projects", x, "")).join("")}</div></div></section></main>`,
   videos: () => tiles("videos", '<span class="play">Play</span>'),
   audio: () => `<main class="wrap"><h1>Audio</h1><div class="tracks">${AUDIO.map(x =>
     `<article class="track" id="track-row-${esc(x.id)}">${x.cover ? pic(x) : ""}<div><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}
       <div class="ctl"><button type="button" data-play aria-label="Play ${esc(x.title)}">${icon("M4 2.5v11l9-5.5z")}</button><input type="range" min="0" max="1000" value="0" aria-label="Position in ${esc(x.title)}"><span class="time">0:00</span></div>
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
-  photos: () => `<main class="wrap"><h1>Photos</h1><div class="wall">${PHOTOS.map(x =>
+  photos: () => `<main class="wrap"><h1>Photos</h1>${inside("photos")}<div class="wall">${PHOTOS.map(x =>
     `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${esc(x.title)}">${pic(x)}</button>`).join("")}</div></main>`,
-  writing: () => `<main class="wrap"><h1>Writing</h1><div class="list">${WRITING.map(x =>
+  writing: () => `<main class="wrap"><h1>Writing</h1>${inside("writing")}<div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
@@ -57,7 +64,7 @@ const views = {
     ${SITE.windows?.length ? `<div class="desk">${SITE.windows.map(win).join("")}</div>` : ""}</main>`,
 };
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-const apple = x => /^https:\/\/music\.apple\.com\//.test(x.player || "") ? `<iframe class="music" src="${esc(x.player.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.player) ? 175 : 450}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
+const apple = x => ONE_FILE && x.player ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.player || "") ? `<iframe class="music" src="${esc(x.player.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.player) ? 175 : 450}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
@@ -71,8 +78,8 @@ function setWin(w, state) { // state: "min", "max" or "" for normal size
   b.setAttribute("aria-pressed", state === "max"); b.setAttribute("aria-label", (state === "max" ? "Restore " : "Maximize ") + name);
   b.innerHTML = icon(state === "max" ? "M5.5 5.5V3H13v7.5h-2.5M3 5.5h7.5V13H3z" : "M3 3h10v10H3zM3 4.5h10");
 }
-const tiles = (page, tag) => `<main class="wrap"><h1>${NAMES[page]}</h1><div class="tiles">${LISTS[page].map(x =>
-  `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3><p>${esc(x.note)}</p></a>`).join("")}</div></main>`;
+const tiles = (page, tag) => `<main class="wrap"><h1>${NAMES[page]}</h1>${VISUAL.includes(page) ? inside(page) : ""}<div class="tiles">${LISTS[page].map(x => tile(page, x, tag)).join("")}</div></main>`;
+const tile = (page, x, tag) => `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3><p>${esc(x.note)}</p></a>`;
 
 const clock = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
 function wireAudio() {
@@ -134,8 +141,8 @@ function draw(moved) {
   document.documentElement.classList.remove("held");
   if (box?.open && !(OPENS[page] && x)) box.close();
   const body = x && pieces[page] ? `<main class="wrap piece"><a class="back" href="${url(page)}">Back to ${NAMES[page].toLowerCase()}</a>${pieces[page](x)}</main>` : views[page]();
-  document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${Object.keys(NAMES).map(p =>
-    `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
+  document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.map(p =>
+    `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
     <footer><div class="wrap"><p>${SITE.samples ? "Sample pieces, until the real ones go up." : esc(SITE.name)}</p><button class="do" type="button" data-random>Show me something random</button></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
   if (page === "audio") wireAudio();
