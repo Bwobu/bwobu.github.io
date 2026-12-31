@@ -55,6 +55,9 @@ const SITE = {
     ] },
   ],
 
+  // Pages to hide for now. Take a name out of the list to bring the page back: hidden: [],
+  hidden: ["events"],
+
   // Shows the small "sample pieces" note. Change to false once the work is yours.
   samples: true,
 

@@ -46,7 +46,7 @@ a:hover>.pic img{transform:scale(1.04)}
 .eight b{display:block;font:700 15px/1.25 var(--sans);margin-top:8px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .eight span.kind{font-size:15px;line-height:1.3}
 .page{width:100%;height:100%;background:var(--pink);color:#111;padding:12px;font-size:16px;line-height:1.3;overflow:hidden}
-.doors{display:grid;grid-template-columns:repeat(6,1fr)}
+.doors{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .doors a{padding:26px clamp(14px,1.7vw,28px) 30px;text-decoration:none;font:800 clamp(24px,2.5vw,36px)/1.05 var(--sans);letter-spacing:-.03em}
 .doors a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .doors span{display:block;font:17px/1.4 var(--serif);letter-spacing:0;margin-top:6px}
@@ -153,7 +153,7 @@ dialog .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 
 dialog .bar b{font:800 18px/1.3 var(--sans);margin-right:auto}
 dialog button.do{--fg:#111;--bg:#fff}
 
-@media(max-width:860px){.front,.about{grid-template-columns:minmax(0,1fr)}.desk{gap:12px}.me .in{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 18px}.me p{margin-top:0}.me img{grid-row:1/3}.doors{grid-template-columns:repeat(2,1fr)}.wall{columns:2}}
+@media(max-width:860px){.front,.about{grid-template-columns:minmax(0,1fr)}.desk{gap:12px}.me .in{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 18px}.me p{margin-top:0}.me img{grid-row:1/3}.doors{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.doors a:last-child:nth-child(odd){grid-column:1/-1}.wall{columns:2}}
 @media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.me .in{grid-template-columns:110px minmax(0,1fr);gap:0 14px}.me dl{grid-column:1/-1}.me img{grid-row:1}.wall{column-gap:10px}.wall button{margin-bottom:10px}nav a{padding:0 4px;font-size:14.5px;font-stretch:75%}nav{margin-left:-4px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
