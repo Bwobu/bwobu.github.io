@@ -72,7 +72,7 @@ const views = {
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
-  about: () => `<main class="wrap"><div class="name" style="--ems:${(6 + SITE.name.length) * .54 + (SITE.signs || []).length}"><h1>About ${esc(SITE.name)}</h1>${(SITE.signs || []).map(s => s.wanders ? (away() ? `<span></span>` : sheep(s.label)) : s.picture
+  about: () => `<main class="wrap"><div class="name" style="--ems:${(6 + SITE.name.length) * .54 + (SITE.signs || []).length}"><h1>About ${esc(SITE.name)}</h1>${(SITE.signs || []).map(s => s.wanders ? (away(s.wanders) ? `<span></span>` : beast(s.wanders, s.label, true)) : s.picture
     ? `<img src="${safe(s.picture)}" alt="${esc(s.label)}" title="${esc(s.label)}">` : `<span role="img" aria-label="${esc(s.label)}" title="${esc(s.label)}">${esc(s.text)}\uFE0E</span>`).join("")}</div><div class="about"><div class="words">${SITE.picture ? `<img class="face" src="${safe(SITE.picture)}" alt="${esc(SITE.name)}">` : ""}${paras(SITE.about)}</div>
     <section class="box contact"><h2>Contacting ${esc(SITE.name)}</h2><div class="in">
       ${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><div><button class="do" type="button" data-copy>Copy address</button></div>` : `<p class="soon">Your email address goes here.</p>`}
@@ -158,24 +158,50 @@ function openStill(n) {
   if (x) openPictures(x.stills.map((file, k) => ({ file, title: `${x.title}, still ${k + 1}` })), n);
 }
 
-// The sheep beside "About Norbu". Click it and it walks off, then waits at the bottom of another page
-// (remembered in the visitor's own browser). Click it there and it goes home.
+// The sheep and the bull beside "About Norbu". Click one and it walks off, then waits at the bottom of another
+// page (remembered in the visitor's own browser). Click it there and it goes home.
 const SHEEP = `<svg viewBox="4 10 88 88" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M85.2 50.8A9.4 9.4 0 0 1 72.0 61.3A11.4 11.4 0 0 1 51.8 63.7A10.7 10.7 0 0 1 34.0 56.9A8.2 8.2 0 0 1 27.0 44.0A8.2 8.2 0 0 1 34.0 31.1A10.7 10.7 0 0 1 51.8 24.3A11.4 11.4 0 0 1 72.0 26.7A9.4 9.4 0 0 1 85.2 37.2A7.7 7.7 0 0 1 85.2 50.8Z"/><path class="leg" d="M44 68V92"/><path class="leg" d="M70 68V92"/></g><g fill="currentColor"><ellipse cx="17" cy="47" rx="11" ry="16" transform="rotate(14 17 47)"/><path d="M22 36Q33 32 38 42Q30 47 22 42Z"/></g></svg>`;
-const sheep = name => `<button class="sheep" type="button" data-sheep aria-label="${esc(name)}">${SHEEP}</button>`;
+// The bull at t = 1. At t = 0 it is the Taurus sign: the circle splits into a head and a body as t grows.
+const mix = (a, b, t) => a.map((v, k) => +(v + (b[k] - v) * t).toFixed(2));
+const curve = ([x, y, ...n]) => `M${x} ${y}` + n.map((v, k) => (k % 6 ? " " : "C") + v).join("");
+const BULL = {
+  body: [[25, 65, 25, 51.2, 36.2, 40, 50, 40, 63.8, 40, 75, 51.2, 75, 65, 75, 78.8, 63.8, 90, 50, 90, 36.2, 90, 25, 78.8, 25, 65],
+    [29, 47, 30, 28, 42, 24, 54, 30, 66, 35, 87, 27, 88.5, 46, 90, 66, 78, 70, 58, 70, 40, 70, 28, 63, 29, 47]],
+  horns: [[18, 11, 22, 32, 34, 40, 50, 40, 66, 40, 78, 32, 82, 11], [5, 23, 4, 33, 10, 39, 18, 39, 26, 39, 32, 32, 30, 21]],
+  head: [[50, 65, 25, 25], [18, 51, 10, 14]],
+};
+function bull(t) {
+  const [cx, cy, rx, ry] = mix(...BULL.head, t), out = Math.max(0, (t - .45) / .55), hole = Math.max(0, 1 - t * 1.5), leg = (x, y) => `<path class="leg" d="M${x} ${y}V${y + (93 - y) * out}"/>`;
+  return `<g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${out ? leg(43, 68) + leg(77, 67) + `<path d="M88 42Q${88 + 7 * out} ${42 + 6 * out} ${88 + 6 * out} ${42 + 20 * out}"/>` : ""}
+    <path d="${curve(mix(...BULL.body, t))}Z" style="fill:var(--bg)"/><path d="${curve(mix(...BULL.horns, t))}"/><g stroke="none" transform="rotate(${14 * t} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx + 3.5}" ry="${ry + 3.5}" fill="currentColor"/><ellipse cx="${cx}" cy="${cy}" rx="${(rx - 3.5) * hole}" ry="${(ry - 3.5) * hole}" style="fill:var(--bg)"/></g></g>`;
+}
+const beast = (kind, name, sign) => `<button class="beast ${kind}" type="button" data-beast="${kind}" aria-label="${esc(name)}">${kind === "bull" ? `<svg viewBox="0 0 100 100" aria-hidden="true">${bull(sign ? 0 : 1)}</svg>` : SHEEP}</button>`;
 const fields = () => ["home", ...MENU.filter(p => p !== "about"), ...VISUAL].filter(shown);
-let strayed = ""; // the page the sheep is on, or "" when it's home
-try { strayed = localStorage.getItem("sheep") || ""; } catch {}
-const away = () => fields().includes(strayed) ? strayed : "";
+const strayed = { sheep: "", bull: "" }; // the page each one is on, or "" when it's home
+const recall = () => { try { for (const k in strayed) strayed[k] = localStorage.getItem(k) || ""; } catch {} };
+recall();
+const away = kind => fields().includes(strayed[kind]) ? strayed[kind] : "";
+const grazing = page => Object.keys(strayed).filter(k => away(k) === page);
 function stray(el) {
   if (el.classList.contains("walk")) return;
-  const pool = fields();
-  strayed = here()[0] === "about" ? pool[Math.floor(Math.random() * pool.length)] : "";
-  try { localStorage.setItem("sheep", strayed); } catch {}
+  const kind = el.dataset.beast, home = here()[0] === "about", pool = fields().filter(p => !grazing(p).length); // one animal to a page
+  strayed[kind] = home ? pool[Math.floor(Math.random() * pool.length)] : "";
+  try { localStorage.setItem(kind, strayed[kind]); } catch {}
   const gone = () => el.style.visibility = "hidden";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return gone();
-  const { left, width } = el.getBoundingClientRect(), far = document.documentElement.clientWidth - left + 10;
   el.classList.add("walk");
-  el.animate([{ transform: "none" }, { transform: `translateX(${far}px)` }], { duration: far / width / 1.9 * 1000, fill: "forwards" }).onfinish = e => { gone(); e.target.cancel(); };
+  const go = () => {
+    el.classList.add("step");
+    const { left, width } = el.getBoundingClientRect(), far = document.documentElement.clientWidth - left + 10;
+    el.animate([{ transform: "none" }, { transform: `translateX(${far}px)` }], { duration: far / width / 1.9 * 1000, fill: "forwards" }).onfinish = e => { gone(); e.target.cancel(); };
+  };
+  if (kind !== "bull" || !home) return go();
+  const svg = el.firstElementChild; let from;
+  requestAnimationFrame(function turn(now) {
+    const p = Math.min(1, (now - (from ??= now)) / 1100);
+    svg.innerHTML = bull(p < .5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2);
+    p < 1 ? requestAnimationFrame(turn) : setTimeout(go, 250);
+  });
 }
 
 function draw(moved) {
@@ -187,7 +213,7 @@ function draw(moved) {
   if (box?.open && !(OPENS[page] && x)) box.close();
   const body = x && pieces[page] ? `<main class="wrap piece">${back(page)}${pieces[page](x)}</main>` : views[page]();
   document.getElementById("site").innerHTML = page === "invigorate" ? body : `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.filter(shown).map(p =>
-    `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}${away() === page && !(x && pieces[page]) ? `<div class="field wrap">${sheep("A sheep")}</div>` : ""}
+    `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}${grazing(page).length && !(x && pieces[page]) ? `<div class="field wrap">${grazing(page).map(k => beast(k, "A " + k)).join("")}</div>` : ""}
     <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.</p><div class="last"><button class="do" type="button" data-random>Show me something random</button><a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a></div></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
   if (page === "audio") wireAudio();
@@ -201,9 +227,9 @@ function draw(moved) {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-win],[data-photo],[data-event],[data-still],[data-random],[data-copy],[data-sheep],[data-start]"); if (!t) return;
+  const t = e.target.closest("[data-win],[data-photo],[data-event],[data-still],[data-random],[data-copy],[data-beast],[data-start]"); if (!t) return;
   if (t.dataset.win) { const w = t.closest(".win"), s = t.dataset.win; setWin(w, w.classList.contains(s) ? "" : s); }
-  else if ("sheep" in t.dataset) stray(t);
+  else if ("beast" in t.dataset) stray(t);
   else if ("start" in t.dataset) { const v = t.previousElementSibling; v.play().catch(() => {}); v.focus(); }
   else if (t.dataset.photo) openPhoto(t.dataset.photo);
   else if (t.dataset.event) openEvent(t.dataset.event);
@@ -215,7 +241,7 @@ document.addEventListener("click", e => {
 });
 addEventListener("keydown", e => { const w = e.key === "Escape" && document.querySelector(".win.max"); if (w) setWin(w, ""); });
 addEventListener("hashchange", () => draw(true));
-// Coming back with the browser's Back button shows a saved page, so put the sheep where it is now.
-addEventListener("pageshow", e => { if (!e.persisted) return; try { strayed = localStorage.getItem("sheep") || ""; } catch {} if (here()[0] === "about" || document.querySelector(".field") || away() === here()[0]) draw(); });
+// Coming back with the browser's Back button shows a saved page, so put the animals where they are now.
+addEventListener("pageshow", e => { if (!e.persisted) return; recall(); if (here()[0] === "about" || document.querySelector(".field") || grazing(here()[0]).length) draw(); });
 draw();
 }
