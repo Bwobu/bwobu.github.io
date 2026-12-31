@@ -14,9 +14,9 @@ const SITE = {
 
   // The little facts in your profile box. Add, change or delete lines.
   // A line with nothing in the second quotes stays hidden.
+  // Listening to, Reading and Watching are added by themselves, from "windows" below.
   facts: [
     ["Making", ""],
-    ["Listening to", "Wuthering Heights, Charli xcx"],
     ["Last updated", "December 31, 2026"],
   ],
 
@@ -39,7 +39,9 @@ const SITE = {
   // Example: ["Instagram", "https://instagram.com/yourname"]
   links: [],
 
-  // The windows on the About page. The first line in each is shown big, with its picture.
+  // The windows on the About page. The first line in each is shown big, with its picture,
+  // and also goes in the profile box on the front page. Change it here and both change.
+  // "line" is optional: other words for the front page.
   // "by" is the artist, author or director. "cover" and "link" are optional.
   // For music, use  player:  with the album or song link from Apple Music (Share > Copy Link)
   // instead of a cover.  whole: true  shows a tall picture without cropping it.
@@ -52,7 +54,7 @@ const SITE = {
       { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights-1847.jpg", whole: true },
     ] },
     { title: "Watching", items: [
-      { title: "Harry Potter", by: "The whole series", cover: "media/watching.svg" },
+      { title: "Harry Potter", by: "The whole series", line: "Harry Potter, the whole series", cover: "media/watching.svg" },
     ] },
   ],
 

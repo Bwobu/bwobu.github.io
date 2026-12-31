@@ -1,5 +1,16 @@
 /* Draws every page from content.js. You shouldn't need to edit this file. */
 {
+// The profile box: your facts, with the first line of each About window before "Last updated".
+function facts() {
+  const now = SITE.windows.filter(w => w.items.length).map(w => {
+    const x = w.items[0];
+    return [w.title, x.line || [x.title, x.by].filter(Boolean).join(", ")];
+  });
+  const at = SITE.facts.findIndex(([a]) => a === "Last updated");
+  const n = at < 0 ? SITE.facts.length : at;
+  return [...SITE.facts.slice(0, n), ...now, ...SITE.facts.slice(n)];
+}
+
 const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", visual: "visual.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", events: "events.html", about: "about.html", invigorate: "invigorate.html" };
 const NAMES = { audio: "Audio", videos: "Audio Visual", visual: "Visual", photos: "Photos", writing: "Writing", projects: "Random projects", events: "Events", about: "About", invigorate: "Invigorate" };
 const MENU = ["audio", "videos", "visual", "events", "about"]; // what the top menu shows, in order
@@ -39,7 +50,7 @@ const views = {
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
       <section class="box me"><h2>${esc(SITE.name)}</h2><div class="in">
         <img src="${safe(SITE.picture)}" alt="${esc(SITE.name)}"><p>${esc(SITE.tagline)}</p>
-        <dl>${SITE.facts.filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+        <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       </div></section>
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
         `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>
