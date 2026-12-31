@@ -34,7 +34,7 @@ const views = {
     const top = SITE.top8.map(id => all.find(a => a.x.id === id)).filter(Boolean);
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
       <section class="box me"><h2>${esc(SITE.name)}</h2><div class="in">
-        <img src="${safe(SITE.picture)}" alt=""><p>${esc(SITE.tagline)}</p>
+        <img src="${safe(SITE.picture)}" alt="${esc(SITE.name)}"><p>${esc(SITE.tagline)}</p>
         <dl>${SITE.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       </div></section>
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
@@ -60,7 +60,7 @@ const views = {
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
   about: () => `<main class="wrap"><div class="name"><h1>About ${esc(SITE.name)}</h1>${(SITE.signs || []).map(s => s.picture
-    ? `<img src="${safe(s.picture)}" alt="${esc(s.label)}" title="${esc(s.label)}">` : `<span role="img" aria-label="${esc(s.label)}" title="${esc(s.label)}">${esc(s.text)}\uFE0E</span>`).join("")}</div><div class="about"><div class="words">${paras(SITE.about)}</div>
+    ? `<img src="${safe(s.picture)}" alt="${esc(s.label)}" title="${esc(s.label)}">` : `<span role="img" aria-label="${esc(s.label)}" title="${esc(s.label)}">${esc(s.text)}\uFE0E</span>`).join("")}</div><div class="about"><div class="words">${SITE.picture ? `<img class="face" src="${safe(SITE.picture)}" alt="${esc(SITE.name)}">` : ""}${paras(SITE.about)}</div>
     <section class="box contact"><h2>Contacting ${esc(SITE.name)}</h2><div class="in">
       ${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><div><button class="do" type="button" data-copy>Copy address</button></div>` : `<p class="soon">Your email address goes here.</p>`}
       ${SITE.links.length ? SITE.links.map(([t, u]) => `<a href="${safe(u)}">${esc(t)}</a>`).join("") : SITE.samples ? `<p class="soon">Links to your other accounts go here.</p>` : ""}

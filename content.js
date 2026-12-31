@@ -10,7 +10,7 @@
 const SITE = {
   name: "Norbu",
   tagline: "Videos, audio, projects, photos and writing, all in one place.",
-  picture: "media/flower.jpg",
+  picture: "media/norbu.jpg", // you, on the front page and the About page
 
   // The little facts in your profile box. Add, change or delete lines.
   facts: [
