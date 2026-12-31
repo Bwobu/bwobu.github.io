@@ -14,7 +14,8 @@ const url = (page, id) => ONE_FILE ? `#${page}${id ? "--" + id : ""}` : PAGES[pa
 const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
 const cover = x => x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
 const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.title)}"${eager ? "" : ' loading="lazy"'}>`;
-const all = Object.entries(LISTS).flatMap(([page, list]) => list.map(x => ({ page, x })));
+const shown = page => !(SITE.hidden || []).includes(page);
+const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
 const inside = page => `<div class="sub-menu">${VISUAL.map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -36,7 +37,7 @@ const views = {
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
         `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>
     </div></main>
-    <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", "Photos, writing, random projects"], ["events", count(EVENTS.length, "event", "events")]].map(([p, t]) =>
+    <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", "Photos, writing, random projects"], ["events", count(EVENTS.length, "event", "events")]].filter(([p]) => shown(p)).map(([p, t]) =>
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
   },
   visual: () => `<main class="visual"><div class="wrap"><h1>Visual</h1>${inside()}</div>
@@ -135,13 +136,14 @@ function openStill(n) {
 }
 
 function draw(moved) {
-  const [page, id] = here();
+  let [page, id] = here();
+  if (!shown(page)) [page, id] = ["home", ""];
   const x = id && LISTS[page]?.find(p => p.id === id);
   document.body.dataset.page = page;
   document.documentElement.classList.remove("held");
   if (box?.open && !(OPENS[page] && x)) box.close();
   const body = x && pieces[page] ? `<main class="wrap piece"><a class="back" href="${url(page)}">Back to ${NAMES[page].toLowerCase()}</a>${pieces[page](x)}</main>` : views[page]();
-  document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.map(p =>
+  document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${MENU.filter(shown).map(p =>
     `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}
     <footer><div class="wrap"><p>${SITE.samples ? "Sample pieces, until the real ones go up." : esc(SITE.name)}</p><button class="do" type="button" data-random>Show me something random</button></div></footer>`;
   if (!ONE_FILE) document.title = (x ? x.title + " · " : NAMES[page] ? NAMES[page] + " · " : "") + SITE.name;
