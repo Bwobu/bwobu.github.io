@@ -46,8 +46,23 @@ const views = {
     <section class="box contact"><h2>Contacting ${esc(SITE.name)}</h2><div class="in">
       ${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><div><button class="do" type="button" data-copy>Copy address</button></div>` : `<p class="soon">Your email address goes here.</p>`}
       ${SITE.links.length ? SITE.links.map(([t, u]) => `<a href="${safe(u)}">${esc(t)}</a>`).join("") : SITE.samples ? `<p class="soon">Links to your other accounts go here.</p>` : ""}
-    </div></section></div></main>`,
+    </div></section></div>
+    ${SITE.windows?.length ? `<div class="desk">${SITE.windows.map(win).join("")}</div>` : ""}</main>`,
 };
+const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
+  <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
+  <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
+  <ul>${w.items.map(x => `<li>${x.cover ? `<img src="${safe(x.cover)}" alt="">` : ""}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
+function setWin(w, state) { // state: "min", "max" or "" for normal size
+  document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));
+  w.classList.toggle("min", state === "min"); w.classList.toggle("max", state === "max");
+  document.documentElement.classList.toggle("held", state === "max");
+  const [a, b] = w.querySelectorAll("[data-win]"), name = w.getAttribute("aria-label");
+  a.setAttribute("aria-expanded", state !== "min"); a.setAttribute("aria-label", (state === "min" ? "Open " : "Minimize ") + name);
+  b.setAttribute("aria-pressed", state === "max"); b.setAttribute("aria-label", (state === "max" ? "Restore " : "Maximize ") + name);
+  b.innerHTML = icon(state === "max" ? "M5.5 5.5V3H13v7.5h-2.5M3 5.5h7.5V13H3z" : "M3 3h10v10H3zM3 4.5h10");
+}
 const tiles = (page, tag) => `<main class="wrap"><h1>${NAMES[page]}</h1><div class="tiles">${LISTS[page].map(x =>
   `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3><p>${esc(x.note)}</p></a>`).join("")}</div></main>`;
 
@@ -92,6 +107,7 @@ function draw() {
   const [page, id] = here();
   const x = id && LISTS[page]?.find(p => p.id === id);
   document.body.dataset.page = page;
+  document.documentElement.classList.remove("held");
   if (box?.open && !(page === "photos" && x)) box.close();
   const body = x && pieces[page] ? `<main class="wrap piece"><a class="back" href="${url(page)}">Back to ${NAMES[page].toLowerCase()}</a>${pieces[page](x)}</main>` : views[page]();
   document.getElementById("site").innerHTML = `<header class="wrap"><a class="home" href="${url("home")}">${esc(SITE.name)}</a><nav aria-label="Main">${Object.keys(NAMES).map(p =>
@@ -102,14 +118,16 @@ function draw() {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-photo],[data-still],[data-random],[data-copy]"); if (!t) return;
-  if (t.dataset.photo) openPhoto(t.dataset.photo);
+  const t = e.target.closest("[data-win],[data-photo],[data-still],[data-random],[data-copy]"); if (!t) return;
+  if (t.dataset.win) { const w = t.closest(".win"), s = t.dataset.win; setWin(w, w.classList.contains(s) ? "" : s); }
+  else if (t.dataset.photo) openPhoto(t.dataset.photo);
   else if (t.dataset.still) openStill(+t.dataset.still);
   else if ("random" in t.dataset) {
     const now = here()[1], pool = all.filter(a => a.x.id !== now), r = pool[Math.floor(Math.random() * pool.length)];
     if (r) location.href = url(r.page, r.x.id);
   } else navigator.clipboard.writeText(SITE.email).then(() => t.textContent = "Copied", () => {});
 });
+addEventListener("keydown", e => { const w = e.key === "Escape" && document.querySelector(".win.max"); if (w) setWin(w, ""); });
 addEventListener("hashchange", () => { draw(); scrollTo(0, 0); });
 draw();
 }

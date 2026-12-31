@@ -31,6 +31,27 @@ const SITE = {
   // Example: ["Instagram", "https://instagram.com/yourname"]
   links: [],
 
+  // The windows on the About page. The first line in each is shown big, with its picture.
+  // "by" is the artist, author or director. "cover" and "link" are optional.
+  // To put a picture in: cover: "media/album.jpg"    To link: link: "https://..."
+  windows: [
+    { title: "Listening to", items: [
+      { title: "Song title", by: "Artist", cover: "media/lights.jpg" },
+      { title: "Another song", by: "Artist", cover: "media/rays.jpg" },
+      { title: "One more song", by: "Artist", cover: "media/check.jpg" },
+    ] },
+    { title: "Reading", items: [
+      { title: "Book title", by: "Author", cover: "media/clouds.jpg" },
+      { title: "The one before it", by: "Author", cover: "media/flower.jpg" },
+      { title: "Up next", by: "Author", cover: "media/windows.jpg" },
+    ] },
+    { title: "Watching", items: [
+      { title: "Movie title", by: "Director", cover: "media/moon.jpg" },
+      { title: "Another movie", by: "Director", cover: "media/sea.jpg" },
+      { title: "One to rewatch", by: "Director", cover: "media/windows.jpg" },
+    ] },
+  ],
+
   // Shows the small "sample pieces" note. Change to false once the work is yours.
   samples: true,
 
