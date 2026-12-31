@@ -65,7 +65,7 @@ const SITE = {
   samples: true,
 
   // The eight pieces on the front page, by id, in order.
-  top8: ["heartbeats", "limbo", "untitled-2", "untitled-3", "untitled-5", "untitled-7", "untitled-6", "untitled-8"],
+  top8: ["heartbeats", "imitation-sun", "limbo", "untitled-2", "untitled-3", "untitled-5", "untitled-7", "untitled-6"],
 };
 
 /* VIDEOS
@@ -83,6 +83,9 @@ const VIDEOS = [
   { id: "heartbeats", title: "Heartbeats (2025)", file: "media/heartbeats.mp4", cover: "media/heartbeats.jpg", focus: "10% 50%", silent: true,
     alt: "A woman seen from behind, looking out at the sea",
     stills: ["media/heartbeats-still-1.jpg", "media/heartbeats-still-2.jpg", "media/heartbeats-still-3.jpg"] },
+  { id: "imitation-sun", title: "Imitation Sun (2026)", file: "media/imitation-sun.mp4", cover: "media/imitation-sun.jpg",
+    alt: "The sun reflected as a white ball on dark water",
+    stills: ["media/imitation-sun-still-1.jpg", "media/imitation-sun-still-2.jpg", "media/imitation-sun-still-3.jpg"] },
 ];
 
 /* AUDIO. Put an .mp3 in media. "cover" and "note" are optional. */
