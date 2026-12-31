@@ -26,7 +26,7 @@ const safe = u => /^(https?:|mailto:|media\/)/i.test(u) ? esc(u) : "#";
 const url = (page, id) => ONE_FILE ? `#${page}${id ? "--" + id : ""}` : PAGES[page] + (id ? "#" + id : "");
 const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
 const cover = x => x.photos?.[0] || x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
-const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.alt || x.title)}"${eager ? "" : ' loading="lazy"'}>`;
+const pic = (x, eager) => `<img src="${safe(cover(x))}" alt="${esc(x.alt || x.title)}"${x.focus ? ` style="object-position:${esc(x.focus)}"` : ""}${eager ? "" : ' loading="lazy"'}>`;
 const shown = page => !(SITE.hidden || []).includes(page);
 // An album looks like a block of prints: every photo in it is a layer, cover on top. Single photos stay flat.
 const prints = x => x.photos?.length > 1 ? `<span class="prints" style="--n:${x.photos.length - 1}">${pic(x)}${x.photos.map((p, k) =>
@@ -97,7 +97,7 @@ function setWin(w, state) { // state: "min", "max" or "" for normal size
   b.innerHTML = icon(state === "max" ? "M5.5 5.5V3H13v7.5h-2.5M3 5.5h7.5V13H3z" : "M3 3h10v10H3zM3 4.5h10");
 }
 const tiles = (page, tag) => `<main class="wrap">${VISUAL.includes(page) ? back("visual") : ""}<h1>${NAMES[page]}</h1>${VISUAL.includes(page) ? inside(page) : ""}<div class="tiles">${LISTS[page].map(x => tile(page, x, tag)).join("")}</div></main>`;
-const tile = (page, x, tag) => `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3><p>${esc(x.note)}</p></a>`;
+const tile = (page, x, tag) => `<a class="tile" href="${url(page, x.id)}"><div class="pic">${pic(x)}${tag}</div><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}</a>`;
 
 const clock = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
 function wireAudio() {
@@ -118,10 +118,10 @@ function player(x) {
   const vm = /vimeo\.com\/(?:video\/)?(\d+)/.exec(x.link || "");
   const src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : "";
   if (src) return `<iframe src="${src}" title="${esc(x.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  return `<video src="${safe(x.file)}" poster="${safe(x.cover || "")}" controls autoplay muted loop playsinline></video>`;
+  return `<video${x.silent ? ' class="silent"' : ""} src="${safe(x.file)}" poster="${safe(x.cover || "")}" controls autoplay muted loop playsinline></video>`;
 }
 const pieces = {
-  videos: x => `<h1>${esc(x.title)}</h1><div class="watch"><div class="stage">${player(x)}</div><div class="words">${paras(x.text?.length ? x.text : [x.note])}<p class="ask">Full video available <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Full video request: " + x.title)}&amp;body=${encodeURIComponent(`Hi ${SITE.name}, I saw the clip of ${x.title} on your site and would love to see the full video.`)}">upon request</a>.</p></div></div>${x.stills?.length ? `<h2 class="sub">Stills</h2><div class="stills">${x.stills.map((s, i) =>
+  videos: x => `<h1>${esc(x.title)}</h1><div class="watch"><div class="stage">${player(x)}</div><div class="words">${paras(x.text?.length ? x.text : x.note ? [x.note] : [])}<p class="ask">Full video available <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Full video request: " + x.title)}&amp;body=${encodeURIComponent(`Hi ${SITE.name}, I saw the clip of ${x.title} on your site and would love to see the full video.`)}">upon request</a>.</p></div></div>${x.stills?.length ? `<h2 class="sub">Stills</h2><div class="stills">${x.stills.map((s, i) =>
     `<button type="button" data-still="${i}" aria-label="Open still ${i + 1}"><img src="${safe(s)}" alt="Still ${i + 1} from ${esc(x.title)}" loading="lazy"></button>`).join("")}</div>` : ""}`,
   projects: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:24px">${paras(x.text)}${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</div>
     <div class="stack">${(x.images || []).map(s => `<img src="${safe(s)}" alt="${esc(x.title)}">`).join("")}</div>`,
