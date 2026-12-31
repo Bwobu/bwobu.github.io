@@ -155,9 +155,15 @@ function player(x) {
   // No sound: plays by itself. With sound: waits for a press, so it's never playing silently.
   return x.silent ? `<video class="silent" ${v} controls autoplay muted></video>` : `<video ${v} preload="metadata"></video><button class="start" type="button" data-start aria-label="Play with sound"><span class="play">Play</span></button>`;
 }
+// Stills share a row by shape, so they come out the same height and nothing is cropped. Three to a row, two on phones.
+function share(list, k, per) {
+  const r = list.map(s => { const z = size(s); return z ? z[0] / z[1] : 16 / 9; }), row = r.slice(k - k % per, k - k % per + per);
+  while (row.length < per) row.push(16 / 9);
+  return (r[k] / row.reduce((a, b) => a + b, 0)).toFixed(4);
+}
 const pieces = {
   videos: x => `<h1>${esc(x.title)}</h1><div class="watch"><div class="stage">${player(x)}</div><div class="words">${paras(x.text?.length ? x.text : x.note ? [x.note] : [])}<p class="ask">Full video available <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Full video request: " + x.title)}&amp;body=${encodeURIComponent(`Hi ${SITE.name}, I saw the clip of ${x.title} on your site and would love to see the full video.`)}">upon request</a>.</p></div></div>${x.stills?.length ? `<h2 class="sub">Stills</h2><div class="stills">${x.stills.map((s, i) =>
-    `<button type="button" data-still="${i}" aria-label="Open still ${i + 1}"><img ${src(s, WALL)} alt="Still ${i + 1} from ${esc(x.title)}" loading="lazy"></button>`).join("")}</div>` : ""}`,
+    `<button type="button" style="--w:${share(x.stills, i, 3)};--pw:${share(x.stills, i, 2)}" data-still="${i}" aria-label="Open still ${i + 1}"><img ${src(s, WALL)} alt="Still ${i + 1} from ${esc(x.title)}" loading="lazy"></button>`).join("")}</div>` : ""}`,
   projects: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:24px">${paras(x.text)}${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</div>
     <div class="stack">${(x.images || []).map(s => `<img src="${safe(s)}" alt="${esc(x.title)}">`).join("")}</div>`,
   writing: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:28px">${x.date ? `<p>${esc(x.date)}</p>` : ""}${paras(x.text)}</div>`,

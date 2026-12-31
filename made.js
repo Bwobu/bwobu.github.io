@@ -3,9 +3,9 @@ const PIECES = ["imitation-sun", "lic-hic", "heartbeats", "limbo", "untitled-10"
 // Each picture: its width, its height, then the widths of its small copies.
 const SIZES = {
  "media/imitation-sun.jpg": [ 2000, 1129, 640, 1200],
- "media/imitation-sun-still-1.jpg": [ 1920, 1080, 640, 1200],
  "media/imitation-sun-still-2.jpg": [ 1920, 1080, 640, 1200],
- "media/imitation-sun-still-3.jpg": [ 1920, 1080, 640, 1200],
+ "media/imitation-sun-flowers.jpg": [ 2000, 1023, 640, 1200],
+ "media/imitation-sun-eye.jpg": [ 2000, 1328, 640, 1200],
  "media/lic-hic.jpg": [ 1920, 1080, 640, 1200],
  "media/lic-hic-still-1.jpg": [ 1920, 1080, 640, 1200],
  "media/lic-hic-still-2.jpg": [ 1920, 1080, 640, 1200],

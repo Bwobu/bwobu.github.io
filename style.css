@@ -90,8 +90,8 @@ h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-
 .stage{background:#000}
 .stage video{width:100%;max-height:76vh}
 .sub{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-top:36px}
-.stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
-.stills button{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.stills{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.stills button{display:block;width:calc((100% - 32px)*var(--w) - .1px);padding:0;border:0;background:none;cursor:zoom-in}
 .stills img{width:100%;height:auto}
 .stage iframe{width:100%;aspect-ratio:16/9;border:0}
 .about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -175,7 +175,7 @@ dialog button.do{--fg:#111;--bg:#fff}
 
 @media(max-width:860px){.front,.about{grid-template-columns:minmax(0,1fr)}.desk{gap:12px}.doors{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.doors a:last-child:nth-child(odd){grid-column:1/-1}.wall{columns:2}}
 @media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight li{width:calc((100% - (var(--pn) - 1)*14px)*var(--pw) - .1px)}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.face{width:96px;margin-right:16px}.wall{column-gap:10px}.wall button{margin-bottom:10px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight li{width:calc((100% - (var(--pn) - 1)*14px)*var(--pw) - .1px)}.tiles{grid-template-columns:minmax(0,1fr)}.stills{gap:10px}.stills button{width:calc((100% - 10px)*var(--pw) - .1px)}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.face{width:96px;margin-right:16px}.wall{column-gap:10px}.wall button{margin-bottom:10px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:560px){dialog .bar{display:grid;grid-template-columns:repeat(3,1fr);align-items:center}dialog .bar b{grid-column:1/3}dialog .bar .count{margin:0;text-align:right}}
 

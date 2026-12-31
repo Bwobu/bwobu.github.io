@@ -81,7 +81,7 @@ const SITE = {
 const VIDEOS = [
   { id: "imitation-sun", title: "Imitation Sun (2026)", file: "media/imitation-sun-stereo.mp4", cover: "media/imitation-sun.jpg", focus: "100% 50%",
     alt: "A blurred dark figure between two pale blue lights",
-    stills: ["media/imitation-sun-still-1.jpg", "media/imitation-sun-still-2.jpg", "media/imitation-sun-still-3.jpg"] },
+    stills: ["media/imitation-sun-still-2.jpg", "media/imitation-sun-flowers.jpg", "media/imitation-sun-eye.jpg"] },
   { id: "lic-hic", title: "LIC HIC (2026)", file: "media/lic-hic.mp4", cover: "media/lic-hic.jpg",
     alt: "A hooded figure standing under a willow at night, tinted green",
     stills: ["media/lic-hic-still-1.jpg", "media/lic-hic-still-2.jpg", "media/lic-hic-still-3.jpg"] },
