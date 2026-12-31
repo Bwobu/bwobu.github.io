@@ -114,10 +114,10 @@ main.visual{padding-bottom:0}
 .note{font-size:17px;padding:14px;background:#eee}
 /* the little door on albums */
 .hold{display:block;position:relative;overflow:hidden}
-.door{position:absolute;right:16px;bottom:0;width:32px;height:50px;perspective:130px;border:2.5px solid #111;border-bottom:0;border-radius:18px 18px 0 0;background:#111}
-.wall .door img,.strip .door img,.door img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:15px 15px 0 0}
-.door i{position:absolute;inset:0;background:#fff;border-radius:15px 15px 0 0;border-right:1.5px solid #111;transform-origin:0 50%;transform:rotateY(0deg);transition:transform .3s ease-in}
-.door i::after{content:"";position:absolute;right:4px;top:54%;width:5px;height:5px;border-radius:50%;background:#111}
+.door{position:absolute;right:16px;bottom:0;width:39px;height:61px;perspective:160px;border:2.5px solid #111;border-bottom:0;border-radius:21px 21px 0 0;background:#111}
+.wall .door img,.strip .door img,.door img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:18px 18px 0 0}
+.door i{position:absolute;inset:0;background:#fff;border-radius:18px 18px 0 0;border-right:1.5px solid #111;transform-origin:0 50%;transform:rotateY(0deg);transition:transform .3s ease-in}
+.door i::after{content:"";position:absolute;right:4px;top:54%;width:6px;height:6px;border-radius:50%;background:#111}
 @media(hover:none){.door i{transform:rotateY(-38deg)}}
 @media(hover:hover){.wall button:hover .door i,.strip a:hover .door i{animation:creak .9s ease-out forwards}}
 .wall button:focus-visible .door i,.strip a:focus-visible .door i{transform:rotateY(-62deg)}
@@ -183,6 +183,6 @@ dialog button.do{--fg:#111;--bg:#fff}
 
 @media(max-width:860px){.front,.about{grid-template-columns:minmax(0,1fr)}.desk{gap:12px}.me .in{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 18px}.me p{margin-top:0}.me img{grid-row:1/3}.doors{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.doors a:last-child:nth-child(odd){grid-column:1/-1}.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wall{columns:2}}
 @media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.me .in{grid-template-columns:110px minmax(0,1fr);gap:0 14px}.me dl{grid-column:1/-1}.me img{grid-row:1}.wall{column-gap:10px}.wall button{margin-bottom:10px}.door{right:11px;width:27px;height:42px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+@media(max-width:560px){.watch{grid-template-columns:minmax(0,1fr)}.eight{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:minmax(0,1fr)}.stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>:first-child:nth-last-child(odd) .pic{aspect-ratio:4/3}.me .in{grid-template-columns:110px minmax(0,1fr);gap:0 14px}.me dl{grid-column:1/-1}.me img{grid-row:1}.wall{column-gap:10px}.wall button{margin-bottom:10px}.door{right:12px;width:33px;height:51px}nav a{padding:0 8px;font-stretch:80%}nav{margin-left:-8px;gap:0}.ctl{flex-wrap:wrap;gap:4px 10px}.ctl .time{width:100%}.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.door i{animation:none!important}.wall button:hover .door i,.strip a:hover .door i{transform:rotateY(-62deg)}}
 @media(max-width:560px){dialog .bar{display:grid;grid-template-columns:repeat(3,1fr);align-items:center}dialog .bar b{grid-column:1/3}dialog .bar .count{margin:0;text-align:right}}

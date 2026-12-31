@@ -22,3 +22,7 @@ Everything in a public repository can be seen by anyone, so don't upload drafts 
 ## Photo albums
 
 Give a photo `photos: ["media/a.jpg", "media/b.jpg"]` instead of `file:` and it becomes an album. The first one is the cover, the second shows through the little door.
+
+## Before you upload a photo
+
+Phone photos can hold the exact place they were taken, and everything here is public, including older versions. Remove the location first (on iPhone: Share, Options, turn off Location), or send the photo to Claude, who strips it and adds your copyright.

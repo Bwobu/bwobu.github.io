@@ -2,16 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://embed.music.apple.com; base-uri 'none'; form-action 'none'">
 <title>Photos · Norbu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Photos by Norbu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap">
-<script>/* the ?number makes browsers fetch the newest files on every visit */
-const fresh = "?" + Date.now();
-document.write(`<link rel="stylesheet" href="style.css${fresh}">`);</script>
+<script src="load.js"></script>
 </head>
 <body data-page="photos">
 <div id="site" style="display:contents"></div>
-<script>document.write(`<script src="content.js${fresh}"><\/script><script src="site.js${fresh}"><\/script>`);</script>
 </body>
 </html>
