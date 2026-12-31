@@ -18,6 +18,7 @@ const VISUAL = ["photos", "writing", "projects"]; // what sits inside Visual
 const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
 const KIND = { videos: "Video", audio: "Audio", projects: "Project", photos: "Photo", writing: "Writing", events: "Event" };
 const kind = (page, x) => x.photos ? "Photo series" : KIND[page]; // albums say so everywhere
+const label = x => x.photos ? `<span class="name"><b>${esc(x.title)}</b> ${kind("photos", x)}</span>` : ""; // under an album
 const ONE_FILE = document.documentElement.hasAttribute("data-one-file"); // preview mode: all pages inside one
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -60,7 +61,7 @@ const views = {
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
   },
   visual: () => `<main class="visual"><div class="wrap"><h1>Visual</h1>${inside()}</div>
-    <section class="b-photos"><div class="wrap"><h2><a href="${url("photos")}">Photos</a></h2><div class="strip">${PHOTOS.slice(0, 4).map(x => `<a href="${url("photos", x.id)}">${prints(x)}</a>`).join("")}</div></div></section>
+    <section class="b-photos"><div class="wrap"><h2><a href="${url("photos")}">Photos</a></h2><div class="strip">${PHOTOS.slice(0, 4).map(x => `<a href="${url("photos", x.id)}">${prints(x)}${label(x)}</a>`).join("")}</div></div></section>
     <section class="b-writing"><div class="wrap"><h2><a href="${url("writing")}">Writing</a></h2><div class="list">${WRITING.slice(0, 3).map(x => `<a href="${url("writing", x.id)}"><h3>${esc(x.title)}</h3><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></div></section>
     <section class="b-projects"><div class="wrap"><h2><a href="${url("projects")}">Random projects</a></h2><div class="tiles">${PROJECTS.slice(0, 2).map(x => tile("projects", x, "")).join("")}</div></div></section></main>`,
   videos: () => tiles("videos", '<span class="play">Play</span>'),
@@ -70,7 +71,7 @@ const views = {
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1>${inside("photos")}<div class="wall">${PHOTOS.map(x =>
-    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, a series of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}">${prints(x)}${x.photos ? `<span class="name"><b>${esc(x.title)}</b> ${kind("photos", x)}</span>` : ""}</button>`).join("")}</div></main>`,
+    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, a series of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}">${prints(x)}${label(x)}</button>`).join("")}</div></main>`,
   writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${inside("writing")}<div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
