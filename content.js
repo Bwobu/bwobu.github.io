@@ -83,8 +83,8 @@ const VIDEOS = [
   { id: "heartbeats", title: "Heartbeats (2025)", file: "media/heartbeats.mp4", cover: "media/heartbeats.jpg", focus: "10% 50%", silent: true,
     alt: "A woman seen from behind, looking out at the sea",
     stills: ["media/heartbeats-still-1.jpg", "media/heartbeats-still-2.jpg", "media/heartbeats-still-3.jpg"] },
-  { id: "imitation-sun", title: "Imitation Sun (2026)", file: "media/imitation-sun.mp4", cover: "media/imitation-sun.jpg",
-    alt: "The sun reflected as a white ball on dark water",
+  { id: "imitation-sun", title: "Imitation Sun (2026)", file: "media/imitation-sun.mp4", cover: "media/imitation-sun.jpg", focus: "100% 50%",
+    alt: "A blurred dark figure between two pale blue lights",
     stills: ["media/imitation-sun-still-1.jpg", "media/imitation-sun-still-2.jpg", "media/imitation-sun-still-3.jpg"] },
 ];
 
