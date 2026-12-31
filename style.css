@@ -92,11 +92,10 @@ h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-
 .contact a,.contact .soon{display:block;padding:12px 0;font-size:20px;overflow-wrap:anywhere}
 .contact .in>*+*{border-top:1px dotted #111}
 .name{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
-.name h2{font-size:clamp(32px,5vw,52px);line-height:1;font-weight:800;letter-spacing:-.035em;margin-right:6px}
-.name img,.name span{width:clamp(30px,3.9vw,42px);height:clamp(30px,3.9vw,42px)}
+.name h1{white-space:nowrap;font-size:clamp(32px,min(10vw,3vw + 28px),76px);margin-right:6px}
+.name img,.name span{width:clamp(28px,4.6vw,54px);height:clamp(28px,4.6vw,54px)}
 .name span{display:grid;place-items:center;font-size:clamp(26px,3.6vw,38px);line-height:1;color:#111}
-.name+.about{margin-top:clamp(20px,3vw,32px)}
-main.wrap>h1+.name{margin-top:16px}
+.name+.about{margin-top:clamp(24px,4vw,44px)}
 /* audio */
 .tracks{border-top:1px dotted}
 .track{display:grid;grid-template-columns:clamp(96px,15vw,170px) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:center;padding:20px 0;border-bottom:1px dotted}
