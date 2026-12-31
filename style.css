@@ -1,10 +1,10 @@
-/* --av is the Audio Visual color. It was black, #111. */
+/* --av is the Audio Visual block on the front page. Its own pages are black so the footage stands out. */
 :root{--av:#d3202c;--blue:#2230f0;--ink:#111;--paper:#fff;--pink:#ffbfdc;--orange:#ff7426;--yellow:#ffd62e;--bg:var(--blue);--fg:#fff;--line:currentColor;
 --sans:Archivo,"Helvetica Neue",Arial,sans-serif;--serif:"Times New Roman",Times,serif}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:19px/1.5 var(--serif);overflow-x:clip}
-body[data-page=videos]{--bg:var(--av);--fg:#fff}
+body[data-page=videos]{--bg:#111;--fg:#fff}
 body[data-page=audio]{--bg:#5a24c9;--fg:#fff}
 body[data-page=projects]{--bg:var(--orange);--fg:#111}
 body[data-page=photos]{--bg:#fff;--fg:#111}
