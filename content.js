@@ -15,7 +15,7 @@ const SITE = {
   // The little facts in your profile box. Add, change or delete lines.
   facts: [
     ["Making", "add what you're working on"],
-    ["Listening to", "add a song"],
+    ["Listening to", "Wuthering Heights, Charli xcx"],
     ["Last updated", "add a date"],
   ],
 
@@ -36,19 +36,13 @@ const SITE = {
   // To put a picture in: cover: "media/album.jpg"    To link: link: "https://..."
   windows: [
     { title: "Listening to", items: [
-      { title: "Song title", by: "Artist", cover: "media/lights.jpg" },
-      { title: "Another song", by: "Artist", cover: "media/rays.jpg" },
-      { title: "One more song", by: "Artist", cover: "media/check.jpg" },
+      { title: "Wuthering Heights", by: "Charli xcx", cover: "media/listening.svg" },
     ] },
     { title: "Reading", items: [
-      { title: "Book title", by: "Author", cover: "media/clouds.jpg" },
-      { title: "The one before it", by: "Author", cover: "media/flower.jpg" },
-      { title: "Up next", by: "Author", cover: "media/windows.jpg" },
+      { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/reading.svg" },
     ] },
     { title: "Watching", items: [
-      { title: "Movie title", by: "Director", cover: "media/moon.jpg" },
-      { title: "Another movie", by: "Director", cover: "media/sea.jpg" },
-      { title: "One to rewatch", by: "Director", cover: "media/windows.jpg" },
+      { title: "Harry Potter", by: "The whole series", cover: "media/watching.svg" },
     ] },
   ],
 
@@ -98,6 +92,14 @@ const PHOTOS = [
   { id: "clouds", title: "Straight up", file: "media/clouds.jpg" },
   { id: "flower", title: "Pink one", file: "media/flower.jpg" },
   { id: "lights", title: "Out of focus, still", file: "media/lights.jpg" },
+];
+
+/* EVENTS. Each one is a poster, in whatever shape it was made.
+   "link" is optional: ["Tickets", "https://..."]. Order them however you like. */
+const EVENTS = [
+  { id: "event-one", title: "Event 1", date: "Date and time", place: "Place", poster: "media/poster-1.svg", link: null },
+  { id: "event-two", title: "Event 2", date: "Date and time", place: "Place", poster: "media/poster-2.svg", link: null },
+  { id: "event-three", title: "Event 3", date: "Date and time", place: "Place", poster: "media/poster-3.svg", link: null },
 ];
 
 /* WRITING. Each "..." is one paragraph. Newest first. */
