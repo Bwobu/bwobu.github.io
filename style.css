@@ -212,3 +212,5 @@ dialog button.do{--fg:#111;--bg:#fff}
 .log img{width:100%;height:auto;margin-top:22px}
 .last .do{white-space:nowrap}
 @media(max-width:360px){.last .do{padding-left:8px;padding-right:8px;font-size:15px}}
+.wall .name{display:block;margin-top:10px;text-align:left;font:15px/1.3 var(--serif)}
+.wall .name b{display:block;font:700 15px/1.25 var(--sans)}

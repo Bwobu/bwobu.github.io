@@ -17,6 +17,7 @@ const MENU = ["audio", "videos", "visual", "events", "about"]; // what the top m
 const VISUAL = ["photos", "writing", "projects"]; // what sits inside Visual
 const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
 const KIND = { videos: "Video", audio: "Audio", projects: "Project", photos: "Photo", writing: "Writing", events: "Event" };
+const kind = (page, x) => x.photos ? "Photo series" : KIND[page]; // albums say so everywhere
 const ONE_FILE = document.documentElement.hasAttribute("data-one-file"); // preview mode: all pages inside one
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -53,7 +54,7 @@ const views = {
         <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       </div></section>
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
-        `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${KIND[page]}</span></a></li>`).join("")}</ol></div></section>
+        `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${kind(page, x)}</span></a></li>`).join("")}</ol></div></section>
     </div></main>
     <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", "Photos, writing, random projects"], ["events", count(EVENTS.length, "event", "events")]].filter(([p]) => shown(p)).map(([p, t]) =>
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
@@ -69,7 +70,7 @@ const views = {
       <audio src="${safe(x.file)}" preload="metadata"></audio></div></article>`).join("")}</div></main>`,
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1>${inside("photos")}<div class="wall">${PHOTOS.map(x =>
-    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `the album ${esc(x.title)}, ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}">${prints(x)}</button>`).join("")}</div></main>`,
+    `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, a series of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}">${prints(x)}${x.photos ? `<span class="name"><b>${esc(x.title)}</b> ${kind("photos", x)}</span>` : ""}</button>`).join("")}</div></main>`,
   writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${inside("writing")}<div class="list">${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
