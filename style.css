@@ -228,3 +228,4 @@ body[data-page=home] .field{margin-top:12px}
 .start:hover .play{background:#fff}
 .bull .leg{transform-origin:43px 68px}.bull .leg+.leg{transform-origin:77px 67px}
 .field{gap:16px}
+.win .trailer{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}

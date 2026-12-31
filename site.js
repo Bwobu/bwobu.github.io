@@ -82,11 +82,14 @@ const views = {
 };
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
 const apple = x => ONE_FILE && x.player ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.player || "") ? `<iframe class="music" src="${esc(x.player.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.player) ? 175 : 450}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
+// A YouTube trailer in a window. It waits for a press. YouTube needs to know which site is asking, hence referrerpolicy.
+const trailer = x => { const id = /^[\w-]{11}$/.test(x.youtube || "") && !ONE_FILE ? x.youtube : ""; return id ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Trailer: ${esc(x.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>` : ""; };
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
-  <ul>${w.items.map(x => `<li>${apple(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link || x.player ? `<a href="${safe(x.link || x.player)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
+  <ul>${w.items.map(x => `<li>${apple(x) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link || x.player ? `<a href="${safe(x.link || x.player)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
 function setWin(w, state) { // state: "min", "max" or "" for normal size
+  if (state === "min") w.querySelectorAll(".trailer").forEach(f => f.replaceWith(f.cloneNode())); // a fresh frame stops the video
   document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));
   w.classList.toggle("min", state === "min"); w.classList.toggle("max", state === "max");
   document.documentElement.classList.toggle("held", state === "max");

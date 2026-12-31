@@ -42,6 +42,7 @@ const SITE = {
   // The windows on the About page. The first line in each is shown big, with its picture,
   // and also goes in the profile box on the front page. Change it here and both change.
   // "line" is optional: other words for the front page.
+  // "youtube" is optional: the code after watch?v= in a YouTube address. It shows instead of the cover.
   // "by" is the artist, author or director. "cover" and "link" are optional.
   // For music, use  player:  with the album or song link from Apple Music (Share > Copy Link)
   // instead of a cover.  whole: true  shows a tall picture without cropping it.
@@ -54,7 +55,7 @@ const SITE = {
       { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights.jpg", whole: true },
     ] },
     { title: "Watching", items: [
-      { title: "HBO's Harry Potter and the Philosopher's Stone", by: "2026", line: "HBO's Harry Potter and the Philosopher's Stone", cover: "media/watching.svg" },
+      { title: "HBO's Harry Potter and the Philosopher's Stone", by: "2026", line: "HBO's Harry Potter and the Philosopher's Stone", youtube: "5wUzpKCAD6k", cover: "media/watching.svg" },
     ] },
   ],
 
