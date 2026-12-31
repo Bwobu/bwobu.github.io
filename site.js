@@ -32,7 +32,7 @@ const shown = page => !(SITE.hidden || []).includes(page);
 const prints = x => x.photos?.length > 1 ? `<span class="prints" style="--n:${x.photos.length - 1}">${pic(x)}${x.photos.map((p, k) =>
   `<img class="print" style="--k:${k};z-index:${x.photos.length - k}" src="${safe(p)}" alt="" loading="lazy">`).join("")}</span>` : pic(x);
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
-const inside = page => `<div class="sub-menu">${VISUAL.map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
+const inside = page => `<div class="sub-menu">${VISUAL.filter(shown).map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</div>`;
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -57,13 +57,10 @@ const views = {
       <section class="box"><h2>${esc(SITE.name)}'s Top ${top.length}</h2><div class="in"><ol class="eight">${top.map(({ page, x }) =>
         `<li><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}</div><b>${esc(x.title)}</b><span class="kind">${kind(page, x)}</span></a></li>`).join("")}</ol></div></section>
     </div></main>
-    <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", "Photos, writing, random projects"], ["events", count(EVENTS.length, "event", "events")]].filter(([p]) => shown(p)).map(([p, t]) =>
+    <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", VISUAL.filter(shown).map(p => NAMES[p]).join(", ").toLowerCase().replace(/^./, c => c.toUpperCase())], ["events", count(EVENTS.length, "event", "events")]].filter(([p]) => shown(p)).map(([p, t]) =>
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
   },
-  visual: () => `<main class="visual"><div class="wrap"><h1>Visual</h1>${inside()}</div>
-    <section class="b-photos"><div class="wrap"><h2><a href="${url("photos")}">Photos</a></h2><div class="strip">${PHOTOS.slice(0, 4).map(x => `<a href="${url("photos", x.id)}">${prints(x)}${label(x)}</a>`).join("")}</div></div></section>
-    <section class="b-writing"><div class="wrap"><h2><a href="${url("writing")}">Writing</a></h2><div class="list">${WRITING.slice(0, 3).map(x => `<a href="${url("writing", x.id)}"><h3>${esc(x.title)}</h3><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></div></section>
-    <section class="b-projects"><div class="wrap"><h2><a href="${url("projects")}">Random projects</a></h2><div class="tiles">${PROJECTS.slice(0, 2).map(x => tile("projects", x, "")).join("")}</div></div></section></main>`,
+  visual: () => `<main class="wrap visual"><h1 hidden>Visual</h1>${VISUAL.filter(shown).map(p => `<a href="${url(p)}">${NAMES[p]}</a>`).join("")}</main>`,
   videos: () => tiles("videos", '<span class="play">Play</span>'),
   audio: () => `<main class="wrap"><h1>Audio</h1><div class="tracks">${AUDIO.map(x =>
     `<article class="track" id="track-row-${esc(x.id)}">${x.cover ? pic(x) : ""}<div><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}

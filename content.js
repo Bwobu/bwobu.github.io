@@ -9,7 +9,7 @@
 
 const SITE = {
   name: "Norbu",
-  tagline: "Videos, audio, projects, photos and writing, all in one place.",
+  tagline: "Videos, audio, photos and writing, all in one place.",
   picture: "media/norbu.jpg", // you, on the front page and the About page
 
   // The little facts in your profile box. Add, change or delete lines.
@@ -59,7 +59,7 @@ const SITE = {
   ],
 
   // Pages to hide for now. Take a name out of the list to bring the page back: hidden: [],
-  hidden: ["events"],
+  hidden: ["events", "projects"],
 
   // Shows the small "sample pieces" note. Change to false once the work is yours.
   samples: true,
