@@ -29,6 +29,10 @@ Keep photos around 2000 px wide and clips under 25 MB (GitHub's limit for upload
 
 Everything in a public repository can be seen by anyone, so don't upload drafts you want kept private.
 
+## The piece you're writing now
+
+`DRAFT` in `content.js` is the unfinished page at the top of Writing. Add a `title` and an `opening` line when you have them. When the piece is done, add it to `WRITING` and change the draft to `const DRAFT = null;`.
+
 ## Photo albums
 
 Give a photo `photos: ["media/a.jpg", "media/b.jpg"]` instead of `file:` and it becomes an album. The first one is the cover, with a small red note such as 1/5 that counts the photos inside. Opening it shows them in the same order.

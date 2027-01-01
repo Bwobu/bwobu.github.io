@@ -151,7 +151,12 @@ const EVENTS = [
   { id: "event-three", title: "Event 3", date: "Date and time", place: "Place", poster: "media/poster-3.svg", link: null },
 ];
 
-/* WRITING. Each "..." is one paragraph. Newest first. While the list is empty, the page says "Coming soon".
+/* THE PIECE YOU'RE WRITING NOW. It shows at the top of Writing as an unfinished page.
+   "title" and "opening" are optional: add them when you have them, and the page shows them with the note underneath.
+   When the piece is done, add it to WRITING below and change this to  const DRAFT = null;  */
+const DRAFT = { title: "", opening: "", note: "First article will be out soon" };
+
+/* WRITING. Each "..." is one paragraph. Newest first. While the list is empty and DRAFT is null, the page says "Coming soon".
    Two sample pieces, kept to show the format:
   { id: "why-a-website", title: "Why have a website", date: "",
     text: ["This is a sample piece, here to show how writing looks on the page.",
