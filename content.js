@@ -50,6 +50,7 @@ const SITE = {
     { title: "Listening to", items: [
       { title: "Wuthering Heights", by: "Charli xcx", link: "https://music.apple.com/us/album/wuthering-heights/1852566184" },
       { title: "Aquarium", by: "viko63 & penglord", link: "https://music.apple.com/us/album/aquarium/1857795796" },
+      { title: "Cute & Anxiety", by: "Yves", link: "https://music.apple.com/us/album/cute-anxiety-ep/6822634780" },
     ] },
     { title: "Reading", items: [
       { title: "Wuthering Heights", by: "Emily Brontë", cover: "media/wuthering-heights.jpg", whole: true },
