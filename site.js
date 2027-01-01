@@ -98,7 +98,7 @@ const views = {
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1><div class="wall">${PHOTOS.map((x, k) =>
     `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, ${x.shoots ? "a collection" : "a series"} of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}"><span class="shot">${pic(x, k < 3)}${tally(x)}</span>${label(x)}</button>`).join("")}</div></main>`,
-  writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${DRAFT ? draft(DRAFT) : WRITING.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="list">${WRITING.map(x =>
+  writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${DRAFT || WRITING.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="list">${DRAFT ? draft(DRAFT) : ""}${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
@@ -110,9 +110,10 @@ const views = {
     </div></section></div>
     ${SITE.windows?.length ? `<div class="desk">${SITE.windows.map(win).join("")}</div>` : ""}</main>`,
 };
-// The piece being written: a page with its words so far and the cursor waiting after the last one.
-const draft = ({ title, opening, note }) => `<section class="box draft"><p class="head">In progress</p><div class="in">${title ? `<h2>${esc(title)}</h2>` : ""}
-  <p class="so-far">${esc(opening || note)}<span class="caret" aria-hidden="true"></span></p>${opening ? `<p class="note-soon">${esc(note)}</p>` : ""}</div></section>`;
+// The piece being written: an entry like any other, with its status beside the title and the cursor after its last word.
+const CARET = `<span class="caret" aria-hidden="true"></span>`;
+const draft = ({ title, opening, status, note }) => `<article class="draft"><div><h2>${esc(title)}${opening ? "" : CARET}</h2><span class="status">${esc(status)}</span></div>
+  ${opening ? `<p>${esc(opening)}${CARET}</p>` : ""}<p class="when">${esc(note)}</p></article>`;
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
 const apple = (x, tall = 450) => ONE_FILE && /music\.apple\.com/.test(x.link || "") ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.link || "") ? `<iframe class="music" src="${esc(x.link.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.link) ? 175 : tall}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
 const youtube = u => /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(u || "")?.[1] || "";
