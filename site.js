@@ -89,7 +89,7 @@ const views = {
     <div class="doors">${[["audio", count(AUDIO.length, "song", "songs")], ["videos", count(VIDEOS.length, "video", "videos")], ["visual", VISUAL.filter(shown).map(p => NAMES[p]).join(", ").toLowerCase().replace(/^./, c => c.toUpperCase())], ["events", count(EVENTS.length, "event", "events")]].filter(([p]) => shown(p)).map(([p, t]) =>
       `<a class="d-${p}" href="${url(p)}">${NAMES[p]}<span>${t}</span></a>`).join("")}</div>`;
   },
-  visual: () => `<main class="wrap visual"><h1 hidden>Visual</h1><div class="tri"><svg aria-hidden="true"><polygon/></svg>${VISUAL.filter(shown).map(p => `<a href="${url(p)}">${NAMES[p]}</a>`).join("")}</div></main>`,
+  visual: () => `<main class="wrap visual"><h1 hidden>Visual</h1>${VISUAL.filter(shown).map(p => `<a href="${url(p)}">${NAMES[p]}</a>`).join("")}</main>`,
   sketches: () => `<main class="wrap">${back("visual")}<h1>Sketches</h1><p class="soon-big">Coming soon</p></main>`,
   videos: () => tiles("videos", '<span class="play">Play</span>'),
   audio: () => `<main class="wrap"><h1>Audio</h1>${AUDIO.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="tracks">${AUDIO.map(x =>
@@ -296,34 +296,6 @@ const dealt = ids => {
   try { if (ids) sessionStorage.setItem("dealt", JSON.stringify(ids)); else hand = JSON.parse(sessionStorage.getItem("dealt")) || []; } catch {}
   return hand;
 };
-// The triangle on Visual. Each corner is on a spring: point at a word and its corner stretches up to it, then settles back.
-function wireTriangle() {
-  const tri = document.querySelector(".tri"), svg = tri.firstElementChild, shape = svg.firstElementChild, words = [...tri.querySelectorAll("a")];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const pull = [0, 0, 0], speed = [0, 0, 0], aim = [0, 0, 0];
-  let moving = false, last;
-  const paint = () => {
-    const w = tri.clientWidth, h = tri.clientHeight, reach = Math.min(w * .1, 34);
-    shape.setAttribute("points", `0,${-reach * pull[0]} ${w},${-reach * pull[1]} ${w / 2},${h + reach * pull[2]}`);
-  };
-  const tick = now => {
-    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
-    aim.forEach((a, k) => { speed[k] += ((a - pull[k]) * 170 - speed[k] * 15) * dt; pull[k] += speed[k] * dt; });
-    moving = tri.isConnected && aim.some((a, k) => Math.abs(a - pull[k]) + Math.abs(speed[k]) > .004);
-    if (!moving) aim.forEach((a, k) => { pull[k] = a; speed[k] = 0; });
-    paint();
-    if (moving) requestAnimationFrame(tick);
-  };
-  const point = (k, on) => {
-    aim[k] = on ? 1 : 0;
-    if (calm.matches) { pull[k] = aim[k]; paint(); } else if (!moving) { moving = true; last = performance.now(); requestAnimationFrame(tick); }
-  };
-  words.slice(0, 3).forEach((a, k) => {
-    for (const e of ["pointerenter", "focus"]) a.addEventListener(e, () => point(k, true));
-    for (const e of ["pointerleave", "pointercancel", "blur"]) a.addEventListener(e, () => point(k, false));
-  });
-  new ResizeObserver(paint).observe(tri);
-}
 
 function draw(moved) {
   let [page, id] = here();
@@ -340,7 +312,6 @@ function draw(moved) {
   name(x ? x.title : NAMES[page]);
   if (page === "home") dealt([]);
   if (page === "audio") wireAudio();
-  if (page === "visual") wireTriangle();
   const v = document.querySelector(".stage [data-start]")?.previousElementSibling;
   if (v) {
     v.addEventListener("play", () => { v.controls = true; v.nextElementSibling?.remove(); });
