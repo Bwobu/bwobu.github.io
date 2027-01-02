@@ -66,7 +66,7 @@ def dress(text, title, tab, about, address, picture, alt):
 everything = [x for l in lists.values() for x in l]
 first = next((x for i in site["top8"] for x in everything if x["id"] == i and cover(x)), None)
 front = (preview(cover(first)), first.get("alt") or first["title"]) if first else (None, "")
-MAIN = ["index", "audio", "videos", "visual", "photos", "writing", "about", "events", "projects", "invigorate"]
+MAIN = ["index", "audio", "videos", "visual", "photos", "writing", "sketches", "about", "events", "projects", "invigorate"]
 for name in MAIN:
     f = ROOT / f"{name}.html"; t = f.read_text()
     if name in hidden or name == "invigorate": continue  # hidden pages stay out of previews
