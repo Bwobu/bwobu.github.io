@@ -152,9 +152,9 @@ const EVENTS = [
 ];
 
 /* THE PIECE YOU'RE WRITING NOW. It's the first entry on Writing, marked as in progress.
-   "part" is optional, for a piece in a series. "opening" is optional: its first line, shown under the title.
+   Change "title" if its name changes. "opening" is optional: its first line, shown under the title.
    When the piece is done, add it to WRITING below and change this to  const DRAFT = null;  */
-const DRAFT = { title: "On Reading, a Book Review, and Having a Website", part: "Part 1 of 3", opening: "", status: "In progress", note: "Out soon" };
+const DRAFT = { title: "On Reading, a Book Review, and Having a Website: Part One", opening: "", status: "In progress", note: "Out soon" };
 
 /* WRITING. Each "..." is one paragraph. Newest first. While the list is empty and DRAFT is null, the page says "Coming soon".
    Two sample pieces, kept to show the format:

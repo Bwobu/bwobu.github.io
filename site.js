@@ -113,7 +113,7 @@ const views = {
 };
 // The piece being written: an entry like any other, with its status beside the title and the cursor after its last word.
 const CARET = `<span class="caret" aria-hidden="true"></span>`;
-const draft = ({ title, part, opening, status, note }) => `<article class="draft"><div><h2>${esc(title)}${opening ? "" : CARET}</h2><span class="status">${esc(status)}</span></div>${part ? `<p>${esc(part)}</p>` : ""}
+const draft = ({ title, opening, status, note }) => `<article class="draft"><div><h2>${esc(title)}${opening ? "" : CARET}</h2><span class="status">${esc(status)}</span></div>
   ${opening ? `<p>${esc(opening)}${CARET}</p>` : ""}<p class="when">${esc(note)}</p></article>`;
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
 const apple = (x, tall = 450) => ONE_FILE && /music\.apple\.com/.test(x.link || "") ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.link || "") ? `<iframe class="music" src="${esc(x.link.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.link) ? 175 : tall}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
