@@ -131,7 +131,7 @@ const trailer = x => { const id = x.embed !== false && !ONE_FILE && youtube(x.li
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
-  <ul>${w.items.map(x => `<li>${apple(x, [450, 300][w.items.length - 1] || 220) + spotify(x) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt="${esc(x.alt)}"${x.whole ? ' class="whole"' : x.real ? ' class="real"' : ""}>` : "")}${!x.title ? "" : `<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span>`}</li>`).join("")}</ul></section>`;
+  <ul>${w.items.map(x => `<li>${apple(x, [450, 300][w.items.length - 1] || 220) + spotify(x) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt="${esc(x.alt)}"${x.whole ? ' class="whole"' : x.real ? ' class="real"' : ""}>` : "")}${!x.title ? "" : `<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : slant(x.title)}</b><span>${esc(x.by)}</span>`}</li>`).join("")}</ul></section>`;
 function setWin(w, state) { // state: "min", "max" or "" for normal size
   if (state === "min") w.querySelectorAll(".trailer").forEach(f => f.replaceWith(f.cloneNode())); // a fresh frame stops the video
   document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));

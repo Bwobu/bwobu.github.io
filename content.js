@@ -192,7 +192,7 @@ const WRITING = [
     end: "This is Part One of a three-part article series.\nParts Two and Three to follow in due order.",
     with: [
       { title: "Auditory Accompaniment", items: [{ title: "Altars", by: "Charli xcx", link: "https://music.apple.com/us/song/altars/1852566443", spotify: "https://open.spotify.com/track/37Vbx4pkj4QdmE4fPfAdoD" }] },
-      { title: "Visual Accompaniment", items: [{ cover: "media/on-reading.jpg", alt: "Pale flowers against deep purple", real: true }] },
+      { title: "Visual Accompaniment", items: [{ cover: "media/on-reading.jpg", alt: "Pale flowers against deep purple", real: true, title: "*Hippeastrum*", by: "December 28, 2026" }] },
     ] },
 ];
 

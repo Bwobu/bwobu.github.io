@@ -261,7 +261,8 @@ body[data-page=writing] main.piece:has(.sheet){padding-bottom:110px}
 .article h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:1.7em 0 .5em;text-wrap:balance}
 .article blockquote{margin:1.4em 0;padding-left:20px;border-left:3px solid;font-style:italic}
 .article blockquote em{font-style:normal}
-.desk.with{justify-content:center;grid-template-columns:repeat(2,minmax(0,500px))}
+.desk.with{justify-content:center;align-items:stretch;grid-template-columns:repeat(2,minmax(0,500px))}
+@media(min-width:1100px){.desk.with{grid-template-columns:minmax(0,1fr) minmax(0,484px)}} /* at this width the picture is as tall as the two players, so the captions line up */
 @media(max-width:760px){.desk.with{grid-template-columns:minmax(0,500px)}}
 .with .music+.music{margin-top:12px}
 .with img.real{width:auto;max-width:100%;aspect-ratio:auto;margin:0 auto}
