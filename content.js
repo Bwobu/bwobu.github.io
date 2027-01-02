@@ -189,7 +189,7 @@ const WRITING = [
            "I ruminated on the ending sentence for several minutes.",
            "I read it out aloud to fully absorb its essence.",
            "I closed *Wuthering Heights* one last time, putting it to rest on the quiet table, much in the fashion Brontë closed hers."],
-    end: "This is part 1 of a three-part series. Parts 2 and 3 to follow in due order.",
+    end: "This is Part One of a three-part article series.\nParts Two and Three to follow in due order.",
     with: [
       { title: "Auditory Accompaniment", items: [{ title: "Altars", by: "Charli xcx", link: "https://music.apple.com/us/song/altars/1852566443", spotify: "https://open.spotify.com/track/37Vbx4pkj4QdmE4fPfAdoD" }] },
       { title: "Visual Accompaniment", items: [{ cover: "media/on-reading.jpg", alt: "Pale flowers against deep purple", real: true }] },
