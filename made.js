@@ -1,5 +1,5 @@
 /* Made by tools/make-pages.py. Don't edit by hand. */
-const PIECES = ["imitation-sun", "lic-hic", "heartbeats", "limbo", "untitled-10", "untitled-11", "untitled-9", "untitled-1", "untitled-2", "untitled-3", "untitled-4", "untitled-5", "untitled-6", "untitled-7", "untitled-8", "editorial"];
+const PIECES = ["imitation-sun", "lic-hic", "heartbeats", "limbo", "untitled-10", "untitled-11", "untitled-9", "untitled-1", "untitled-2", "untitled-3", "untitled-4", "untitled-5", "untitled-6", "untitled-7", "untitled-8", "editorial", "on-reading-part-one"];
 // Each picture: its width, its height, then the widths of its small copies.
 const SIZES = {
  "media/imitation-sun.jpg": [ 2000, 1129, 640, 1200],

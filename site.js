@@ -25,6 +25,9 @@ const safe = u => /^(https?:|mailto:|media\/)/i.test(u) ? esc(u) : "#";
 const own = id => typeof PIECES !== "undefined" && PIECES.includes(id);
 const url = (page, id) => ONE_FILE ? `#${page}${id ? "--" + id : ""}` : own(id) ? id + ".html" : PAGES[page] + (id ? "#" + id : "");
 const paras = t => (t || []).map(p => `<p>${esc(p)}</p>`).join("");
+// An article: "## " starts a subheading, "> " a quote, and *stars* make italics.
+const slant = t => esc(t).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+const article = t => (t || []).map(p => p.startsWith("## ") ? `<h2>${slant(p.slice(3))}</h2>` : p.startsWith("> ") ? `<blockquote>${slant(p.slice(2))}</blockquote>` : `<p>${slant(p)}</p>`).join("");
 const cover = x => x.photos?.[0] || x.cover || x.poster || (/\.(mp4|mp3|wav|m4a)$/i.test(x.file || "") ? "" : x.file);
 // A picture's address, its size, and its small copies. The browser takes the smallest that stays sharp in the space ("sizes").
 const size = u => typeof SIZES !== "undefined" && SIZES[u] || null;
@@ -34,7 +37,7 @@ const pic = (x, eager, sizes = WALL) => `<img ${src(cover(x), sizes)} alt="${esc
 const shown = page => !(SITE.hidden || []).includes(page);
 // A series shows its cover flat, with a small red note saying how many photos are inside.
 const tally = x => x.photos?.length > 1 ? `<span class="tally" aria-hidden="true">1/${x.photos.length}</span>` : "";
-const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
+const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.filter(x => !x.hold).map(x => ({ page, x })));
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
 const count = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : "Coming soon";
 
@@ -99,7 +102,7 @@ const views = {
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1><div class="wall">${PHOTOS.map((x, k) =>
     `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, ${x.shoots ? "a collection" : "a series"} of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}"><span class="shot">${pic(x, k < 3)}${tally(x)}</span>${label(x)}</button>`).join("")}</div></main>`,
-  writing: () => `<main class="wrap">${back("visual")}<h1>Prose</h1>${DRAFT || WRITING.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="list">${DRAFT ? draft(DRAFT) : ""}${WRITING.map(x =>
+  writing: () => `<main class="wrap">${back("visual")}<h1>Prose</h1>${DRAFT || WRITING.some(x => !x.hold) ? "" : `<p class="soon-big">Coming soon</p>`}<div class="list">${DRAFT ? draft(DRAFT) : ""}${WRITING.filter(x => !x.hold).map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,
@@ -117,13 +120,14 @@ const draft = ({ title, opening, status, note }) => `<article class="draft"><div
   ${opening ? `<p>${esc(opening)}${CARET}</p>` : ""}<p class="when">${esc(note)}</p></article>`;
 const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
 const apple = (x, tall = 450) => ONE_FILE && /music\.apple\.com/.test(x.link || "") ? `<p class="note">The Apple Music player shows here on the live site.</p>` : /^https:\/\/music\.apple\.com\//.test(x.link || "") ? `<iframe class="music" src="${esc(x.link.replace("//music.", "//embed.music."))}" title="${esc(x.title)} on Apple Music" height="${/\/song\/|[?&]i=/.test(x.link) ? 175 : tall}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>` : "";
+const spotify = x => { const id = /^https:\/\/open\.spotify\.com\/((?:track|album)\/\w+)/.exec(x.spotify || "")?.[1]; return !id ? "" : ONE_FILE ? `<p class="note">The Spotify player shows here on the live site.</p>` : `<iframe class="music" src="https://open.spotify.com/embed/${id}" title="${esc(x.title)} on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`; };
 const youtube = u => /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(u || "")?.[1] || "";
 // A YouTube trailer in a window. It waits for a press. YouTube needs to know which site is asking, hence referrerpolicy.
 const trailer = x => { const id = x.embed !== false && !ONE_FILE && youtube(x.link); return id ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Trailer: ${esc(x.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>` : ""; };
 const win = w => `<section class="win" aria-label="${esc(w.title)}"><div class="top"><h2>${esc(w.title)}</h2>
   <button type="button" data-win="min" aria-label="Minimize ${esc(w.title)}" aria-expanded="true">${icon("M3 12.5h10")}</button>
   <button type="button" data-win="max" aria-label="Maximize ${esc(w.title)}" aria-pressed="false">${icon("M3 3h10v10H3zM3 4.5h10")}</button></div>
-  <ul>${w.items.map(x => `<li>${apple(x, [450, 300][w.items.length - 1] || 220) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt=""${x.whole ? ' class="whole"' : ""}>` : "")}<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span></li>`).join("")}</ul></section>`;
+  <ul>${w.items.map(x => `<li>${apple(x, [450, 300][w.items.length - 1] || 220) + spotify(x) || trailer(x) || (x.cover ? `<img src="${safe(x.cover)}" alt="${esc(x.alt)}"${x.whole ? ' class="whole"' : x.real ? ' class="real"' : ""}>` : "")}${!x.title ? "" : `<b>${x.link ? `<a href="${safe(x.link)}">${esc(x.title)}</a>` : esc(x.title)}</b><span>${esc(x.by)}</span>`}</li>`).join("")}</ul></section>`;
 function setWin(w, state) { // state: "min", "max" or "" for normal size
   if (state === "min") w.querySelectorAll(".trailer").forEach(f => f.replaceWith(f.cloneNode())); // a fresh frame stops the video
   document.querySelectorAll(".win.max").forEach(o => o !== w && setWin(o, ""));
@@ -171,7 +175,7 @@ const pieces = {
     `<button type="button" style="--w:${share(x.stills, i, 3)};--pw:${share(x.stills, i, 2)}" data-still="${i}" aria-label="Open still ${i + 1}"><img ${src(s, WALL)} alt="Still ${i + 1} from ${esc(x.title)}" loading="lazy"></button>`).join("")}</div>` : ""}`,
   projects: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:24px">${paras(x.text)}${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</div>
     <div class="stack">${(x.images || []).map(s => `<img src="${safe(s)}" alt="${esc(x.title)}">`).join("")}</div>`,
-  writing: x => `<h1>${esc(x.title)}</h1><div class="words" style="margin-top:28px">${x.date ? `<p>${esc(x.date)}</p>` : ""}${paras(x.text)}</div>`,
+  writing: x => `<h1>${esc(x.title)}</h1><div class="words article">${x.date ? `<p class="when">${esc(x.date)}</p>` : ""}${article(x.text)}${x.end ? `<p class="end">${slant(x.end)}</p>` : ""}</div>${x.with ? `<div class="desk with">${x.with.map(win).join("")}</div>` : ""}`,
 };
 
 // Picture viewer, for photos and video stills. The pictures sit side by side in a strip, so a finger or a trackpad
