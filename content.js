@@ -167,6 +167,9 @@ const DRAFT = { title: "a book review of Emily Brontë's Wuthering Heights", ope
 const WRITING = [
 ];
 
+/* What the random button says after three pieces. The second part is the link to the front page. */
+const ENOUGH = ["Ok, that's enough.", "Go back to the main site."];
+
 /* INVIGORATE. The log on the hidden page, shown under the big picture, newest first.
    Leave out any part an entry doesn't have:
    { date: "January 2, 2027", title: "...", text: ["One paragraph.", "Another."], photos: ["media/a.jpg"] }, */

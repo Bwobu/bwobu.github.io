@@ -288,6 +288,14 @@ function stray(el) {
   });
 }
 
+// The random button gives out three pieces, never the same one twice, then says so. The front page starts it over.
+let hand = [];
+const dealt = ids => {
+  if (ids) hand = ids;
+  try { if (ids) sessionStorage.setItem("dealt", JSON.stringify(ids)); else hand = JSON.parse(sessionStorage.getItem("dealt")) || []; } catch {}
+  return hand;
+};
+
 function draw(moved) {
   let [page, id] = here();
   if (!shown(page)) [page, id] = ["home", ""];
@@ -301,6 +309,7 @@ function draw(moved) {
     `<a href="${url(p)}"${p === page || (p === "visual" && VISUAL.includes(page)) ? ' aria-current="page"' : ""}>${NAMES[p]}</a>`).join("")}</nav></header>${body}${grazing(page).length && !(x && pieces[page]) ? `<div class="field wrap">${grazing(page).map(k => beast(k, "A " + k)).join("")}</div>` : ""}
     <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}. All rights reserved.</p><div class="last"><button class="do" type="button" data-random>Show me something random</button><a class="red" href="${url("invigorate")}" aria-label="A little red figure"><img src="media/red.png" alt=""></a></div></div></footer>`;
   name(x ? x.title : NAMES[page]);
+  if (page === "home") dealt([]);
   if (page === "audio") wireAudio();
   const v = document.querySelector(".stage [data-start]")?.previousElementSibling;
   if (v) {
@@ -320,8 +329,10 @@ document.addEventListener("click", e => {
   else if (t.dataset.event) openEvent(t.dataset.event, true);
   else if (t.dataset.still) openStill(+t.dataset.still);
   else if ("random" in t.dataset) {
-    const now = here()[1], pool = all.filter(a => a.x.id !== now && !a.x.quiet), r = pool[Math.floor(Math.random() * pool.length)];
-    if (r) location.href = url(r.page, r.x.id);
+    const now = here()[1], seen = dealt(), pool = all.filter(a => a.x.id !== now && !a.x.quiet && !seen.includes(a.x.id)), r = pool[Math.floor(Math.random() * pool.length)];
+    if (seen.length >= 3 || !r) { t.outerHTML = `<p class="enough" role="status">${esc(ENOUGH[0])} <a href="${url("home")}">${esc(ENOUGH[1])}</a></p>`; document.querySelector(".enough a").focus({ preventScroll: true }); return; }
+    dealt([...seen, r.x.id]);
+    location.href = url(r.page, r.x.id);
   } else navigator.clipboard.writeText(SITE.email).then(() => t.textContent = "Copied", () => {});
 });
 addEventListener("keydown", e => { const w = e.key === "Escape" && document.querySelector(".win.max"); if (w) setWin(w, ""); });

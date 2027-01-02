@@ -202,6 +202,7 @@ body[data-page=writing] .red img{filter:grayscale(1) brightness(2.3)} /* red on 
 .log p{font-size:21px;line-height:1.5}.log p.when{font-size:16px}.log p:not(.when)+p{margin-top:1em}
 .log img{width:100%;height:auto;margin-top:22px}
 .last .do{white-space:nowrap}
+.last .enough{font:700 16px/1.35 var(--sans);padding:11px 0}
 @media(max-width:360px){.last .do{padding-left:8px;padding-right:8px;font-size:15px}}
 .series{display:block;margin-top:10px;text-align:left;font:15px/1.3 var(--serif)}
 .series b{display:block;font:700 15px/1.25 var(--sans)}
