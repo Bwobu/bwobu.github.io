@@ -79,7 +79,7 @@ const views = {
   home() {
     const top = favorites();
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
-      <section class="box me"><h2>${esc(SITE.name)}</h2><div class="in">
+      <section class="box me"><h2>About ${esc(SITE.name)}</h2><div class="in">
         <img src="${safe(SITE.picture)}" alt="${esc(SITE.name)}"><p>${esc(SITE.tagline)}</p>
         <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt>${[].concat(b).map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl>
       </div></section>
