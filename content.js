@@ -170,7 +170,7 @@ const DRAFT = null;
   { id: "short-one", title: "A short one", date: "",
     text: ["Short pieces work too. This one is two sentences."] },
    In the text, "## " starts a subheading, "> " a quote, *stars* make italics, and ^th^ sits small and raised. "end" is a closing note under a dotted line.
-   "with" adds windows below it, like the ones on About. "real: true" never shows a picture larger than it is.
+   "with" adds windows below it, like the ones on About. "real: true" never shows a picture larger than it is. The first picture there is also the one shown when the link is texted; "focus" (0 top, 1 bottom) says where to crop it.
    "hold: true" keeps a piece off the Prose list, the random button and search engines. Its page still opens for anyone with the link. */
 const WRITING = [
   { id: "on-reading-part-one", title: "On Reading, a Book Review, and Having a Website: Part\u00a0One", date: "",
@@ -192,7 +192,7 @@ const WRITING = [
     end: "This is Part One of a three-part article series.\nParts Two and Three to follow in due order.",
     with: [
       { title: "Auditory Accompaniment", items: [{ title: "Altars", by: "Charli xcx", link: "https://music.apple.com/us/song/altars/1852566443", spotify: "https://open.spotify.com/track/37Vbx4pkj4QdmE4fPfAdoD" }] },
-      { title: "Visual Accompaniment", items: [{ cover: "media/on-reading.jpg", alt: "Pale flowers against deep purple", real: true, title: "*Hippeastrum*", by: "December 28, 2026" }] },
+      { title: "Visual Accompaniment", items: [{ cover: "media/on-reading.jpg", alt: "Pale flowers against deep purple", real: true, focus: .6, title: "*Hippeastrum*", by: "December 28, 2026" }] },
     ] },
 ];
 

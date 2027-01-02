@@ -43,6 +43,17 @@ for u in used:
         extra = {k: im.info[k] for k in ("icc_profile", "xmp") if im.info.get(k)}
         im.convert("RGB").resize((want, round(h * want / w)), Image.LANCZOS).save(out, quality=82, optimize=True, progressive=True, exif=exif, **extra)
     sizes[u] = [w, h, *made]
+def card(x):
+    """An article's own preview picture: the first picture in its windows, cut to the wide shape links use. "focus" (0 top, 1 bottom) says where to cut."""
+    p = next((p for w in x.get("with") or [] for p in w["items"] if p.get("cover")), None)
+    if not p: return None
+    src = ROOT / p["cover"]; im = Image.open(src).convert("RGB"); w, h = im.size
+    cw, ch = min(w, round(h * 1200 / 630)), min(h, round(w * 630 / 1200))
+    left, top = (w - cw) // 2, round((h - ch) * p.get("focus", .5))
+    out = small / f"{src.stem}-card.jpg"; keep.add(out.name)
+    im.crop((left, top, left + cw, top + ch)).resize((1200, 630), Image.LANCZOS).save(out, quality=88, optimize=True, progressive=True)
+    return (f"media/small/{out.name}", 1200, 630), p.get("alt") or x["title"]
+cards = {x["id"]: card(x) for x in lists.get("writing", [])}
 for f in small.glob("*.jpg"):
     if f.name not in keep: f.unlink()
 
@@ -92,7 +103,7 @@ for page, l in lists.items():
         if not re.fullmatch(r"[a-z0-9-]+", i) or i in TAKEN or i in pages: raise SystemExit(f'The id "{i}" is taken or has odd characters. Pick another.')
         kind = x.get("label", "Photo series") if x.get("photos") else OWN_PAGE[page][1]
         about = x.get("note") or (x.get("text") or [None])[0] or f"{kind} by {site['name']}."
-        pic = (preview(cover(x)), x.get("alt") or x["title"]) if cover(x) else front
+        pic = (preview(cover(x)), x.get("alt") or x["title"]) if cover(x) else cards.get(x["id"]) or front
         (ROOT / f"{i}.html").write_text(held(dress(base, x["title"], f"{x['title']} · {site['name']}", "Out soon." if x.get("hold") else short(about), f"{i}.html", *pic), x))
         pages.append(i)
 old = re.search(r"const PIECES = (\[.*?\]);", (ROOT / "made.js").read_text()) if (ROOT / "made.js").exists() else None
