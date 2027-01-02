@@ -207,7 +207,7 @@ body[data-page=writing] .red img{filter:grayscale(1) brightness(2.3)} /* red on 
 .series b{display:block;font:700 15px/1.25 var(--sans)}
 .watch .ask:first-child{margin-top:0}
 video.silent::-webkit-media-controls-mute-button,video.silent::-webkit-media-controls-volume-slider,video.silent::-webkit-media-controls-volume-control-container{display:none}
-.heart{width:.95em;height:.87em;margin-left:.4em;fill:#fff;vertical-align:-.08em}
+.heart{width:.95em;height:.87em;margin-left:.4em;fill:#111;vertical-align:-.08em}
 /* the wandering sheep and bull: --fg makes it white on dark pages. On other pages they stand on the footer line. */
 .beast{display:block;padding:0;border:0;background:none;color:var(--fg);cursor:pointer}
 .beast svg{display:block;width:100%;height:100%;overflow:visible}
