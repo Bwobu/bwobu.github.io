@@ -232,6 +232,7 @@ body[data-page=home] .field{margin-top:12px}
 .win .trailer{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 /* writing: the piece in progress, an entry with its status and the cursor still in it */
 .draft{padding:22px 0 24px;border-bottom:1px dotted}
+.draft h2,.list h2{text-wrap:balance}
 .draft div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .draft .status{padding:0 14px;border-radius:99px;background:#fff;color:var(--red);font:700 15px/30px var(--sans)}
 .draft .when{font:600 16px/1.4 var(--sans)}

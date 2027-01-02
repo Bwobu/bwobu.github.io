@@ -153,8 +153,9 @@ const EVENTS = [
 
 /* THE PIECE YOU'RE WRITING NOW. It's the first entry on Writing, marked as in progress.
    Change "title" if its name changes. "opening" is optional: its first line, shown under the title.
-   When the piece is done, add it to WRITING below and change this to  const DRAFT = null;  */
-const DRAFT = { title: "On Reading, a Book Review, and Having a Website: Part One", opening: "", status: "In progress", note: "Out soon" };
+   When the piece is done, add it to WRITING below and change this to  const DRAFT = null;  
+   \u00a0 is a space that keeps two words on the same line. */
+const DRAFT = { title: "On Reading, a Book Review, and Having a Website: Part\u00a0One", opening: "", status: "In progress", note: "Out soon" };
 
 /* WRITING. Each "..." is one paragraph. Newest first. While the list is empty and DRAFT is null, the page says "Coming soon".
    Two sample pieces, kept to show the format:
