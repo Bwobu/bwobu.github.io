@@ -33,6 +33,10 @@ Everything in a public repository can be seen by anyone, so don't upload drafts 
 
 `DRAFT` in `content.js` is the first entry on Prose, marked as in progress. Change its `title` when it has a name, and add an `opening` line if you want one shown. When the piece is done, add it to `WRITING` and change the draft to `const DRAFT = null;`.
 
+## Recently added
+
+The front page lists the three newest articles by itself. `tools/make-pages.py` notes the date the first time it sees a new piece, so run it on the day you publish. To list photos, videos and songs too, change `recent` in `content.js`.
+
 ## Photo albums
 
 Give a photo `photos: ["media/a.jpg", "media/b.jpg"]` instead of `file:` and it becomes an album. The first one is the cover, with a small red note such as 1/5 that counts the photos inside. Opening it shows them in the same order.

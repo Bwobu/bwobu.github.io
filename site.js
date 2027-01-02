@@ -35,6 +35,8 @@ const shown = page => !(SITE.hidden || []).includes(page);
 // A series shows its cover flat, with a small red note saying how many photos are inside.
 const tally = x => x.photos?.length > 1 ? `<span class="tally" aria-hidden="true">1/${x.photos.length}</span>` : "";
 const all = Object.entries(LISTS).filter(([page]) => shown(page)).flatMap(([page, list]) => list.map(x => ({ page, x })));
+// The three newest pieces, of the kinds SITE.recent names. tools/make-pages.py notes in made.js when each one went up; what was here before January 2, 2027 has no date.
+const recent = () => typeof ADDED === "undefined" ? [] : all.filter(a => SITE.recent.includes(a.page) && ADDED[a.x.id]).sort((a, b) => ADDED[b.x.id].localeCompare(ADDED[a.x.id])).slice(0, 3);
 const back = page => `<a class="back" href="${url(page)}">Back to ${NAMES[page]}</a>`;
 const count = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : "Coming soon";
 
@@ -79,10 +81,12 @@ const views = {
   home() {
     const top = favorites();
     return `<main class="wrap"><h1 hidden>${esc(SITE.name)}</h1><div class="front">
-      <section class="box me"><h2>About ${esc(SITE.name)}</h2><div class="in">
+      <div class="side"><section class="box me"><h2>About ${esc(SITE.name)}</h2><div class="in">
         <img src="${safe(SITE.picture)}" alt="${esc(SITE.name)}"><p>${esc(SITE.tagline)}</p>
         <dl>${facts().filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt>${[].concat(b).map(t => `<dd>${esc(t)}</dd>`).join("")}</div>`).join("")}</dl>
       </div></section>
+      <section class="box new"><h2>Recently added</h2><div class="in">${recent().length ? `<ul>${recent().map(({ page, x }) =>
+        `<li><a href="${url(page, x.id)}">${esc(x.title)}</a><span>${kind(page, x)}, ${new Date(ADDED[x.id]).toLocaleDateString("en-US", { month: "long", day: "numeric" })}</span></li>`).join("")}</ul>` : "<p>New things soon.</p>"}</div></section></div>
       <section class="box"><h2>Favorites<svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5C5 16 1 12 1 7.2 1 3.6 3.7 1 7 1c2.100 0 3.900 1.100 5 2.900C13.100 2.100 14.900 1 17 1c3.300 0 6 2.600 6 6.200C23 12 19 16 12 21.500z"/></svg></h2><div class="in"><ol class="eight">${top.map(({ page, x, r, wide, phone }) =>
         `<li style="--r:${r};--w:${wide.w};--n:${wide.n};--pw:${phone.w};--pn:${phone.n}"><a href="${url(page, x.id)}"><div class="pic">${cover(x) ? pic(x, 1, `(max-width:560px) ${Math.ceil(phone.w * 86)}vw, (max-width:860px) ${Math.ceil(wide.w * 90)}vw, ${Math.ceil(wide.w * 790)}px`) : `<div class="page">${esc(x.text?.[0] || x.note || x.title)}</div>`}${tally(x)}</div><b>${esc(x.title)}</b><span class="kind">${kind(page, x)}</span></a></li>`).join("")}</ol></div></section>
     </div></main>

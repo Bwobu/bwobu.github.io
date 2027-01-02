@@ -6,6 +6,8 @@ It makes three things, and is safe to run as often as you like:
   3. made.js, which tells the site which pages and small copies exist.
 """
 import json, re, subprocess, html
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from PIL import Image
 
@@ -92,6 +94,10 @@ old = re.search(r"const PIECES = (\[.*?\]);", (ROOT / "made.js").read_text()) if
 for i in json.loads(old[1]) if old else []:
     if i not in pages and i not in TAKEN: (ROOT / f"{i}.html").unlink(missing_ok=True)
 
-# 3. made.js
-(ROOT / "made.js").write_text("/* Made by tools/make-pages.py. Don't edit by hand. */\nconst PIECES = " + json.dumps(pages) + ";\n// Each picture: its width, its height, then the widths of its small copies.\nconst SIZES = " + json.dumps(sizes, indent=1).replace("\n  ", " ").replace("\n ]", "]") + ";\n")
+# 3. made.js, with the moment each new piece went up, for "Recently added". Pieces marked hold get theirs once they're out.
+was = re.search(r"const ADDED = (\{.*?\});", (ROOT / "made.js").read_text()) if (ROOT / "made.js").exists() else None
+added, today = json.loads(was[1]) if was else None, datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%dT%H:%M:%S")
+out = [x["id"] for l in [*lists.values(), C["AUDIO"]] for x in l if x.get("id") and not x.get("hold")]
+added = {i: "" if added is None else added.get(i, today) for i in out}
+(ROOT / "made.js").write_text("/* Made by tools/make-pages.py. Don't edit by hand. */\nconst PIECES = " + json.dumps(pages) + ";\nconst ADDED = " + json.dumps(added) + ";\n// Each picture: its width, its height, then the widths of its small copies.\nconst SIZES = " + json.dumps(sizes, indent=1).replace("\n  ", " ").replace("\n ]", "]") + ";\n")
 print(len(pages), "pages,", len(keep), "small pictures,", sum((small / k).stat().st_size for k in keep) // 1024, "KB")

@@ -17,7 +17,7 @@ const SITE = {
   // Listening to, Reading and Watching are added by themselves, from "windows" below.
   facts: [
     ["Making", ""],
-    ["Last updated", "January 1, 2027"],
+    ["Last updated", "January 2, 2027"],
   ],
 
   // The signs after your name on the About page. "label" shows when someone hovers.
@@ -59,6 +59,10 @@ const SITE = {
       { title: "Wuthering Heights", by: "2026", line: "Wuthering Heights (2026)", link: "https://www.youtube.com/watch?v=3fLCdIYShEQ" },
     ] },
   ],
+
+  // What "Recently added" on the front page lists, by itself, newest first: only Prose for now.
+  // To add photos, videos and songs:  recent: ["writing", "photos", "videos", "audio"],
+  recent: ["writing"],
 
   // Pages to hide for now. Take a name out of the list to bring the page back: hidden: [],
   hidden: ["events", "projects"],
