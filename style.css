@@ -230,18 +230,6 @@ body[data-page=home] .field{margin-top:12px}
 .bull .leg{transform-origin:43px 68px}.bull .leg+.leg{transform-origin:77px 67px}
 .field{gap:16px}
 .win .trailer{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
-/* prose: an article */
-body[data-page=writing] .piece h1{max-width:21ch;text-wrap:balance}
-.article{line-height:1.55}
-.article .when{font:600 16px/1.4 var(--sans)}
-.article .when+*{margin-top:28px}
-.article h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:1.7em 0 .5em;text-wrap:balance}
-.article blockquote{margin:1.4em 0;padding-left:20px;border-left:3px solid;font-style:italic}
-.article blockquote em{font-style:normal}
-.desk.with{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),500px))}
-.with .music+.music{margin-top:12px}
-.with img.real{width:auto;max-width:100%;aspect-ratio:auto;margin:0 auto}
-.article .end{margin-top:2.4em;padding-top:20px;border-top:1px dotted}
 /* prose: the piece in progress, an entry with its status and the cursor still in it */
 .draft{padding:22px 0 24px;border-bottom:1px dotted}
 .draft h2,.list h2{text-wrap:balance}

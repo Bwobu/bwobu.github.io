@@ -164,29 +164,8 @@ const DRAFT = { title: "On Reading, a Book Review, and Having a Website: Part\u0
            "Paragraphs are set wide enough to read comfortably and narrow enough that you don't lose your place. There's no feed, no like count and nothing to scroll past to get here.",
            "Swap this for something of yours. It can be a line or ten pages."] },
   { id: "short-one", title: "A short one", date: "",
-    text: ["Short pieces work too. This one is two sentences."] },
-   In the text, "## " starts a subheading, "> " a quote, and *stars* make italics. "end" is a closing note under a dotted line.
-   "with" adds windows below it, like the ones on About. "real: true" never shows a picture larger than it is.
-   "hold: true" keeps a piece off the Prose list, the random button and search engines. Its page still opens for anyone with the link. */
+    text: ["Short pieces work too. This one is two sentences."] }, */
 const WRITING = [
-  { id: "on-reading-part-one", title: "On Reading, a Book Review, and Having a Website: Part\u00a0One", date: "", hold: true,
-    text: ["The article goes here. Everything below is filler, to show how a long piece reads.",
-           "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-           "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-           "## A subheading, if you want them",
-           "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-           "> A quote from the book sits like this.",
-           "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-           "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-           "## Another subheading",
-           "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-           "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-           "The last paragraph goes here."],
-    end: "This is part 1 of a three-part series. Parts 2 and 3 to follow.",
-    with: [
-      { title: "Auditory Accompaniment", items: [{ title: "Altars", by: "Charli xcx", link: "https://music.apple.com/us/song/altars/1852566443", spotify: "https://open.spotify.com/track/37Vbx4pkj4QdmE4fPfAdoD" }] },
-      { title: "Visual Accompaniment", items: [{ cover: "media/on-reading.png", alt: "Pale flowers against deep purple", real: true }] },
-    ] },
 ];
 
 /* What the random button says after three pieces. The second part is the link to the front page. */
