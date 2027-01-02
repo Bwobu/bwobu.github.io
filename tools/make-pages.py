@@ -79,6 +79,11 @@ for name in MAIN:
     top = next(((preview(cover(x)), x.get("alt") or x["title"]) for x in LIST.get(name, []) if cover(x)), front)
     f.write_text(dress(t, tab.split(" · ")[0], tab, about, "" if name == "index" else f"{name}.html", *top))
 
+def short(t):  # a link preview shows a line or two, without the marks for italics
+    t = re.sub(r"[*^]", "", t); return t if len(t) <= 200 else t[:200].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+held = lambda t, x: t.replace("<!-- link preview", '<meta name="robots" content="noindex">\n<!-- link preview', 1) if x.get("hold") else t  # not ready: keep search engines away
+
 pages = []
 for page, l in lists.items():
     base = (ROOT / f"{FILE.get(page, page)}.html").read_text()
@@ -88,7 +93,7 @@ for page, l in lists.items():
         kind = x.get("label", "Photo series") if x.get("photos") else OWN_PAGE[page][1]
         about = x.get("note") or (x.get("text") or [None])[0] or f"{kind} by {site['name']}."
         pic = (preview(cover(x)), x.get("alt") or x["title"]) if cover(x) else front
-        (ROOT / f"{i}.html").write_text(dress(base, x["title"], f"{x['title']} · {site['name']}", about, f"{i}.html", *pic))
+        (ROOT / f"{i}.html").write_text(held(dress(base, x["title"], f"{x['title']} · {site['name']}", "Out soon." if x.get("hold") else short(about), f"{i}.html", *pic), x))
         pages.append(i)
 old = re.search(r"const PIECES = (\[.*?\]);", (ROOT / "made.js").read_text()) if (ROOT / "made.js").exists() else None
 for i in json.loads(old[1]) if old else []:

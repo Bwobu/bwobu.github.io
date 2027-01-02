@@ -33,6 +33,8 @@ Everything in a public repository can be seen by anyone, so don't upload drafts 
 
 `DRAFT` in `content.js` is the first entry on Prose, marked as in progress. Change its `title` when it has a name, and add an `opening` line if you want one shown. When the piece is done, add it to `WRITING` and change the draft to `const DRAFT = null;`.
 
+An article in `WRITING` with `hold: true` has its page, but nothing on the site links to it and search engines are told to skip it. Take `hold` out when it's ready. In the text, `## ` starts a subheading, `> ` a quote, and `*stars*` make italics.
+
 ## Recently added
 
 The front page lists the three newest articles by itself. `tools/make-pages.py` notes the date the first time it sees a new piece, so run it on the day you publish. To list photos, videos and songs too, change `recent` in `content.js`.
