@@ -1,4 +1,4 @@
-/* --red is Writing. Audio Visual is black everywhere so the footage stands out. */
+/* --red is Prose ("writing" in the code). Audio Visual is black everywhere so the footage stands out. */
 :root{--red:#d3202c;--blue:#2230f0;--ink:#111;--paper:#fff;--orange:#ff7426;--yellow:#ffd62e;--bg:var(--blue);--fg:#fff;--line:currentColor;
 --sans:Archivo,"Helvetica Neue",Arial,sans-serif;--serif:"Times New Roman",Times,serif}
 *{box-sizing:border-box;min-width:0}
@@ -230,7 +230,7 @@ body[data-page=home] .field{margin-top:12px}
 .bull .leg{transform-origin:43px 68px}.bull .leg+.leg{transform-origin:77px 67px}
 .field{gap:16px}
 .win .trailer{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
-/* writing: the piece in progress, an entry with its status and the cursor still in it */
+/* prose: the piece in progress, an entry with its status and the cursor still in it */
 .draft{padding:22px 0 24px;border-bottom:1px dotted}
 .draft h2,.list h2{text-wrap:balance}
 .draft div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}

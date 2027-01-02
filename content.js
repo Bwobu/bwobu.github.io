@@ -151,13 +151,13 @@ const EVENTS = [
   { id: "event-three", title: "Event 3", date: "Date and time", place: "Place", poster: "media/poster-3.svg", link: null },
 ];
 
-/* THE PIECE YOU'RE WRITING NOW. It's the first entry on Writing, marked as in progress.
+/* THE PIECE YOU'RE WRITING NOW. It's the first entry on Prose, marked as in progress.
    Change "title" if its name changes. "opening" is optional: its first line, shown under the title.
    When the piece is done, add it to WRITING below and change this to  const DRAFT = null;  
    \u00a0 is a space that keeps two words on the same line. */
 const DRAFT = { title: "On Reading, a Book Review, and Having a Website: Part\u00a0One", opening: "", status: "In progress", note: "Out soon" };
 
-/* WRITING. Each "..." is one paragraph. Newest first. While the list is empty and DRAFT is null, the page says "Coming soon".
+/* WRITING: the pieces on the Prose page. Each "..." is one paragraph. Newest first. While the list is empty and DRAFT is null, the page says "Coming soon".
    Two sample pieces, kept to show the format:
   { id: "why-a-website", title: "Why have a website", date: "",
     text: ["This is a sample piece, here to show how writing looks on the page.",

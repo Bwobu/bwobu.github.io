@@ -9,12 +9,12 @@ function facts() {
   return [...SITE.facts.slice(0, n), ...now, ...SITE.facts.slice(n)];
 }
 
-const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", visual: "visual.html", projects: "projects.html", photos: "photos.html", writing: "writing.html", sketches: "sketches.html", events: "events.html", about: "about.html", invigorate: "invigorate.html" };
-const NAMES = { audio: "Audio", videos: "Audio Visual", visual: "Visual", photos: "Photos", writing: "Writing", sketches: "Sketches", projects: "Random projects", events: "Events", about: "About", invigorate: "Invigorate" };
+const PAGES = { home: "index.html", videos: "videos.html", audio: "audio.html", visual: "visual.html", projects: "projects.html", photos: "photos.html", writing: "prose.html", sketches: "sketches.html", events: "events.html", about: "about.html", invigorate: "invigorate.html" };
+const NAMES = { audio: "Audio", videos: "Audio Visual", visual: "Visual", photos: "Photos", writing: "Prose", sketches: "Sketches", projects: "Random projects", events: "Events", about: "About", invigorate: "Invigorate" };
 const MENU = ["audio", "videos", "visual", "events", "about"]; // what the top menu shows, in order
 const VISUAL = ["photos", "writing", "sketches", "projects"]; // what sits inside Visual
 const LISTS = { videos: VIDEOS, audio: AUDIO, projects: PROJECTS, photos: PHOTOS, writing: WRITING, events: EVENTS };
-const KIND = { videos: "Video", audio: "Audio", projects: "Project", photos: "Photo", writing: "Writing", events: "Event" };
+const KIND = { videos: "Video", audio: "Audio", projects: "Project", photos: "Photo", writing: "Prose", events: "Event" };
 const kind = (page, x) => x.photos ? x.label || "Photo series" : KIND[page]; // albums say so everywhere
 const label = x => x.photos ? `<span class="series"><b>${esc(x.title)}</b> ${kind("photos", x)}</span>` : ""; // under an album
 const ONE_FILE = document.documentElement.hasAttribute("data-one-file"); // preview mode: all pages inside one
@@ -99,7 +99,7 @@ const views = {
   projects: () => tiles("projects", ""),
   photos: () => `<main class="wrap">${back("visual")}<h1>Photos</h1><div class="wall">${PHOTOS.map((x, k) =>
     `<button type="button" data-photo="${esc(x.id)}" aria-label="Open ${x.photos ? `${esc(x.title)}, ${x.shoots ? "a collection" : "a series"} of ${x.photos.length} photos` : esc(x.alt ? `${x.title}: ${x.alt}` : x.title)}"><span class="shot">${pic(x, k < 3)}${tally(x)}</span>${label(x)}</button>`).join("")}</div></main>`,
-  writing: () => `<main class="wrap">${back("visual")}<h1>Writing</h1>${DRAFT || WRITING.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="list">${DRAFT ? draft(DRAFT) : ""}${WRITING.map(x =>
+  writing: () => `<main class="wrap">${back("visual")}<h1>Prose</h1>${DRAFT || WRITING.length ? "" : `<p class="soon-big">Coming soon</p>`}<div class="list">${DRAFT ? draft(DRAFT) : ""}${WRITING.map(x =>
     `<a href="${url("writing", x.id)}"><h2>${esc(x.title)}</h2><p>${esc(x.date || x.text[0])}</p></a>`).join("")}</div></main>`,
   events: () => `<main class="wrap"><h1>Events</h1><div class="posters">${EVENTS.map(x =>
     `<article><button type="button" data-event="${esc(x.id)}" aria-label="Open the poster for ${esc(x.title)}">${pic(x)}</button><h3>${esc(x.title)}</h3><p>${[x.date, x.place].filter(Boolean).map(esc).join("<br>")}</p>${x.link ? `<p><a href="${safe(x.link[1])}">${esc(x.link[0])}</a></p>` : ""}</article>`).join("")}</div></main>`,

@@ -12,7 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://bwobu.github.io/"
 WIDTHS = [640, 1200]
-OWN_PAGE = {"videos": ("VIDEOS", "Video"), "photos": ("PHOTOS", "Photo"), "writing": ("WRITING", "Writing"), "projects": ("PROJECTS", "Project")}
+OWN_PAGE = {"videos": ("VIDEOS", "Video"), "photos": ("PHOTOS", "Photo"), "writing": ("WRITING", "Prose"), "projects": ("PROJECTS", "Project")}
 
 js = (ROOT / "content.js").read_text() + "\nprocess.stdout.write(JSON.stringify({SITE,VIDEOS,AUDIO,PROJECTS,PHOTOS,WRITING}))"
 C = json.loads(subprocess.run(["node", "-"], input=js, capture_output=True, text=True, check=True).stdout)
@@ -66,20 +66,23 @@ def dress(text, title, tab, about, address, picture, alt):
 everything = [x for l in lists.values() for x in l]
 first = next((x for i in site["top8"] for x in everything if x["id"] == i and cover(x)), None)
 front = (preview(cover(first)), first.get("alt") or first["title"]) if first else (None, "")
-MAIN = ["index", "audio", "videos", "visual", "photos", "writing", "sketches", "about", "events", "projects", "invigorate"]
+FILE = {"writing": "prose"}  # pages whose address differs from their name in the code; writing.html only forwards old links
+MAIN = ["index", "audio", "videos", "visual", "photos", "prose", "sketches", "about", "events", "projects", "invigorate"]
+TAKEN = MAIN + list(FILE)
+LIST = {FILE.get(p, p): l for p, l in lists.items()}
 for name in MAIN:
     f = ROOT / f"{name}.html"; t = f.read_text()
     if name in hidden or name == "invigorate": continue  # hidden pages stay out of previews
     tab = html.unescape(re.search(r"<title>(.*?)</title>", t)[1]); about = html.unescape(re.search(r'name="description" content="(.*?)"', t)[1])
-    top = next(((preview(cover(x)), x.get("alt") or x["title"]) for x in lists.get(name, []) if cover(x)), front)
+    top = next(((preview(cover(x)), x.get("alt") or x["title"]) for x in LIST.get(name, []) if cover(x)), front)
     f.write_text(dress(t, tab.split(" · ")[0], tab, about, "" if name == "index" else f"{name}.html", *top))
 
 pages = []
 for page, l in lists.items():
-    base = (ROOT / f"{page}.html").read_text()
+    base = (ROOT / f"{FILE.get(page, page)}.html").read_text()
     for x in l:
         i = x["id"]
-        if not re.fullmatch(r"[a-z0-9-]+", i) or i in MAIN or i in pages: raise SystemExit(f'The id "{i}" is taken or has odd characters. Pick another.')
+        if not re.fullmatch(r"[a-z0-9-]+", i) or i in TAKEN or i in pages: raise SystemExit(f'The id "{i}" is taken or has odd characters. Pick another.')
         kind = x.get("label", "Photo series") if x.get("photos") else OWN_PAGE[page][1]
         about = x.get("note") or (x.get("text") or [None])[0] or f"{kind} by {site['name']}."
         pic = (preview(cover(x)), x.get("alt") or x["title"]) if cover(x) else front
@@ -87,7 +90,7 @@ for page, l in lists.items():
         pages.append(i)
 old = re.search(r"const PIECES = (\[.*?\]);", (ROOT / "made.js").read_text()) if (ROOT / "made.js").exists() else None
 for i in json.loads(old[1]) if old else []:
-    if i not in pages and i not in MAIN: (ROOT / f"{i}.html").unlink(missing_ok=True)
+    if i not in pages and i not in TAKEN: (ROOT / f"{i}.html").unlink(missing_ok=True)
 
 # 3. made.js
 (ROOT / "made.js").write_text("/* Made by tools/make-pages.py. Don't edit by hand. */\nconst PIECES = " + json.dumps(pages) + ";\n// Each picture: its width, its height, then the widths of its small copies.\nconst SIZES = " + json.dumps(sizes, indent=1).replace("\n  ", " ").replace("\n ]", "]") + ";\n")

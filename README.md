@@ -31,7 +31,7 @@ Everything in a public repository can be seen by anyone, so don't upload drafts 
 
 ## The piece you're writing now
 
-`DRAFT` in `content.js` is the first entry on Writing, marked as in progress. Change its `title` when it has a name, and add an `opening` line if you want one shown. When the piece is done, add it to `WRITING` and change the draft to `const DRAFT = null;`.
+`DRAFT` in `content.js` is the first entry on Prose, marked as in progress. Change its `title` when it has a name, and add an `opening` line if you want one shown. When the piece is done, add it to `WRITING` and change the draft to `const DRAFT = null;`.
 
 ## Photo albums
 
