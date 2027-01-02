@@ -168,7 +168,7 @@ const DRAFT = { title: "On Reading, a Book Review, and Having a Website: Part\u0
 const WRITING = [
 ];
 
-/* What the random button says after three pieces. The second part is the link to the front page. */
+/* What the random button says after three pieces in a day. The second part is the link to the front page, left out when already there. */
 const ENOUGH = ["Ok, that's enough.", "Go back to the main site."];
 
 /* INVIGORATE. The log on the hidden page, shown under the big picture, newest first.
